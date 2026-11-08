@@ -2,17 +2,17 @@
 
 A reusable Python package for integrating CSV, multi-sheet XLSX, JSON and ZIP research datasets into a facility-oriented database. All automated claims are **drafts**. The pipeline never verifies a source, adjudicates contradictory evidence, or advances a claim to `researcher_checked`, `peer_checked` or `approved`.
 
-## 在 VS Code 中运行
+## Run in VS Code
 
-本文件夹就是完整的 Python 项目。环境已经安装在 `.venv` 中；核心程序在 `src/mgc_pipeline/`，数据源映射在 `config/datasets/`，测试在 `tests/`。
+This folder contains the complete Python project. Use the project `.venv` interpreter. Source code is in `src/mgc_pipeline/`, dataset profiles in `config/datasets/`, and tests in `tests/`.
 
-- **直接运行 TFM 案例：**按 `Cmd+Shift+B`，运行默认任务 `MGC: Run TFM case`。结果保存在 `outputs/vscode_tfm.xlsx` 和同名 JSON 文件。
-- **运行全部现有数据：**菜单 **Terminal → Run Task… → MGC: Run full integration**。
-- **运行测试：**菜单 **Terminal → Run Task… → MGC: Test all (including TFM/AidData)**。这个任务包含真实数据集的集成测试。
-- **处理其他数据：**选择任务 **MGC: Run another dataset**，输入 CSV/XLSX/JSON/ZIP 文件或数据目录的路径，再指定新的输出文件名。
-- **断点调试：**在 `src/mgc_pipeline/pipeline.py` 中设置断点，按 `F5`，选择 **MGC: Debug TFM pipeline**。
+- **TFM case:** press `Cmd+Shift+B` to run `MGC: Run TFM case`. Outputs are `outputs/vscode_tfm.xlsx` and its JSON companion.
+- **All configured local data:** choose **Terminal → Run Task → MGC: Run full integration**.
+- **Tests with local sources:** choose **MGC: Test all (including TFM/AidData)**.
+- **Other datasets:** choose **MGC: Run another dataset** and provide a CSV/XLSX/JSON/ZIP file or directory and a new XLSX output path.
+- **Debug:** set a breakpoint in `src/mgc_pipeline/pipeline.py`, press `F5`, and choose **MGC: Debug TFM pipeline**.
 
-任务使用项目内的 Python 解释器，不需要手动激活环境。TFM/全量演示任务会重新生成各自的 `vscode_` 输出文件；人工修改的研究结果请另存。真实数据路径配置在 `.vscode/tasks.json` 和 `.vscode/launch.json`，迁移项目后可在这两处修改。默认的普通 `pytest` 只运行合成数据测试；VS Code 的完整测试任务会同时传入本机 TFM/AidData 数据路径。
+Tasks use the project interpreter without manual environment activation. TFM/full-data tasks regenerate their respective `vscode_` outputs; save manually reviewed results separately. Configure local input paths in `.vscode/tasks.json` and `.vscode/launch.json`. Ordinary tests use synthetic fixtures; the full VS Code task supplies the local TFM/AidData inputs as well.
 
 ## Install and run
 

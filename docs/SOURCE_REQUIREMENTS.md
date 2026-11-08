@@ -1,20 +1,20 @@
-# 必需来源：登记、获取与完成研究是三件事
+# Required sources: registration, retrieval, and completed research
 
-下面的分类来自本项目此前审阅的两版 blueprint。适用案例、研究截止日与文件版本由研究者确认。当前 TFM catalogue 的 `as_of` 为历史配置日期；抓取日期不证明来源在该日期以前发布，也不构成严格的历史时点过滤。
+These source families come from the two previously reviewed project blueprints. Researchers must confirm case applicability, research cutoffs, and document versions. The TFM catalogue's `as_of` is a historical configuration date. Retrieval does not establish that a document was published before that date, and the current framework does not enforce a historical publication cutoff.
 
-| 来源 | 用途 | v0.2 支持 | 仍需人工/后续连接器 |
+| Source | Research purpose | v0.2 support | Human work or future connector |
 |---|---|---|---|
-| AidData CFTM v2 + methodology | 设施与融资发现；Mining_Site_ID、Loan_Event_ID、原始 URL | 读取 ZIP/XLSX、命名空间、父子交易、目录/TFM 报告检索 | 阅读方法、核查贷款原文；数据覆盖不等于当前股权 |
-| CGSP tracker + company map | 发现候选、比较覆盖 | 登记页面、获取可见 HTML 文字 | 动态地图详情连接器；与 AidData 交叉核对及框架外候选 |
-| CMOC ESG/年报/中报 | 矿产、产量、设施与股权披露 | PDF 文字索引；目录页发现线索 | 选择研究截止日前适当版本、分清有效日期；逐字段核查 |
-| HKEX | 原始公告、收购与交易完成 | 登记检索入口 | 动态搜索与附件获取；目录页面不能直接作交易事实证据 |
-| ITIE-RDC / CTCPM | 主办国法律实体、合同、许可证 | 页面/文件获取、OCR 缺口标记 | 许可证历史与现状、合同法律效力与修订关系 |
-| ResourceContracts | 有范围的合同条款研究 | 原文 URL 登记、失败记录 | 获取可访问副本/OCR、定位条款/当事方/日期/效力；403 不绕过 |
-| Maus v2 + 日期明确的影像 | 可行时辅助空间候选 | 来源目录登记 | 真正读取空间文件、坐标匹配和人工影像核查；不是股权证据 |
-| Landry 两项研究 | 文献与数据可得性审计 | 论文入口登记、访问状态 | 阅读/请求可得版本、确认数据许可；商业数据获取不是先决条件 |
+| AidData CFTM v2 + methodology | Facility/finance discovery; Mining_Site_ID, Loan_Event_ID, original URLs | ZIP/XLSX ingestion, namespaces, transaction hierarchy, catalogue/profile search | Read methodology and original loan evidence; coverage does not establish current ownership |
+| CGSP tracker + company map | Discover candidates and compare coverage | Registered pages and readable HTML | Dynamic map details; cross-check AidData and identify candidates beyond its financing frame |
+| CMOC ESG/annual/interim reports | Minerals, production, facilities, ownership disclosures | PDF text index and catalogue discovery | Choose appropriate versions at the research cutoff; verify fields and effective dates |
+| HKEX | Original announcements, acquisitions, transaction completion | Registered search entry point | Dynamic search and attachment retrieval; catalogue pages are not transaction evidence |
+| ITIE-RDC / CTCPM | Host-country entities, contracts, permits | Page/document retrieval and OCR flags | Historical versus current permits, contract effect, amendments |
+| ResourceContracts | Bounded contract-clause research | Original URL registration and access failures | Obtain accessible copies/OCR; locate clauses, parties, dates, and bindingness; do not bypass 403 barriers |
+| Maus v2 + dated imagery | Spatial candidates where feasible | Source catalogue registration | Read spatial files, match coordinates, and inspect imagery; geometry does not establish ownership |
+| Both Landry studies | Literature and data-access audit | Publication entry points and access status | Read/request accessible versions and assess data permissions; commercial raw-data access is not a prerequisite |
 
-历史本地缓存曾登记 18 个 TFM 来源，其中 13 个获取成功，5 个失败（CMOC 年报路径 404；ResourceContracts 两个入口及 Landry 两个入口 403）。这些数字是当时的访问记录，不保证今天链接仍可用，也不代表 13 项研究任务已完成。缓存不上传仓库。
+The historical local cache registered 18 TFM sources: 13 retrieved and 5 failed. Failures were a CMOC annual-report path returning 404, and two ResourceContracts and two Landry entries returning 403. These are historical access observations, not a guarantee of current availability or completion of 13 research requirements. Cached documents are not committed to Git.
 
-重新运行会输出逐项来源状态。读到文字只说明能检索，不说明信息正确、完整或与该矿相关。部分网页是目录、部分文件是扫描件；`required_sources.verified` 在自动输出中始终为 0。
+Each run exposes source-level status. Readable text establishes searchability, not accuracy, completeness, or relevance to the mine. Some pages are catalogues and some documents are scans. Automated `required_sources.verified` remains 0.
 
-更换国家/矿区时创建新的 catalogue，登记该案例适用的官方披露、主办国登记与合同来源。TFM 目录不会为其他地点宣称已覆盖这些要求。团队任务 1 负责连接器与资源发现，任务 2 负责可定位字段提取，任务 3 负责展示覆盖缺口并集成测试。
+For another country or mine, create a separate catalogue with relevant company disclosures, host-country registries, and contracts. The TFM catalogue does not claim coverage for other locations. Task 1 develops discovery/connectors; Task 2 develops traceable field extraction; Task 3 exposes gaps and integrates the workflow.

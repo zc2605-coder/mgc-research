@@ -33,7 +33,7 @@ def document(text="Alpha Mine produces copper.", **extra):
 def assets():
     db = Database()
     db.tables["Complexes_Facilities"] = [
-        {"object_id": "a", "canonical_name": "Alpha Mine", "country": "A", "aliases": ["阿尔法矿"], "review_state": "approved"},
+        {"object_id": "a", "canonical_name": "Alpha Mine", "country": "A", "aliases": ["\u963f\u5c14\u6cd5\u77ff"], "review_state": "approved"},
         {"object_id": "b", "canonical_name": "Alpha Mine", "country": "B", "review_state": "draft"},
         {"object_id": "c", "canonical_name": "Beta Mine", "country": "A", "review_state": "draft"}]
     return db
@@ -45,7 +45,7 @@ def test_unicode_alias_and_ambiguous_places():
     assert len(result["candidates"]) == 2
     assert any(i["issue_type"] == "ambiguous_place" for i in result["issues"])
     assert len(search(LocationQuery("Alpha Mine", country="B"), db)["candidates"]) == 1
-    cn = search(LocationQuery("阿尔法矿"), db)
+    cn = search(LocationQuery("\u963f\u5c14\u6cd5\u77ff"), db)
     assert cn["candidates"][0]["object_id"] == "a"
     assert cn["tables"]["Complexes_Facilities"][0]["review_state"] == "draft"
     assert db.tables["Complexes_Facilities"][0]["review_state"] == "approved"  # input unchanged
@@ -79,7 +79,7 @@ def test_graph_scope_preserves_parent_without_unrelated_company_assets():
         {"relationship_id": "r3", "subject_id": "company", "object_id": "operator", "source_row_id": "ownership_row"}]
     db.tables["Source_Crosswalk"] = [{"source_row_id": "ownership_row", "object_ids": ["a", "r3", "company", "operator"]}]
     db.tables["Evidence_Claim_Checks"] = [{"object_id": "a", "source_row_id": "row", "review_state": "approved", "source_verified": True}]
-    r = search(LocationQuery("阿尔法矿"), db)["tables"]
+    r = search(LocationQuery("\u963f\u5c14\u6cd5\u77ff"), db)["tables"]
     assert {t["transaction_id"] for t in r["Transactions_Crosswalk"]} == {"loan", "group"}
     assert [x["relationship_id"] for x in r["Relationships"]] == ["r1", "r3"]
     assert {e["object_id"] for e in r["Entities"]} == {"company", "bank"}
@@ -221,7 +221,7 @@ def test_html_escapes_external_content_and_no_script_urls(tmp_path):
 
 def test_portable_demo_cli_and_json_output(tmp_path):
     out = tmp_path / "out"
-    assert main(["search", "--place", "示例铜矿", "--place", "Example Nickel Mine", "--input", str(ROOT / "examples/demo/facilities.csv"),
+    assert main(["search", "--place", "Example Copper Mine", "--place", "Example Nickel Mine", "--input", str(ROOT / "examples/demo/facilities.csv"),
                  "--catalog", str(ROOT / "examples/demo/sources.yaml"), "--workspace", str(tmp_path / "state"), "--output", str(out)]) == 0
     results = json.loads((out / "results.json").read_text())["results"]
     assert len(results) == 2

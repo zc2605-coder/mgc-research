@@ -1,18 +1,18 @@
-# 任务 3：查询界面、输出与集成（负责人 C）
+# Task 3: Search interface, outputs, and integration (Owner C)
 
-目标：让研究者可以输入地点、查看候选和出处、导出结果，并清楚看到还缺什么。
+Goal: let researchers enter locations, inspect candidates and provenance, export results, and understand outstanding work.
 
-主要文件：`cli.py`、`main_pipeline.py`、`location/web.py`、`location/report.py`、`.vscode/`、`tests/`、README。当前已有本地表单、批量 CLI、HTML/JSON 导出；服务器只在本机运行。
+Primary files: `cli.py`, `main_pipeline.py`, `location/web.py`, `location/report.py`, `.vscode/`, `tests/`, and README. The foundation includes a local form, batch CLI, and HTML/JSON exports. The server runs on the local machine only.
 
-- 维持离线 demo 一条命令可运行；研究者更换 CSV/XLSX/JSON/ZIP 或 source catalogue 不需要改 Python。
-- 增加候选地点选择、字段/关系/交易视图、原文定位、来源状态与 required-source 缺口视图。
-- 展示抓取时间、事实有效日期与草稿状态；搜索无结果不能显示为“这个地点不存在”。
-- 导出可交接的结果与研究任务；保留旧运行目录，人工修改的结果不得被重跑覆盖。
-- 研究者检查、独立 peer review 与最终批准若做成应用流程，必须有身份、分工与审计；不能提供自动批准按钮或由提取器推进审核状态。
-- 为 A/B 提供集成 fixtures 和 CI；完善安装、示例与 VS Code 运行任务。真实研究数据只在本地 opt-in 测试，不上传仓库。
+- Keep the offline demo runnable with one command. Researchers must be able to replace CSV/XLSX/JSON/ZIP inputs or source catalogues without editing Python.
+- Add candidate selection, field/relationship/transaction views, source locators, access status, and required-source coverage.
+- Display retrieval timestamps, fact-effective dates, and draft status. An empty search must not imply that a location does not exist.
+- Export research records and follow-up tasks. Preserve previous runs and protect researcher-edited files from regeneration.
+- If researcher checks, independent peer review, and final approval become application workflows, add identity, separation of responsibilities, and audit records. Do not add automatic approval or allow extractors to advance review states.
+- Provide integration fixtures and CI for A/B. Maintain installation instructions, examples, and VS Code tasks. Real datasets stay in local opt-in tests.
 
-交付接口：使用 `location-query/1`，展示字段不反向改写研究事实。当前 HTML 支持安全转义；后续界面仍应防止源文档 HTML/脚本执行，密钥不进入浏览器或代码库。
+Deliverable interface: consume `location-query/1` without changing research facts while rendering. Preserve HTML/script escaping and keep credentials out of both browser responses and repository files.
 
-验收：全新环境安装后 demo 可运行；CLI 与界面对同一输入给出相同候选；每个草稿可定位出处；多个地点可批量导出；来源失败仍能显示其它有效结果；完整回归和真实 TFM/AidData 集成通过。
+Acceptance: demo works after installation in a clean environment; CLI and UI return the same candidates; every draft has traceable provenance; batch queries export correctly; one failed source does not hide other results; regression and real TFM/AidData integration tests pass.
 
-最终整合：A 接入来源，B 提供检索与提取，C 合并并演示从输入到输出的全过程。下一阶段再决定多人数据库与部署方案。
+Final integration: A acquires sources, B matches/extracts, and C merges and demonstrates the full workflow. Decide on a shared database and deployment only in the next stage.

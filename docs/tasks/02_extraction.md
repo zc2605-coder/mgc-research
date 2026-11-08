@@ -1,18 +1,18 @@
-# 任务 2：地点匹配与事实提取（负责人 B）
+# Task 2: Location matching and fact extraction (Owner B)
 
-目标：将查询与正确的候选资产关联，形成可验证的字段草稿，保留歧义与矛盾。
+Goal: associate queries with appropriate asset candidates and produce verifiable field drafts while preserving ambiguity and contradictions.
 
-主要文件：`location/query.py`、`entity_resolution/`、`facility_resolution/`、`evidence/`、`relationships/`、`transactions/`。当前支持 Unicode 名称/别名/国家检索、显式关联记录与原文窗口；尚未实现通用语义事实抽取。
+Primary files: `location/query.py`, `entity_resolution/`, `facility_resolution/`, `evidence/`, `relationships/`, and `transactions/`. The foundation supports Unicode names, aliases, country queries, explicit record links, and source-text windows. General semantic fact extraction remains future work.
 
-- 定义矿区、设施、城市、国家的输入语义；增加地点层级和别名测试；多个同名结果必须让研究者选择。
-- 按来源类型增加字段提取器：矿产、产品、阶段、运营商、直接/间接股权、融资类型和时间。每个值必须能回到具体原文，缺少依据保持空值。
-- 公司与设施分开解析；同一母公司旗下的不同矿区不能被同一次地点查询混合。
-- 股权保留分母、有效日期与直接/间接性质；融资保留金额类型、币种、父子关系与聚合资格。
-- 同字段冲突保留双方出处并产生待办；PDF 中相邻段落的百分比不能直接归属到查询矿区。
-- 如接入 LLM，输出只能是 schema 校验后的 draft 候选，记录模型/提示版本；原文核查、身份确认和冲突裁定留给人。
+- Define query semantics for mines, facilities, cities, and countries; add location hierarchy and alias tests; keep multiple same-name results available for researcher selection.
+- Add source-specific extractors for minerals, products, stages, operators, direct/indirect equity, financing types, and dates. Every value must point to original text; unsupported values remain missing.
+- Keep legal entities separate from physical assets. A shared parent company must not mix unrelated mines into the query.
+- Preserve ownership denominators, effective dates, and direct/indirect status. Preserve financial amount types, currencies, parent/child relationships, and aggregation eligibility.
+- Retain both sides of conflicting evidence and create follow-up tasks. Nearby PDF percentages cannot be attributed to the queried mine without evidence.
+- If an LLM is added, restrict it to schema-validated draft candidates and log model/prompt versions. Original-source checks, identity confirmation, and adjudication remain human.
 
-交付接口：`search(LocationQuery, Database, documents, catalog) -> location-query/1`。保持 `tables` 与原九表兼容；新增结构化文档 claim 必须具有 object candidate、field、value、source hash、page/section、日期及提取方法。
+Deliverable interface: `search(LocationQuery, Database, documents, catalog) -> location-query/1`. Keep `tables` compatible with the existing nine-table model. New structured document claims need an object candidate, field, value, source hash, page/section, dates, and extraction method.
 
-验收：中文名称、同名不同国家、别名歧义、两个互相矛盾的数字、未知字段、真实 0 与缺失值、父子融资去重、原文不存在的字段。自动状态一律 draft；没有证据不能输出 approved、peer_checked 或 verified_none。
+Acceptance: multilingual names, identical names in different countries, ambiguous aliases, conflicting numbers, unknown fields, genuine zero versus missing values, parent/child financing deduplication, and fields absent from the source. Generated states remain draft; never infer approved, peer_checked, or verified_none.
 
-依赖 A 的快照契约，但可先用 `examples/demo` 和测试 fixtures 开发。向 C 提供稳定结果 schema 和需要展示的人工选择项。
+Use A's snapshot contract, but begin with `examples/demo` and test fixtures. Supply C with a stable result schema and the human selection actions that must be exposed.

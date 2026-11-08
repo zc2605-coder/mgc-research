@@ -32,7 +32,7 @@ def e(value) -> str:
 
 def table(rows: list[dict], fields: list[tuple[str, str]]) -> str:
     if not rows:
-        return "<p><small>本次检索没有结果；不代表该信息不存在。</small></p>"
+        return "<p><small>No results in this search scope; this does not establish absence.</small></p>"
     heads = "".join(f"<th>{e(label)}</th>" for _, label in fields)
     body = "".join("<tr>" + "".join(f"<td>{e(row.get(key))}</td>" for key, _ in fields) + "</tr>" for row in rows)
     return f'<div class="scroll"><table><thead><tr>{heads}</tr></thead><tbody>{body}</tbody></table></div>'
@@ -40,45 +40,45 @@ def table(rows: list[dict], fields: list[tuple[str, str]]) -> str:
 
 def source_link(url: str | None) -> str:
     if url and urlparse(url).scheme in {"https", "http"} and not urlparse(url).username:
-        return f'<a href="{escape(url, quote=True)}" rel="noopener noreferrer" target="_blank">打开原始来源</a>'
-    return "本地文件 / 未提供网页地址"
+        return f'<a href="{escape(url, quote=True)}" rel="noopener noreferrer" target="_blank">Open original source</a>'
+    return "Local file / no web URL provided"
 
 
 def render(results: list[dict] = (), *, interactive: bool = False, error: str = "") -> str:
-    chunks = ['<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
-              f'<title>MGC · 地点研究</title><style>{STYLE}</style><main>',
-              '<div class="label">Mapping Global China · Research Workspace</div><h1>从地点开始，找到研究线索。</h1>',
-              '<p>查询已导入的数据和已登记的来源，保留设施、公司、关系、交易及原文出处。</p>',
-              '<p class="banner">所有结果均为 draft。地点匹配、来源核查、冲突处理和最终批准需要研究者与独立复核者完成。</p>']
+    chunks = ['<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
+              f'<title>MGC · Location Research</title><style>{STYLE}</style><main>',
+              '<div class="label">Mapping Global China · Research Workspace</div><h1>Start with a place. Find research leads.</h1>',
+              '<p>Search imported data and registered sources for assets, companies, relationships, transactions, and original evidence.</p>',
+              '<p class="banner">All results are drafts. Place matching, source verification, conflict resolution, and approval require human research and independent review.</p>']
     if interactive:
         current = results[0]["query"] if results else {}
-        chunks.append(f'<div class="card"><form method="get" action="/"><label>地点、矿区或国家<input name="place" required maxlength="200" value="{e(current.get("place", ""))}" placeholder="例如 TFM / Brazil / 示例铜矿"></label><label>国家过滤（可选，使用数据中的名称）<input name="country" maxlength="200" value="{e(current.get("country", ""))}"></label><button type="submit">查找信息</button><button name="format" value="json" type="submit">下载 JSON</button></form><small>当前仅查询启动时载入的数据与来源快照；添加新数据后请重启。</small></div>')
+        chunks.append(f'<div class="card"><form method="get" action="/"><label>Location, mine, or country<input name="place" required maxlength="200" value="{e(current.get("place", ""))}" placeholder="e.g. TFM / Brazil / Example Copper Mine"></label><label>Country filter (optional; use the dataset label)<input name="country" maxlength="200" value="{e(current.get("country", ""))}"></label><button type="submit">Search</button><button name="format" value="json" type="submit">Download JSON</button></form><small>Search uses the data and source snapshots loaded at startup. Restart after adding inputs.</small></div>')
     if error:
         chunks.append(f'<p class="banner">{e(error)}</p>')
     for result in results:
         data = result["tables"]
-        chunks.append(f'<h2>查询：{e(result["query"]["place"])}</h2><p>{len(result["candidates"])} 个地点候选 · {len(data["Evidence_Claim_Checks"])} 条结构化草稿 · {len(result["document_claims"])} 段候选原文</p>')
+        chunks.append(f'<h2>Query: {e(result["query"]["place"])}</h2><p>{len(result["candidates"])} place candidates · {len(data["Evidence_Claim_Checks"])} structured drafts · {len(result["document_claims"])} evidence passages</p>')
         if any(i["issue_type"] == "ambiguous_place" for i in result["issues"]):
-            chunks.append('<p class="banner">发现多个候选或不同层级的记录。它们尚未确认是否属于同一资产；候选数不能视为矿山数量。</p>')
-        chunks.append(table(result["candidates"], [("name", "地点候选"), ("country", "国家"), ("object_type", "类型"), ("match_reason", "匹配原因")]))
-        chunks.append('<h2>设施信息</h2>' + table(data["Complexes_Facilities"], [("canonical_name", "名称"), ("mineral", "矿产"), ("latitude", "纬度"), ("longitude", "经度"), ("review_state", "状态")]))
-        chunks.append('<h2>公司、关系与交易</h2>' + table(data["Entities"], [("object_id", "实体 ID"), ("canonical_name", "公司名称"), ("jurisdiction", "司法管辖区")]))
+            chunks.append('<p class="banner">Multiple candidates or asset levels remain unresolved. Candidate counts are not counts of confirmed mines.</p>')
+        chunks.append(table(result["candidates"], [("name", "Place candidate"), ("country", "Country"), ("object_type", "Type"), ("match_reason", "Match reason")]))
+        chunks.append('<h2>Facility information</h2>' + table(data["Complexes_Facilities"], [("canonical_name", "Name"), ("mineral", "Mineral"), ("latitude", "Latitude"), ("longitude", "Longitude"), ("review_state", "Status")]))
+        chunks.append('<h2>Companies, relationships, and transactions</h2>' + table(data["Entities"], [("object_id", "Entity ID"), ("canonical_name", "Company name"), ("jurisdiction", "Jurisdiction")]))
         for label, name, fields in [
-            ("关系", "Relationships", [("subject_id", "主体"), ("relationship_type", "关系"), ("object_id", "客体"), ("value", "值"), ("effective_date", "日期")]),
-            ("交易", "Transactions_Crosswalk", [("transaction_id", "交易 ID"), ("amount_type", "金额类型"), ("amount", "金额"), ("currency", "币种"), ("parent_id", "父交易"), ("aggregation_status", "聚合状态")]),
-            ("结构化草稿及出处", "Evidence_Claim_Checks", [("object_id", "对象"), ("field", "字段"), ("value", "来源记录值"), ("source_file", "文件"), ("source_sheet", "Sheet"), ("source_row", "行号"), ("source_url", "来源 URL")]),
-            ("数据 QC", "QC_Report", [("code", "检查项"), ("severity", "级别"), ("message", "说明")]),
+            ("Relationships", "Relationships", [("subject_id", "Subject"), ("relationship_type", "Relationships"), ("object_id", "Object"), ("value", "Value"), ("effective_date", "Date")]),
+            ("Transactions", "Transactions_Crosswalk", [("transaction_id", "Transaction ID"), ("amount_type", "Amount type"), ("amount", "Amount"), ("currency", "Currency"), ("parent_id", "Parent transaction"), ("aggregation_status", "Aggregation status")]),
+            ("Structured drafts and provenance", "Evidence_Claim_Checks", [("object_id", "Object"), ("field", "Field"), ("value", "Source value"), ("source_file", "File"), ("source_sheet", "Sheet"), ("source_row", "Row"), ("source_url", "Source URL")]),
+            ("Data QC", "QC_Report", [("code", "Check"), ("severity", "Severity"), ("message", "Description")]),
         ]:
             chunks.append(f'<details class="card"><summary>{label}（{len(data[name])}）</summary>{table(data[name], fields)}</details>')
-        for heading, name in [("候选原文（尚未绑定为事实）", "document_claims"), ("发现线索（目录页，不作为事实证据）", "discovery_hits")]:
+        for heading, name in [("Evidence passages (not yet established as facts)", "document_claims"), ("Discovery leads (catalogues, not factual evidence)", "discovery_hits")]:
             chunks.append(f'<h2>{heading}</h2>')
             for claim in result[name]:
-                chunks.append(f'<article class="card"><strong>{e(claim.get("source_title") or claim["source_id"])}</strong> · {e(claim["page_section"])}<blockquote>{e(claim["value"])}</blockquote><small>{source_link(claim.get("source_url"))} · 抓取时间 {e(claim.get("retrieved_at"))} · draft</small></article>')
-        chunks.append('<h2>必需来源覆盖</h2>' + table(result["required_sources"], [("family", "来源类别"), ("registered", "已登记"), ("retrieved", "已获取"), ("matched_passages", "命中段落"), ("verified", "已核实"), ("status", "状态")]))
-        chunks.append('<details class="card"><summary>逐项来源访问记录</summary>' + table(result["source_coverage"], [("source_id", "来源"), ("access_status", "访问状态"), ("matched_passages", "命中数"), ("error", "错误")]) + '</details>')
-        chunks.append('<h2>需要人工处理</h2>' + table(result["issues"], [("issue_type", "类型"), ("question", "下一步"), ("source_id", "来源"), ("alerts", "原文提示")]))
+                chunks.append(f'<article class="card"><strong>{e(claim.get("source_title") or claim["source_id"])}</strong> · {e(claim["page_section"])}<blockquote>{e(claim["value"])}</blockquote><small>{source_link(claim.get("source_url"))} · Retrieved {e(claim.get("retrieved_at"))} · draft</small></article>')
+        chunks.append('<h2>Required-source coverage</h2>' + table(result["required_sources"], [("family", "Source family"), ("registered", "Registered"), ("retrieved", "Retrieved"), ("matched_passages", "Matched passages"), ("verified", "Verified"), ("status", "Status")]))
+        chunks.append('<details class="card"><summary>Source access records</summary>' + table(result["source_coverage"], [("source_id", "Source"), ("access_status", "Access status"), ("matched_passages", "Matches"), ("error", "Error")]) + '</details>')
+        chunks.append('<h2>Human follow-up</h2>' + table(result["issues"], [("issue_type", "Type"), ("question", "Next action"), ("source_id", "Source"), ("alerts", "Source alert")]))
         chunks.append(f'<p><small>{e(result["scope"]["limitations"])}</small></p>')
-    chunks.append('<footer>MGC Research · 简单框架 v0.2 · 可追溯草稿，不自动批准</footer></main></html>')
+    chunks.append('<footer>MGC Research · Foundation v0.2 · Traceable drafts, human approval</footer></main></html>')
     return "".join(chunks)
 
 

@@ -1,38 +1,40 @@
-# v0.2 验证记录 — 2026-11-08
+# v0.2 validation record — 2026-11-08
 
-本记录区分程序测试成功与研究事实核实成功。所有输出仍是 draft，未产生任何自动 peer_checked、approved 或 source_verified=true。
+Software checks are separate from factual verification. All generated research outputs remain draft; automation creates no peer_checked, approved, or source_verified=true records.
 
-## 自动测试
+## Automated tests
 
-本机完整运行：**63 passed，0 failed，0 skipped**。通过 `MGC_TEST_INPUTS` 提供四个原始文件：TFM tracker、CMOC Brasil tracker、TFM pilot、AidData CFTM v2 ZIP。测试临时输出不改动源文件。没有这些研究数据时，普通 `pytest` 跳过 1 项 opt-in 集成测试。
+Complete local run: **63 passed, 0 failed, 0 skipped**. `MGC_TEST_INPUTS` supplied the TFM tracker, CMOC Brasil tracker, TFM pilot, and AidData CFTM v2 ZIP. Tests use temporary outputs and do not edit original inputs. Without these local files, ordinary `pytest` skips one opt-in integration test.
 
-覆盖原通用 pipeline 的异构格式、来源 crosswalk、缺失值、交易父子关系、金额口径、QC 和审核约束；新增地点查询覆盖：
+Coverage includes heterogeneous formats, crosswalks, missing values, parent/child finance, amount semantics, QC, and review constraints. New location tests cover:
 
-- 中文、别名、国家集合、同名不同国家及无匹配结果；
-- 明确的资产/交易/来源行关联，保留股权关系，不通过共享母公司扩展到其它矿区；
-- 原文页码、精确字符范围、哈希与稳定 claim ID；跨来源均衡的段落上限；
-- 目录页与事实证据候选分离、TFM 目录不用于无关地点、访问失败/扫描件/限制提示；
-- 缓存索引校验、来源内容更新、无 `--fetch` 时不访问网络；
-- HTML 转义、本地页面 JSON 导出、Host 限制、输出目录防覆盖；
-- 输入中已批准的记录派生为 draft，原对象保持不变。
+- Multilingual names, aliases, country collections, identical names in different countries, and no-match cases.
+- Explicit asset/transaction/source-row links, including ownership, without expanding through shared companies into unrelated assets.
+- Exact source offsets, pages, hashes, stable claim IDs, and a passage budget shared across matching sources.
+- Discovery versus evidence candidates, case-catalogue scope, access failures, scans, and instruction/restriction alerts.
+- Index integrity, changed source content, and no network retrieval without `--fetch`.
+- HTML escaping, local JSON downloads, Host checks, and output-overwrite protection.
+- Draft derivation from approved inputs without mutating the original objects.
 
-## 实际运行
+## Actual runs
 
-CLI 使用现有完整标准化数据库和本地 TFM 来源缓存，分别查询 `TFM` 与 `Brazil`。结果目录：`outputs/location-research-v02/`（本地保留，不提交 Git）。
+The CLI queried `TFM` and `Brazil` using the existing complete standardized database and local TFM source snapshots. English reports are saved under `outputs/location-research-english/` and remain local.
 
-| 查询 | 资产候选 | 实体 | 关系 | 交易 | 结构化草稿 | 候选原文 | 发现线索 |
+| Query | Asset candidates | Entities | Relationships | Transactions | Structured drafts | Evidence passages | Discovery hits |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | TFM | 5 | 19 | 37 | 12 | 1,193 | 33 | 17 |
 | Brazil | 3 | 9 | 9 | 3 | 332 | 0 | 0 |
 
-TFM 的 5 项包含不同来源和不同资产层级，不能当作 5 座矿。实体中的多个候选也不是已经确认的唯一法人。与同一实体有关的名称出处可以来自多个源行，因此草稿数不是独立事实数。未通过明确链接关联到资产的交易/证据不会被猜测归入本次结果。
+TFM's five candidates include different source representations and asset levels; they are not five confirmed mines. Entity candidates are not confirmed unique legal organizations. Repeated identity observations can have multiple source rows, so claim counts are not counts of independent facts. Unlinked transactions/evidence are not guessed into the result.
 
-TFM 文档检索命中 303 个原文窗口，返回上限 50（33 候选原文 + 17 发现线索），报告记录了截断。历史缓存有 13 个已获取来源、5 个访问失败；本次使用这些快照，没有宣称重新访问过所有网站。Brazil 的文档结果为 0，因为使用的是 TFM 专用 catalogue；报告明确显示范围不符，需增加 Brazil 来源。
+TFM document search found 303 text windows and returned the configured maximum of 50: 33 evidence candidates and 17 discovery hits. Truncation is reported. The historical cache contains 13 retrieved sources and five failures; this run reused those snapshots and did not revisit every website. Brazil has no document matches because the catalogue is TFM-specific; the report marks it out of scope and requires a Brazil catalogue.
 
-虚构示例另行运行两次地点查询，均得到 1 个资产候选和 1 个候选原文。HTML/JSON 均成功生成。
+The fictional demo was also queried for both example mines. Each returned one asset candidate and one source passage. HTML and JSON exports succeeded.
 
-## 打包与界面
+## Packaging and interface
 
-成功构建 `mgc_pipeline-0.2.0-py3-none-any.whl`，确认包含查询模块、来源模块和 AidData YAML。安装到独立临时目录，在源码目录外调用该 wheel 中的 CLI，示例查询通过；依赖来自当前测试环境。
+`mgc_pipeline-0.2.0-py3-none-any.whl` built successfully and included the location modules, source modules, and AidData YAML. A wheel installed into an independent temporary directory ran its CLI from outside the source checkout; dependencies came from the current test environment.
 
-浏览器验证本地 `serve` 页面：输入 TFM 后出现候选、草稿计数、歧义提示、来源和段落。UI 的数据来自同一个 `search()` 接口。HTML/JSON 报告是程序交付物，源内容是否正确和符合 blueprint 的研究要求仍需人工判读。
+Browser checks confirmed that the local form returns TFM candidates, draft counts, ambiguity notices, sources, and passages. The interface uses the same `search()` contract as the CLI. English presentation is used throughout the current interface, documentation, examples, and task briefs. Multilingual input remains covered by internal tests.
+
+Reports are software outputs. Whether their source evidence is correct and satisfies the blueprint remains a human research judgment.

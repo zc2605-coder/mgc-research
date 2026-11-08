@@ -1,15 +1,15 @@
-# 三人任务划分
+# Three-person work plan
 
-共同交付：用户输入一个地点，得到相关资产、公司、股权/融资记录、原文出处、来源覆盖与待核查清单。当前 v0.2 已提供可运行的接口和示例，下面三份是下一阶段可独立承接的工作。A/B/C 是负责人占位，尚未给任何人派发通知。
+Shared outcome: enter a location and retrieve related assets, companies, ownership/financing records, original-source passages, coverage gaps, and human follow-up tasks. Version 0.2 provides running interfaces and examples. These three assignments define the next development stage. A/B/C are owner placeholders; no individual has been assigned.
 
-| 任务 | 负责人 | 核心产物 | 对应任务书 |
-|---|---|---|---|
-| 1. 来源发现与数据接入 | A | 地点可用的来源清单、连接器、可追溯文档索引 | [任务 1](tasks/01_sources.md) |
-| 2. 地点匹配与事实提取 | B | 候选地点、字段草稿、冲突与模糊匹配队列 | [任务 2](tasks/02_extraction.md) |
-| 3. 查询界面、输出与集成 | C | 地点输入界面、研究结果页、导出与集成测试 | [任务 3](tasks/03_delivery.md) |
+| Task | Owner | Main deliverable | Brief | GitHub issue |
+|---|---|---|---|---|
+| 1. Source discovery and acquisition | A | Relevant sources, connectors, traceable document index | [Task 1](tasks/01_sources.md) | [#1](https://github.com/zc2605-coder/mgc-research/issues/1) |
+| 2. Location matching and fact extraction | B | Place candidates, field drafts, ambiguity/conflict queues | [Task 2](tasks/02_extraction.md) | [#2](https://github.com/zc2605-coder/mgc-research/issues/2) |
+| 3. Search interface, outputs, and integration | C | Input form, research results, exports, integration tests | [Task 3](tasks/03_delivery.md) | [#3](https://github.com/zc2605-coder/mgc-research/issues/3) |
 
-先共同固定 [接口契约](LOCATION_FRAMEWORK.md)，然后用仓库的虚构 fixtures 并行开发。A/B 先提供模拟返回值，C 不必等待真实网站全部接通。A 的快照进入 B，B 的结果由 C 展示；合并前各自跑单元测试，最后共同跑真实 TFM/AidData 案例与一个不同国家/矿区案例。
+Agree on the [interface contract](LOCATION_FRAMEWORK.md) first, then work independently using synthetic fixtures. A/B can supply mocked outputs so C does not have to wait for every live source. A's snapshots feed B; B's results feed C. Run unit tests before merging, then jointly validate real TFM/AidData inputs and a second country or mine.
 
-建议分支：`feature/source-connectors`、`feature/location-extraction`、`feature/research-interface`。跨文件的 `cli.py` 与主 README 由 C 负责整合，减少冲突；公共 schema 的改动先共同审阅。不要把本地数据、抓取缓存、密钥或人工审核后的结果提交到代码库。
+The parallel branches are `feature/source-connectors`, `feature/location-extraction`, and `feature/research-interface`. Follow the [parallel development guide](PARALLEL_WORK.md) for separate checkouts, starting commands, ownership, and handoffs. C coordinates changes to `cli.py` and the root README. Review shared-schema changes together. Keep local datasets, downloaded caches, credentials, and reviewed research outputs out of the code repository.
 
-验收优先级：先跑通一个真实地点，再处理同名地点与缺失来源，再扩展第二个案例。任何人都不得通过把状态改成 `approved` 来“通过测试”；批准、冲突裁定和来源核查是研究工作，不是自动化成功条件。
+Acceptance order: complete one real location, handle ambiguous names and missing sources, then extend to another case. Changing a record to `approved` is never a way to pass automated tests. Approval, conflict adjudication, and source verification are research tasks.

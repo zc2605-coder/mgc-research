@@ -234,19 +234,19 @@
     {
       "id": "placeName",
       "type": "promptString",
-      "description": "地点、矿区、国家或别名",
+      "description": "Location, mine, country, or alias",
       "default": "Tenke Fungurume"
     },
     {
       "id": "databasePath",
       "type": "promptString",
-      "description": "标准化数据库 JSON 路径",
+      "description": "Path to a standardized database JSON file",
       "default": "outputs/integration.json"
     },
     {
       "id": "searchOutput",
       "type": "promptString",
-      "description": "新的结果目录，每次换一个名称",
+      "description": "New result directory; choose a new name for each run",
       "default": "outputs/place-query-001"
     }
   ]
