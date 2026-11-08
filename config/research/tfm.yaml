@@ -1,0 +1,153 @@
+case_id: tfm
+case_name: Tenke Fungurume
+as_of: '2026-10-29'
+aliases:
+- Tenke Fungurume
+- TFM
+- Tenke-Fungurume
+requirements:
+- family: aiddata
+  priority: required
+  requirement: Use dataset and methodology; select Mining_Site_ID, group Loan_Event_ID;
+    audit original source URLs.
+- family: cgsp
+  priority: required
+  requirement: Compare tracker and company map with AidData; document a candidate
+    outside the financing frame if found.
+- family: cmoc
+  priority: required
+  requirement: Read 2025 ESG, annual and latest interim disclosures by cutoff; distinguish
+    reporting and retrieval dates.
+- family: hkex
+  priority: required
+  requirement: Read original exchange filings for ownership and acquisition/transaction
+    completion.
+- family: itie
+  priority: required
+  requirement: Search host-country records by TFM and legal company name; follow original
+    documents.
+- family: ctcpm
+  priority: required
+  requirement: Record legal company and permit identifiers; historical record is not
+    current ownership proof.
+- family: resourcecontracts
+  priority: required
+  requirement: Extract one located contract clause; track amendments and unresolved
+    bindingness.
+- family: maus
+  priority: required_where_feasible
+  requirement: Use versioned mining polygons and dated imagery as candidate geometry,
+    not ownership or pit counts.
+- family: landry
+  priority: access_audit
+  requirement: Audit both studies and data availability; access is not a condition
+    for completing pilot.
+sources:
+- source_id: aiddata_page
+  family: aiddata
+  title: AidData CFTM 2.0 catalogue
+  url: https://www.aiddata.org/data/aiddatas-chinese-financing-for-transition-minerals-dataset-version-2-0
+  reuse_status: not_assessed
+  role: discovery
+- source_id: cgsp_resources
+  family: cgsp
+  title: CGSP resource library
+  url: https://africamining.chinaglobalsouth.com/resources
+  reuse_status: not_assessed
+  role: discovery
+- source_id: cgsp_projects
+  family: cgsp
+  title: CGSP project discovery
+  url: https://africamining.chinaglobalsouth.com/projects
+  reuse_status: not_assessed
+  role: discovery
+- source_id: cgsp_companies
+  family: cgsp
+  title: CGSP company map
+  url: https://miningafrica.chinaglobalsouth.com/
+  reuse_status: not_assessed
+  role: discovery
+- source_id: cmoc_esg_2025
+  family: cmoc
+  title: CMOC 2025 ESG report
+  url: https://en.cmoc.com/uploadfile/attachment/CMOCEN2025ESG2026033010011000.pdf
+  reuse_status: not_assessed
+  role: evidence_candidate
+- source_id: cmoc_annual_index
+  family: cmoc
+  title: CMOC annual report catalogue
+  url: https://en.cmoc.com/html/InvestorMedia/Performance/Annual/
+  reuse_status: not_assessed
+  role: discovery
+- source_id: cmoc_interim_index
+  family: cmoc
+  title: CMOC interim report catalogue
+  url: https://en.cmoc.com/html/InvestorMedia/Performance/HalfYear/
+  reuse_status: not_assessed
+  role: discovery
+- source_id: cmoc_quarter_index
+  family: cmoc
+  title: CMOC quarterly report catalogue
+  url: https://en.cmoc.com/html/InvestorMedia/Performance/Quarterly/
+  reuse_status: not_assessed
+  role: discovery
+- source_id: hkex_catalogue
+  family: hkex
+  title: HKEX CMOC disclosures
+  url: https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&market=SEHK&stockId=15095
+  reuse_status: not_assessed
+  role: discovery
+- source_id: itie_contract_index
+  family: itie
+  title: ITIE-RDC contracts and disclosures
+  url: https://www.itierdc.net/donnees/?page=28
+  reuse_status: not_assessed
+  role: discovery
+- source_id: ctcpm_tfm
+  family: ctcpm
+  title: CTCPM TFM contract record
+  url: https://www.datawarehouse.ctcpm.cd/cadre/juridique/contrat/principal/details/6/tc
+  reuse_status: not_assessed
+  role: discovery
+- source_id: ctcpm_1996
+  family: ctcpm
+  title: TFM convention 1996
+  url: https://www.datawarehouse.ctcpm.cd/public/upload/contrat/contrat_principal/CONVENTION-TENKE-FUNGURUME-TFM-1996-6723b377e50a1.pdf
+  reuse_status: not_assessed
+  role: evidence_candidate
+- source_id: rc_search
+  family: resourcecontracts
+  title: TFM contract search
+  url: https://www.resourcecontracts.org/search/group?company_name=Tenke+Fungurume+Mining+SARL&lang=fr
+  reuse_status: not_assessed
+  role: discovery
+- source_id: rc_2023_mou
+  family: resourcecontracts
+  title: Gecamines CMOC TFM memorandum 2023
+  url: https://www.resourcecontracts.org/contract/ocds-591adf-8100191404/download/pdf
+  reuse_status: not_assessed
+  role: evidence_candidate
+- source_id: maus_catalogue
+  family: maus
+  title: Global-scale mining polygons Version 2
+  url: https://doi.pangaea.de/10.1594/PANGAEA.942325?format=html
+  reuse_status: not_assessed
+  role: discovery
+- source_id: landry_2025
+  family: landry
+  title: 'Chinese mining investment globally: Who, where, and how?'
+  url: https://www.sciencedirect.com/science/article/abs/pii/S0301420725003228
+  reuse_status: not_assessed
+  role: evidence_candidate
+- source_id: landry_2026
+  family: landry
+  title: Government-control study identified in blueprint
+  url: https://www.sciencedirect.com/science/article/abs/pii/S030142072600111X
+  reuse_status: not_assessed
+  role: evidence_candidate
+- source_id: aiddata_tfm_profile
+  family: aiddata
+  title: AidData TFM profile
+  url: https://docs.aiddata.org/reports/china-transition-minerals-2025/Tenke_Fungurume_Copper_Cobalt_Mine_Chinese_Financing_for_Transition_Minerals.pdf
+  reuse_status: not_assessed
+  role: evidence_candidate

@@ -1,0 +1,17 @@
+# Synthetic example: copy and adapt to a real source's documented semantics.
+id: regional_example
+match:
+  filename: 'regional_*.csv'
+namespace: regional_example_v1
+tables:
+  '*':
+    kind: facility
+    facility_level: facility
+    columns:
+      facility_id: Asset Code
+      facility_name: Asset Label
+      country: Host Nation
+      latitude: North Coordinate
+      longitude: East Coordinate
+      operator: Operating Company
+      source_url: Reference Link

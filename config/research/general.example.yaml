@@ -1,0 +1,20 @@
+# Copy this file and register sources relevant to your place/country.
+# Paths are relative to this YAML file. URLs are fetched only with --fetch.
+title: My location research catalogue
+places: []
+requirements:
+  - family: company_disclosures
+    priority: required
+    requirement: Identify and verify dated company disclosures for this case.
+  - family: host_country_registry
+    priority: required
+    requirement: Verify local permits/legal entities against original records.
+sources: []
+# Example entry (replace placeholders before use):
+# - source_id: my_report
+#   family: company_disclosures
+#   title: Report title and year
+#   local_path: ../../data/report.pdf
+#   url: https://publisher.example/report.pdf
+#   published_date: '2026-01-01'
+#   role: evidence_candidate

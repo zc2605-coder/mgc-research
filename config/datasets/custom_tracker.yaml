@@ -1,0 +1,65 @@
+id: research_tracker
+match:
+  filename: 'Zhe_*.xlsx'
+namespace: mgc_tracker
+event_namespace: aiddata_cftm
+case_context: workbook
+value_maps:
+  country: {DRC: Democratic Republic of the Congo}
+  jurisdiction: {DRC: Democratic Republic of the Congo}
+tables:
+  '*':
+    header_row: 3
+  Facilities:
+    kind: facility
+    facility_level: facility
+    columns:
+      facility_name: name
+      mineral: {column: mineral/product/stage, split: ' / ', index: 0}
+      product: {column: mineral/product/stage, split: ' / ', index: 1}
+      stage: {column: mineral/product/stage, split: ' / ', index: 2}
+      source_url: coordinate_source
+      status: status/date
+  Entities_Relationships:
+    kind: mixed
+    row_rules:
+      entity:
+        columns:
+          entity_id: id
+          entity_name: {column: legal_name/jurisdiction, split: ' / ', index: 0}
+          jurisdiction: {column: legal_name/jurisdiction, split: ' / ', index: 1}
+      relationship:
+        columns:
+          relationship_id: id
+          subject_id: {column: subject_id/type, split: ' / ', index: 0}
+          subject_type: {column: subject_id/type, split: ' / ', index: 1}
+          object_id: {column: object_id/type, split: ' / ', index: 0}
+          object_type: {column: object_id/type, split: ' / ', index: 1}
+          relationship_type: role
+          value: {column: value/denominator, regex: '^([0-9.]+)%', group: 1}
+          denominator: {column: value/denominator, split: ' / ', index: 1}
+  Transactions:
+    kind: transaction
+    columns:
+      transaction_type: type
+      source_url: source
+    optional_columns:
+      tranche: {column: tranche/source_record_ids, regex: '^([A-Z]) /', group: 1}
+      source_record_aliases: tranche/source_record_ids
+    defaults:
+      amount_scope: all_financiers
+      price_basis: nominal_original_currency
+    # Per-column optional mappings are discovered below by normalized aliases.
+  Evidence:
+    kind: evidence
+    columns:
+      field: {column: field/value, split: ' = ', index: 0}
+      value: {column: field/value, split: ' = ', index: 1}
+      supporting_text: supporting_summary
+      page_section: date/page_or_section
+      effective_date: effective/observation_date
+  Tasks_Issues:
+    kind: task
+    columns:
+      owner_person: owner
+      question: question/task

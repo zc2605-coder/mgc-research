@@ -1,0 +1,253 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "MGC: Run TFM case",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "mgc_pipeline",
+        "run",
+        "${workspaceFolder}/../Zhe_TFM.xlsx",
+        "${workspaceFolder}/../Zhe_NB_Cmoc_brasil.xlsx",
+        "${userHome}/Downloads/MGC_TFM_Pilot_Case1.xlsx",
+        "${userHome}/Downloads/AidData_Chinese_Financing_for_Transition_Minerals_Version_2.0.zip",
+        "--case",
+        "Tenke Fungurume",
+        "--output",
+        "outputs/vscode_tfm.xlsx",
+        "--force"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "MGC: Run full integration",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "mgc_pipeline",
+        "run",
+        "${workspaceFolder}/../Zhe_TFM.xlsx",
+        "${workspaceFolder}/../Zhe_NB_Cmoc_brasil.xlsx",
+        "${userHome}/Downloads/MGC_TFM_Pilot_Case1.xlsx",
+        "${userHome}/Downloads/AidData_Chinese_Financing_for_Transition_Minerals_Version_2.0.zip",
+        "--output",
+        "outputs/vscode_integration.xlsx",
+        "--force"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "MGC: Inspect source schemas",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "mgc_pipeline",
+        "inspect",
+        "${workspaceFolder}/../Zhe_TFM.xlsx",
+        "${workspaceFolder}/../Zhe_NB_Cmoc_brasil.xlsx",
+        "${userHome}/Downloads/MGC_TFM_Pilot_Case1.xlsx",
+        "${userHome}/Downloads/AidData_Chinese_Financing_for_Transition_Minerals_Version_2.0.zip",
+        "--output",
+        "outputs/vscode_schema.json"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "MGC: Test all (including TFM/AidData)",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "pytest",
+        "--junitxml=outputs/vscode_tests.xml"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "MGC_TEST_INPUTS": "[\"${workspaceFolder}/../Zhe_TFM.xlsx\", \"${workspaceFolder}/../Zhe_NB_Cmoc_brasil.xlsx\", \"${userHome}/Downloads/MGC_TFM_Pilot_Case1.xlsx\", \"${userHome}/Downloads/AidData_Chinese_Financing_for_Transition_Minerals_Version_2.0.zip\"]"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "MGC: QC TFM output",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "mgc_pipeline",
+        "qc",
+        "outputs/vscode_tfm.xlsx"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "MGC: Run another dataset",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "mgc_pipeline",
+        "run",
+        "${input:datasetPath}",
+        "--output",
+        "${input:outputPath}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "MGC: Start location search (demo)",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "mgc_pipeline",
+        "serve",
+        "--input",
+        "examples/demo/facilities.csv",
+        "--catalog",
+        "examples/demo/sources.yaml",
+        "--workspace",
+        "research/demo"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "MGC: Search a location (existing data)",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "mgc_pipeline",
+        "search",
+        "--place",
+        "${input:placeName}",
+        "--database",
+        "${input:databasePath}",
+        "--output",
+        "${input:searchOutput}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "MGC: Start location search (TFM/AidData)",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "mgc_pipeline",
+        "serve",
+        "--database",
+        "outputs/integration.json",
+        "--catalog",
+        "config/research/tfm.yaml",
+        "--workspace",
+        "research/tfm"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "datasetPath",
+      "type": "promptString",
+      "description": "Path to a CSV, XLSX, JSON, ZIP file or dataset directory"
+    },
+    {
+      "id": "outputPath",
+      "type": "promptString",
+      "description": "New output XLSX path (existing files are protected)",
+      "default": "outputs/custom.xlsx"
+    },
+    {
+      "id": "placeName",
+      "type": "promptString",
+      "description": "地点、矿区、国家或别名",
+      "default": "Tenke Fungurume"
+    },
+    {
+      "id": "databasePath",
+      "type": "promptString",
+      "description": "标准化数据库 JSON 路径",
+      "default": "outputs/integration.json"
+    },
+    {
+      "id": "searchOutput",
+      "type": "promptString",
+      "description": "新的结果目录，每次换一个名称",
+      "default": "outputs/place-query-001"
+    }
+  ]
+}

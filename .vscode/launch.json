@@ -1,0 +1,44 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "MGC: Debug TFM pipeline",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "mgc_pipeline",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "args": [
+        "run",
+        "${workspaceFolder}/../Zhe_TFM.xlsx",
+        "${workspaceFolder}/../Zhe_NB_Cmoc_brasil.xlsx",
+        "${userHome}/Downloads/MGC_TFM_Pilot_Case1.xlsx",
+        "${userHome}/Downloads/AidData_Chinese_Financing_for_Transition_Minerals_Version_2.0.zip",
+        "--case",
+        "Tenke Fungurume",
+        "--output",
+        "outputs/vscode_tfm.xlsx",
+        "--force"
+      ]
+    },
+    {
+      "name": "MGC: Debug tests",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        "MGC_TEST_INPUTS": "[\"${workspaceFolder}/../Zhe_TFM.xlsx\", \"${workspaceFolder}/../Zhe_NB_Cmoc_brasil.xlsx\", \"${userHome}/Downloads/MGC_TFM_Pilot_Case1.xlsx\", \"${userHome}/Downloads/AidData_Chinese_Financing_for_Transition_Minerals_Version_2.0.zip\"]"
+      },
+      "args": [
+        "tests",
+        "-x"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+title: Synthetic demonstration only — not research evidence
+places:
+  - name: 示例铜矿
+    aliases: [Example Copper Mine]
+    country: 示例国
+requirements:
+  - family: demonstration
+    priority: required
+    requirement: Check source passages and provenance in the synthetic demo.
+sources:
+  - source_id: demo_report
+    family: demonstration
+    title: Fictional demo report
+    local_path: report.txt
+    role: evidence_candidate

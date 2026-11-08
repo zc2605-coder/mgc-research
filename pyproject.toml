@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mgc-pipeline"
+version = "0.2.0"
+description = "Provenance-preserving, draft-only integration for critical-minerals research"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["openpyxl>=3.1,<4", "PyYAML>=6,<7"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "requests>=2.32,<3", "beautifulsoup4>=4.12,<5", "pypdf>=5,<7"]
+research = ["requests>=2.32,<3", "beautifulsoup4>=4.12,<5", "pypdf>=5,<7"]
+
+[project.scripts]
+mgc-pipeline = "mgc_pipeline.cli:main"
+mgc-research = "mgc_pipeline.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mgc_pipeline = ["config/datasets/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["integration: opt-in tests using local research files"]

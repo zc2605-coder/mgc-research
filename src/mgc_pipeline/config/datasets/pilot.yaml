@@ -1,0 +1,57 @@
+id: pilot_workbook
+match:
+  filename: 'MGC_*_Pilot*.xlsx'
+namespace: mgc_pilot
+case_context: workbook
+value_maps:
+  country: {DRC: Democratic Republic of the Congo}
+  jurisdiction: {DRC: Democratic Republic of the Congo}
+tables:
+  '*':
+    kind: documentation
+  README:
+    kind: documentation
+    header_row: 3
+  Case_Summary:
+    kind: documentation
+    header_row: 3
+  Source_Register:
+    kind: documentation
+    header_row: 1
+  Report_Back:
+    kind: documentation
+    header_row: 1
+  Facilities:
+    kind: facility
+    header_row: 1
+    facility_level: facility
+  Entities:
+    kind: entity
+    header_row: 1
+  Relationships:
+    kind: relationship
+    header_row: 1
+    columns:
+      subject_id: source_id
+      object_id: target_id
+      value: fact
+  Facility_Activities:
+    kind: activity
+    header_row: 1
+  Evidence:
+    kind: evidence
+    header_row: 1
+    columns:
+      page_section: page / section
+      supporting_text: short supporting passage
+  Issues_Decisions:
+    kind: task
+    header_row: 1
+    columns:
+      next_action: owner / next action
+  Research_Log:
+    kind: task
+    header_row: 1
+    columns:
+      question: action
+      supporting_text: result

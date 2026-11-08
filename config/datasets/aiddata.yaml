@@ -1,0 +1,89 @@
+id: aiddata_cftm
+match:
+  filename: 'AidData_Chinese_Financing_for_Transition_Minerals_Dataset*.xlsx'
+namespace: aiddata_cftm
+event_namespace: aiddata_cftm
+party_separator: '|'
+facility_level: asset_complex
+facility_exclude_regex: '^Unallocable'
+attribution: 'AidData. Chinese Financing for Transition Minerals Dataset, Version 2.0 (2026). Open Data Commons Attribution License (ODC-By). Preserve the original License sheet for terms and notices.'
+tables:
+  '*':
+    kind: unmapped
+  Contents:
+    kind: documentation
+    header_row: 2
+  License:
+    kind: documentation
+    header_row: 2
+  Financial_Contribution:
+    kind: transaction
+    header_row: 1
+    columns:
+      source_record_id: AidData_Record_ID
+      parent_id: null
+      related_activity_ids: Parent_ID
+      facility_name: Mining_Site
+      facility_id: Mining_Site_ID
+      mineral: Transition_Minerals
+      amount: Amount_Original_Currency
+      currency: Original_Currency
+      borrower: Direct_Receiving_Agencies
+      lender: Funding_Agencies
+      source_url: All_Source_URLs
+      recommended_for_aggregates: Recommended_for_Aggregates
+      transaction_type: Flow_Type
+    defaults:
+      amount_type: lender_share
+      amount_scope: chinese_official_finance
+      price_basis: nominal_original_currency
+      transaction_type: loan_contribution
+  Loan_Event:
+    kind: transaction
+    header_row: 1
+    columns:
+      facility_name: Mining_Site
+      facility_id: Mining_Site_ID
+      mineral: Transition_Minerals
+      amount: Chinese_Official_Funding_Amount_Original_Currency
+      currency: Original_Currency
+      borrower: Direct_Receiving_Agencies
+      lender: Chinese_Official_Funding_Agencies
+      source_record_aliases: Associated_AidData_TUFF_Record_IDs
+      recommended_for_aggregates: Recommended_for_Aggregates
+      transaction_type: Flow_Type
+    defaults:
+      amount_type: funding_scope_total
+      amount_scope: chinese_official_finance
+      price_basis: nominal_original_currency
+      transaction_type: loan_event_or_tranche
+  Org_Role:
+    kind: role
+    header_row: 1
+    columns:
+      entity_name: Organization_Name
+      entity_type: Organization_Type
+      participation_role: Organization_Role
+      jurisdiction: Organization_Origin
+      amount: null
+    role_types:
+      Funding_Agencies: finance
+      Cofinancing_Agencies: finance
+      Guarantor: guarantee
+      Collateral_Provider: collateral
+      Security_or_Collateral_Agent: security_agent
+  Mineral_Operation_Ownership:
+    kind: ownership
+    header_row: 1
+    ownership_scale: 100
+    columns:
+      facility_name: Mining_Site
+      facility_id: Mining_Site_ID
+      owner: Equity_Holder
+      ownership_pct: Equity_Percentage
+      object_name: Operator_Owner
+      owner_jurisdiction: Equity_Holder_Origin
+      supporting_text: Ownership_Notes
+    defaults:
+      denominator: reported equity in operator/owner entity
+      direct_or_indirect: unspecified

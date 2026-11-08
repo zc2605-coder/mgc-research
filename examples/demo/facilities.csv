@@ -1,0 +1,3 @@
+facility_id,facility_name,country,mineral,operator,latitude,longitude,aliases
+DEMO001,示例铜矿,示例国,copper,示例矿业公司,,,Example Copper Mine
+DEMO002,Example Nickel Mine,Demo Republic,nickel,Demo Mining Ltd,,,示例镍矿
