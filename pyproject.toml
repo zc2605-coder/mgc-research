@@ -11,8 +11,8 @@ requires-python = ">=3.11"
 dependencies = ["openpyxl>=3.1,<4", "PyYAML>=6,<7"]
 
 [project.optional-dependencies]
-test = ["pytest>=8,<10", "requests>=2.32,<3", "beautifulsoup4>=4.12,<5", "pypdf>=5,<7"]
-research = ["requests>=2.32,<3", "beautifulsoup4>=4.12,<5", "pypdf>=5,<7"]
+test = ["pytest>=8,<10", "requests>=2.32,<3", "beautifulsoup4>=4.12,<5", "pypdf>=5,<7", "fonttools>=4.60,<5"]
+research = ["requests>=2.32,<3", "beautifulsoup4>=4.12,<5", "pypdf>=5,<7", "fonttools>=4.60,<5"]
 
 [project.scripts]
 mgc-pipeline = "mgc_pipeline.cli:main"

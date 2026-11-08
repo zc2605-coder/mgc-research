@@ -5,6 +5,10 @@ aliases:
 - Tenke Fungurume
 - TFM
 - Tenke-Fungurume
+acquisition:
+  cited_domains:
+  - hkexnews.hk
+  - cmoc.com
 requirements:
 - family: aiddata
   priority: required
@@ -76,7 +80,7 @@ sources:
 - source_id: cmoc_annual_index
   family: cmoc
   title: CMOC annual report catalogue
-  url: https://en.cmoc.com/html/InvestorMedia/Performance/Annual/
+  url: https://en.cmoc.com/html/InvestorMedia/Performance/Annals/
   reuse_status: not_assessed
   role: discovery
 - source_id: cmoc_interim_index
