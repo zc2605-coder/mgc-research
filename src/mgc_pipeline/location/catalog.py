@@ -28,6 +28,9 @@ def validate_catalog(config: dict) -> None:
             raise PipelineError("Source role must be discovery or evidence_candidate")
         if not isinstance(spec.get("discovery", {}), dict):
             raise PipelineError("Source discovery settings must be a mapping")
+        notes = spec.get("review_notes", [])
+        if not isinstance(notes, list) or any(not isinstance(note, str) or not note.strip() for note in notes):
+            raise PipelineError("Source review_notes must be a list of non-empty strings")
     for requirement in config.get("requirements", []):
         if not isinstance(requirement, dict) or not isinstance(requirement.get("family"), str):
             raise PipelineError("Each requirement needs a family")
@@ -77,7 +80,7 @@ def prepare_documents(config: dict, workspace: Path, *, fetch: bool = False, ref
         record = {**record, "role": spec.get("role", "evidence_candidate"),
                   "family": spec.get("family", "other"), "source_verified": False,
                   "review_state": "draft", "pages": [], "links": []}
-        for key in ("discovery", "families", "published_date", "published_date_candidate", "discovered_from"):
+        for key in ("discovery", "families", "published_date", "published_date_candidate", "discovered_from", "review_notes"):
             if key in spec:
                 record[key] = spec[key]
         if record.get("access_status") == "retrieved":

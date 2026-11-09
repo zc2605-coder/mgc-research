@@ -33,6 +33,7 @@ Use a new output directory on each run. Without `--fetch`, remote sources are no
 - Content-addressed original files and versioned indexes. Refresh attempts, failures, and historical snapshots remain recorded. A failed refresh is visible as stale cached material on offline replay. Damaged cache files/indexes are not silently trusted.
 - Separate download, text extraction, OCR/low-text, restriction/quarantine, and discovery-gap statuses. Detected instruction/AI-use alerts block discovery; detection is incomplete and human inspection remains necessary.
 - An optional Python `SearchProvider` interface; no web-search service or paid account is configured. Provider snippets remain discovery leads and are not automatically fetched or treated as evidence.
+- Optional [local PDF OCR](01_ocr.md), with explicit source/page limits, immutable derived indexes, per-page recognition provenance, and human visual-review tasks. It runs separately after acquisition and exposes its draft text through the same document interface.
 
 ## Output contract
 
@@ -62,8 +63,10 @@ Publication dates parsed from link labels use `published_date_candidate`; they a
 
 ## Validation and remaining source work
 
+The 9 November update adds optional local OCR and source metadata-review notes. The full suite now passes 102 tests with the local research inputs. The CTCPM low-text PDF produced draft text on all 12 pages; the downstream location search returned its OCR passages with page/index hashes and visual-review issues. See [current project status](../PROJECT_STATUS.md) and [OCR usage](01_ocr.md).
+
 Automated checks cover provenance, format handling, restricted/failed sources, archive safety, immutable history, cache integrity, bounded retrieval, offline replay, and the existing TFM/AidData pipeline. Opt-in integration uses `MGC_TEST_INPUTS` as before.
 
 The live TFM acquisition on 2026-11-08 recorded 29 source records: 25 retrieved, four HTTP 403 failures (two ResourceContracts entries and both Landry entries). It discovered 130 unique URL candidates and retained 12 unique matching AidData rows. Local/downloaded copies of the same dataset and methodology are separate source records with shared underlying bytes. Low-text pages remain flagged. All nine required families have access records or gaps; none is marked research-complete.
 
-The CMOC annual-report directory was corrected through the company's own navigation to `Performance/Annals/`. Dynamic HKEX searches and the CGSP company map still need targeted connectors or manual work; static reports linked from CMOC and dataset citations are available. Maus data-file links are recorded without downloading large geospatial files or claiming spatial analysis. ResourceContracts/Landry barriers are not bypassed. General web discovery, OCR, spatial interpretation, and comprehensive literature review remain separate work.
+The CMOC annual-report directory was corrected through the company's own navigation to `Performance/Annals/`. Dynamic HKEX searches and the CGSP company map still need targeted connectors or manual work; static reports linked from CMOC and dataset citations are available. Maus data-file links are recorded without downloading large geospatial files or claiming spatial analysis. ResourceContracts/Landry barriers are not bypassed. General web discovery, spatial interpretation, and comprehensive literature review remain separate work. Optional OCR now handles low-text PDF pages; its transcription still requires visual checking.

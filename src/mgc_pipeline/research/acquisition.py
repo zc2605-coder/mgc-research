@@ -94,6 +94,8 @@ def acquire(config: dict, workspace: Path, *, place: str, inputs: list[Path] = (
         LOG.info("Source %s", spec["source_id"])
         document = prepare_documents({"sources": [spec]}, workspace, fetch=fetch, refresh=refresh)[0]
         add_document(document)
+        for note in spec.get("review_notes", []):
+            ws.task("source_metadata_review", note, source_id=spec["source_id"], source_hash=document.get("sha256"), source_url=spec.get("url"))
         discoveries.extend(discover_links(document, terms, as_of=config.get("as_of")))
     for path in inputs:
         LOG.info("Dataset source crosswalk %s", path.name)

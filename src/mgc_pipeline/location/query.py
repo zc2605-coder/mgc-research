@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import re
 import unicodedata
 from dataclasses import dataclass
@@ -165,6 +166,8 @@ def search(query: LocationQuery, db: Database | None = None, *, documents: list[
         view = {k: source.get(k) for k in ("source_id", "family", "title", "url", "resolved_url", "role", "sha256", "retrieved_at", "published_date", "error")}
         view.update(access_status=status, matched_passages=0, returned_passages=0, source_verified=False)
         coverage.append(view)
+        for note in source.get("review_notes", []):
+            issue("source_metadata_review", note, source_id=source["source_id"])
         if status != "retrieved":
             issue("source_gap", "Source unavailable, outside catalogue scope, or not fetched; coverage is incomplete.", source_id=source["source_id"], detail=status)
             continue
@@ -178,10 +181,14 @@ def search(query: LocationQuery, db: Database | None = None, *, documents: list[
             continue
         if source.get("ocr_required_pages") or not any(p.get("text", "").strip() for p in source.get("pages", [])):
             issue("source_text_gap", "Some source content needs OCR, a dynamic-page connector, or manual extraction.", source_id=source["source_id"], pages=source.get("ocr_required_pages", []))
+        if source.get("ocr", {}).get("text_pages"):
+            issue("ocr_visual_review", "OCR text is a machine transcription. Compare names, numbers and clauses with the original PDF before using a passage.",
+                  source_id=source["source_id"], pages=source["ocr"]["text_pages"])
         seen = set()
         for page in source.get("pages", []):
             if page.get("needs_ocr"):
                 continue
+            page_hash = hashlib.sha256(page.get("text", "").encode()).hexdigest()
             for start, end, excerpt, matched in _passages(page, terms):
                 key = (page.get("page"), start, end)
                 if key in seen:
@@ -189,13 +196,19 @@ def search(query: LocationQuery, db: Database | None = None, *, documents: list[
                 seen.add(key)
                 view["matched_passages"] += 1
                 matched_total += 1
-                claim = {"claim_id": stable_id("passage", source["sha256"], key, normalize(query.place)),
+                claim = {"claim_id": stable_id("passage", source["sha256"], page_hash, key, normalize(query.place)),
                          "object_id": None, "field": "source_passage", "value": excerpt,
                          "query_place": query.place, "matched_terms": matched,
                          "source_id": source["source_id"], "source_hash": source["sha256"],
                          "source_url": source.get("url"), "source_title": source.get("title"),
                          "source_date": source.get("published_date"), "retrieved_at": source.get("retrieved_at"),
                          "page": page.get("page"), "page_section": page.get("locator"),
+                         "source_snapshot_id": source.get("snapshot_id"), "source_index_sha256": source.get("index_sha256"),
+                         "page_text_sha256": page_hash, "page_text_method": page.get("method"),
+                         "text_offset_basis": "indexed_page_text", "ocr_review_required": page.get("method") == "ocr_tesseract",
+                         "ocr_provenance": {k: page.get("ocr", {}).get(k) for k in (
+                             "engine_version", "languages", "language_model_sha256", "image_path", "image_sha256", "mean_word_confidence")}
+                             if page.get("method") == "ocr_tesseract" else None,
                          "char_start": start, "char_end": end, "extraction_method": "keyword_passage",
                          "review_state": "draft", "source_verified": False, "researcher": "", "reviewer": "",
                          "manual_review": True, "source_role": source.get("role", "evidence_candidate")}

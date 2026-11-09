@@ -56,7 +56,7 @@ Suspected prompt injection or AI-use restrictions in indexed documents trigger q
 
 ## Limits and next steps
 
-This is not a whole-web search engine. Search APIs, dynamic-site connectors, scanned-document OCR, coordinate search, a global gazetteer, structured contract interpretation, and authenticated independent review are not implemented. Website changes, access restrictions, snapshot age, and source permissions require per-source handling. A textual mention does not establish place identity; country filtering applies only to structured assets.
+This is not a whole-web search engine. Search APIs, dynamic-site connectors, coordinate search, a global gazetteer, structured contract interpretation, and authenticated independent review are not implemented. [Optional local OCR](tasks/01_ocr.md) supplies draft text from low-text PDF pages with source/index/page hashes and visual-review flags. Website changes, access restrictions, snapshot age, and source permissions require per-source handling. A textual mention does not establish place identity; country filtering applies only to structured assets.
 
 The form binds to `127.0.0.1`, loads inputs at startup, and does not fetch documents during a query. Cache workspaces support one writer, not concurrent editing. A shared application will need a database, access controls, and a release workflow. Do not expose this basic local server to the public internet.
 

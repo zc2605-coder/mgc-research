@@ -101,6 +101,17 @@ def read_index(ws: Workspace, source: dict) -> dict:
     return json.loads(indexed.read_text(encoding="utf-8"))
 
 
+def save_index(ws: Workspace, source_hash: str, index: dict) -> tuple[str, str]:
+    """Store an immutable interpretation of the original bytes."""
+    digest = hashlib.sha256((dumps(index) + "\n").encode()).hexdigest()
+    path = f"index/{source_hash}-{digest}.json"
+    if ws.path(path).exists() and hashlib.sha256(ws.path(path).read_bytes()).hexdigest() != digest:
+        path = f"index/{source_hash}-{digest}-{uuid4().hex}.json"
+    if not ws.path(path).exists():
+        atomic_json(ws.path(path), index)
+    return path, digest
+
+
 def fetch_source(ws: Workspace, spec: dict, *, refresh: bool = False) -> dict:
     records = ws.read("sources")
     sid = spec.get("source_id") or stable_id("doc", spec.get("url"), spec.get("local_path"))
@@ -141,14 +152,19 @@ def fetch_source(ws: Workspace, spec: dict, *, refresh: bool = False) -> dict:
         record.update(sha256=digest, bytes=len(data), cached_path=str(cached.relative_to(ws.root)),
                       retrieved_at=now(), retrieval_status="downloaded")
         pages, detected_title, links = index_file(cached, record.get("content_type", ""))
-        alerts = [{"page": p["page"], "excerpt": p["text"][max(0,m.start()-80):m.end()+180]} for p in pages for m in ALERT.finditer(p["text"])]
         index = {"pages": pages, "links": links}
-        index_digest = hashlib.sha256((dumps(index) + "\n").encode()).hexdigest()
-        index_path = f"index/{digest}-{index_digest}.json"
-        if ws.path(index_path).exists() and hashlib.sha256(ws.path(index_path).read_bytes()).hexdigest() != index_digest:
-            index_path = f"index/{digest}-{index_digest}-{uuid4().hex}.json"
-        if not ws.path(index_path).exists():
-            atomic_json(ws.path(index_path), index)
+        base_digest = hashlib.sha256((dumps(index) + "\n").encode()).hexdigest()
+        # Local inputs are re-read; retain OCR only if both bytes and native parsing
+        # are unchanged. A new source or parser interpretation invalidates it.
+        if existing and existing.get("ocr") and existing.get("sha256") == digest and existing.get("base_index_sha256") == base_digest:
+            try:
+                index = read_index(ws, existing)
+                pages, links = index["pages"], index.get("links", [])
+                record.update(ocr=existing["ocr"], base_index_sha256=base_digest)
+            except (OSError, ValueError, KeyError, PipelineError):
+                pass
+        alerts = [{"page": p["page"], "excerpt": p["text"][max(0,m.start()-80):m.end()+180]} for p in pages for m in ALERT.finditer(p["text"])]
+        index_path, index_digest = save_index(ws, digest, index)
         readable = any(p["text"].strip() and not p["needs_ocr"] for p in pages)
         extraction = "indexed" if readable else "ocr_required" if pages and any(p["needs_ocr"] for p in pages) else "no_usable_text"
         if record.get("content_type", "").startswith("text/html") and not readable:
