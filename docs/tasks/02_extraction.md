@@ -2,6 +2,8 @@
 
 Goal: associate queries with appropriate asset candidates and produce verifiable field drafts while preserving ambiguity and contradictions.
 
+Status: the first deterministic extraction milestone is implemented on `feature/location-extraction`. See the [B-to-C handoff](02_extraction_handoff.md) and [validation record](02_extraction_validation.md) for the interface, examples, tested coverage and remaining limits.
+
 Primary files: `location/query.py`, `entity_resolution/`, `facility_resolution/`, `evidence/`, `relationships/`, and `transactions/`. The foundation supports Unicode names, aliases, country queries, explicit record links, and source-text windows. General semantic fact extraction remains future work.
 
 - Define query semantics for mines, facilities, cities, and countries; add location hierarchy and alias tests; keep multiple same-name results available for researcher selection.

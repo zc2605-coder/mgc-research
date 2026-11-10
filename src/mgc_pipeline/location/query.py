@@ -4,28 +4,15 @@ from __future__ import annotations
 import copy
 import hashlib
 import re
-import unicodedata
 from dataclasses import dataclass
 from itertools import zip_longest
 
 from ..errors import PipelineError
-from ..models import Database, dumps, stable_id
+from ..models import Database, stable_id
 from ..research.sources import ALERT
-
-
-def normalize(value: object) -> str:
-    value = unicodedata.normalize("NFKC", str(value or "")).casefold()
-    return " ".join("".join(c if c.isalnum() else " " for c in value).split())
-
-
-def contains(text: str, term: str) -> bool:
-    """Whole tokens for Latin names/acronyms; contiguous matching for CJK names."""
-    haystack, needle = normalize(text), normalize(term)
-    if not needle:
-        return False
-    if re.search(r"[\u3400-\u9fff]", needle):
-        return needle in haystack
-    return f" {needle} " in f" {haystack} "
+from .text import contains, normalize
+from .matching import KINDS, matching_context
+from .extraction import extract_fields, conflict_groups, transaction_candidates
 
 
 @dataclass(frozen=True)
@@ -34,26 +21,23 @@ class LocationQuery:
     country: str = ""
     aliases: tuple[str, ...] = ()
     max_passages: int = 50
+    kind: str = "auto"
+    selected_candidate_ids: tuple[str, ...] = ()
+    max_field_claims: int = 300
 
     def __post_init__(self):
         if not normalize(self.place) or len(self.place) > 200:
             raise PipelineError("Enter a place name (1–200 characters)")
         if not 1 <= self.max_passages <= 500:
             raise PipelineError("max_passages must be between 1 and 500")
+        if self.kind not in KINDS:
+            raise PipelineError("Query kind must be auto, asset, city, region, or country")
+        if not 1 <= self.max_field_claims <= 1000:
+            raise PipelineError("max_field_claims must be between 1 and 1000")
 
 
 def query_terms(query: LocationQuery, catalog: dict) -> list[str]:
-    terms = [query.place, *query.aliases]
-    places = list(catalog.get("places", []))
-    if catalog.get("case_name"):
-        places.append({"name": catalog["case_name"], "aliases": catalog.get("aliases", [])})
-    matches = [p for p in places if normalize(query.place) in
-               {normalize(x) for x in [p["name"], *p.get("aliases", [])]}
-               and (not query.country or not p.get("country") or normalize(query.country) == normalize(p["country"]))]
-    # Ambiguous alias definitions cannot supply an automatic canonical place.
-    if len(matches) == 1:
-        terms.extend([matches[0]["name"], *matches[0].get("aliases", [])])
-    return list(dict.fromkeys(t for t in terms if normalize(t)))
+    return matching_context(query, Database(), catalog)["terms"]
 
 
 def _draft(row: dict) -> dict:
@@ -127,32 +111,20 @@ def _passages(page: dict, terms: list[str]):
 def search(query: LocationQuery, db: Database | None = None, *, documents: list[dict] = (), catalog: dict | None = None) -> dict:
     catalog = catalog or {}
     db = db or Database()
-    terms = query_terms(query, catalog)
-    candidates = []
-    for asset in db.tables["Complexes_Facilities"]:
-        if query.country and normalize(asset.get("country")) != normalize(query.country):
-            continue
-        aliases = asset.get("aliases") or []
-        names = [asset.get("canonical_name", ""), *(aliases if isinstance(aliases, list) else [aliases])]
-        exact = any(normalize(n) == normalize(t) for n in names for t in terms)
-        partial = any(contains(n, t) for n in names for t in terms)
-        country_match = any(normalize(asset.get("country")) == normalize(t) for t in terms)
-        if exact or partial or country_match:
-            candidates.append({"object_id": asset["object_id"], "name": asset.get("canonical_name"),
-                               "country": asset.get("country"), "object_type": asset.get("object_type"),
-                               "match_reason": "exact_name_or_alias" if exact else "name_contains" if partial else "country_collection",
-                               "identity_confirmed": False})
-    candidates.sort(key=lambda c: (c["match_reason"], c["name"] or "", c["object_id"]))
-    tables = select_tables(db, candidates)
+    context = matching_context(query, db, catalog)
+    terms, candidates = context["terms"], context["candidates"]
+    tables = select_tables(db, context["active"])
     issues = []
 
     def issue(kind: str, message: str, **detail):
         issues.append({"issue_id": stable_id("issue", query.place, kind, detail), "issue_type": kind,
                        "question": message, "status": "open", "owner": "", "reviewer": "", **detail})
 
+    for kind, message, detail in context["issues"]:
+        issue(kind, message, **detail)
     if not candidates:
         issue("no_local_asset_match", "No matching asset in the supplied data; this does not establish absence.")
-    if len([c for c in candidates if c["match_reason"] != "country_collection"]) > 1:
+    if len(candidates) > 1 and not context["collection"]:
         issue("ambiguous_place", "Multiple asset candidates remain separate. A researcher must resolve identity and complex/facility level.",
               candidate_ids=[c["object_id"] for c in candidates])
     scoped = not catalog.get("case_name") or any(normalize(t) in {normalize(catalog["case_name"]),
@@ -235,7 +207,32 @@ def search(query: LocationQuery, db: Database | None = None, *, documents: list[
         requirements.append({**req, "registered": len(family), "retrieved": sum(s["access_status"] == "retrieved" for s in family),
                              "matched_passages": sum(s["matched_passages"] for s in family), "verified": 0,
                              "status": "human_review_required" if any(s["matched_passages"] for s in family) else "coverage_gap"})
-    return {"schema_version": "location-query/1", "query": {"place": query.place, "country": query.country, "terms": terms},
+    extracted = extract_fields(list(documents) if scoped else [], context["active"], context["extraction_terms"],
+                               db.tables["Entities"], collection=context["collection"], limit=query.max_field_claims,
+                               known_countries=tuple({r["country"] for r in db.tables["Complexes_Facilities"] if r.get("country")}))
+    issues.extend(extracted["issues"])
+    conflicts = conflict_groups(extracted["claims"])
+    events = transaction_candidates(extracted["claims"])
+    if events:
+        issue("transaction_scope_review", "Document transaction candidates are excluded from totals. Check event identity, parent labels, amount type and currency before aggregation.",
+              transaction_candidate_ids=[t["transaction_candidate_id"] for t in events])
+    ambiguous_actors = [c["claim_id"] for c in extracted["claims"] if len(c["actor_entity_candidates"]) > 1]
+    if ambiguous_actors:
+        issue("ambiguous_actor", "An actor name matches multiple legal entities; keep candidates separate.", claim_ids=ambiguous_actors)
+    for conflict in conflicts:
+        issue("conflicting_field_claims", "Retain both source claims. Check identity, date, denominator and source before deciding.",
+              conflict_id=conflict["conflict_id"], claim_ids=conflict["claim_ids"])
+    if extracted["claims"]:
+        issue("field_claim_review", "Document fields are unlinked drafts. Confirm asset versus legal entity, actor, scope, date and original source before importing any fact.")
+    return {"schema_version": "location-query/1", "query": {"place": query.place, "country": query.country, "terms": terms,
+                "kind": query.kind, "selected_candidate_ids": list(query.selected_candidate_ids)},
+            "selection": {"active_candidate_ids": [c["object_id"] for c in context["active"]],
+                          "collection": context["collection"], "identity_confirmed": False},
+            "field_claims": extracted["claims"], "field_coverage": extracted["coverage"], "conflict_groups": conflicts,
+            "transaction_candidates": events,
+            "extraction_scope": {"version": extracted["extractor_version"], "statements_scanned": extracted["statements_scanned"],
+                                 "claim_limit": query.max_field_claims, "independent_of_passage_limit": True,
+                                 "limitations": "Conservative English/Chinese statement rules only. No pronoun resolution, general table parsing, identity decisions or financial aggregation. Unextracted fields remain unknown."},
             "review_state": "draft", "candidates": candidates, "tables": tables, "document_claims": excerpts,
             "discovery_hits": discovery, "source_coverage": coverage, "required_sources": requirements, "issues": issues,
             "scope": {"document_passages_found": matched_total, "document_passages_returned": len(excerpts)+len(discovery),

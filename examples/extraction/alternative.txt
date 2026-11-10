@@ -1,0 +1,4 @@
+FICTIONAL TEST DATA. Deliberately contradictory fixture for manual review.
+
+As of 2025-01-01, Example Mining Ltd holds a 70% direct equity interest in Falcon Mine.
+As of 2024-01-01, Example Mining Ltd holds a 60% direct equity interest in Falcon Mine.

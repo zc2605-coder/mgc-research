@@ -1,0 +1,12 @@
+FICTIONAL TEST DATA. These statements are software fixtures, not research evidence.
+
+As of 2025-01-01, Example Mining Ltd holds an 80% direct equity interest in Falcon Mine.
+Falcon Mine produces copper cathodes and cobalt hydroxide.
+Falcon Mine is operated by Example Mining Ltd.
+Falcon Mine mines copper.
+In 2020, Example Bank provided a USD 100 million syndicated loan to Falcon Mine; Loan_Event_ID: DEMO_PARENT.
+In 2020, Example Bank provided a USD 40 million loan tranche to Falcon Mine; Loan_Event_ID: DEMO_CHILD; Parent_Loan_Event_ID: DEMO_PARENT.
+Example Bank provided a $0 grant to Falcon Mine.
+
+Birch Mine produces lithium carbonate.
+Example Mining Ltd owns 60% of Birch Mine.

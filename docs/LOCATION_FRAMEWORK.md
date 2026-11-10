@@ -20,19 +20,19 @@ flowchart LR
 
 ## Inputs and interfaces
 
-- `LocationQuery(place, country='', aliases=(), max_passages=50)`: one query. Repeat `--place` in the CLI. Multilingual names are supported. Country filtering uses the exact country label in structured data; there is no automatic geocoding.
+- `LocationQuery(place, country='', aliases=(), max_passages=50, kind='auto', selected_candidate_ids=(), max_field_claims=300)`: one query. Repeat `--place` in the CLI. Multilingual names are supported. Country filtering uses the exact country label in structured data; there is no automatic geocoding.
 - `Database`: the existing nine-table internal model. Asset complexes, physical facilities, and legal entities remain distinct.
 - `load_catalog(path) -> dict`: source catalogue loader. Relative paths resolve against the YAML directory. `places` contains researcher-maintained aliases, `requirements` identifies required source families, and `sources` registers documents or discovery pages.
 - `prepare_documents(catalog, workspace, fetch=False, refresh=False) -> list[dict]`: processes registered sources only. Network access requires `--fetch`; 403/404/timeouts remain gaps. Local documents are reread each invocation to detect changed content.
 - Source snapshot fields: `source_id, family, role, url/local_path, sha256, retrieved_at, published_date, access_status, pages`. Page fields: `page, locator, text, method, needs_ocr`.
-- `search(query, db, documents=..., catalog=...) -> dict`: pure query, with no network or state writes. The `location-query/1` contract includes `candidates, tables, document_claims, discovery_hits, source_coverage, required_sources, issues, scope`.
+- `search(query, db, documents=..., catalog=...) -> dict`: pure query, with no network or state writes. The `location-query/1` contract retains `candidates, tables, document_claims, discovery_hits, source_coverage, required_sources, issues, scope` and adds `selection, field_claims, field_coverage, conflict_groups, transaction_candidates, extraction_scope`. See the [B handoff](tasks/02_extraction_handoff.md).
 - `save_reports(results, new_directory)`: writes `results.json` and a self-contained `report.html`. Existing run directories cannot be overwritten.
 
 Queries match names, aliases, or countries. Multiple candidates remain separate; name similarity never authorizes a merge. Financial and ownership records follow explicit asset, transaction, relationship, and source-row links. Queries do not expand to unrelated operations through a shared parent company. Amount types, currencies, parent/child groups, and aggregation exclusions remain intact.
 
 ## Extraction boundaries
 
-Structured observations retain their mapped values and provenance. Document extraction currently returns relevant source-text windows with page numbers, exact character ranges, hashes, and retrieval dates. It does not assign every nearby percentage or amount to the queried mine. Each passage has `object_id=null` until a researcher confirms the entity and factual relationship.
+Structured observations retain their mapped values and provenance. Document extraction returns relevant source-text windows and conservative statement-rule field drafts with page numbers, exact character ranges, hashes, and retrieval dates. New field drafts are separate from imported tables; unsupported forms remain unextracted. Explicit location hierarchy and candidate filters are documented in the [B handoff](tasks/02_extraction_handoff.md). It does not assign every nearby percentage or amount to the queried mine. Each passage has `object_id=null` until a researcher confirms the entity and factual relationship.
 
 Catalogue pages use `role: discovery` and appear in `discovery_hits`, outside evidence-candidate claims. Original reports/contracts may use `evidence_candidate`, but successful retrieval never verifies their contents. `retrieved_at` records fetching; `published_date` records a registered publication date. Neither substitutes for the other.
 
@@ -44,7 +44,7 @@ Catalogue pages use `role: discovery` and appear in `discovery_hits`, outside ev
 |---|---|---|
 | Datasets | `ingestion/`, `schema_mapping/`, `pipeline.py` | Heterogeneous readers, schema mapping, nine-table model |
 | Acquisition | `research/sources.py`, `research/store.py`, `location/catalog.py` | Public sources, snapshots, access records, audit chain |
-| Matching and extraction | `location/query.py` | Candidate places, linked records, source passages, coverage |
+| Matching and extraction | `location/query.py`, `location/matching.py`, `location/extraction.py`, `location/text.py` | Candidate places, explicit hierarchy, linked records, source passages, field drafts, conflicts, coverage |
 | Entry points | `cli.py`, `main_pipeline.py`, `location/web.py` | CLI, compatibility entry point, local form |
 | Delivery | `location/report.py` | HTML and complete JSON |
 

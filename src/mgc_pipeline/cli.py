@@ -42,6 +42,9 @@ def main(argv: list[str] | None = None) -> int:
             cmd.add_argument("--country", default="", help="Exact country label in structured data")
             cmd.add_argument("--alias", action="append", default=[])
             cmd.add_argument("--max-passages", type=int, default=50)
+            cmd.add_argument("--query-kind", choices=["auto", "asset", "city", "region", "country"], default="auto")
+            cmd.add_argument("--candidate-id", action="append", default=[], help="Repeat to filter matched asset candidates; does not confirm identity")
+            cmd.add_argument("--max-field-claims", type=int, default=300)
             cmd.add_argument("--output", type=Path, required=True, help="New output directory for HTML and JSON")
         else:
             cmd.add_argument("--port", type=int, default=8765)
@@ -65,11 +68,13 @@ def main(argv: list[str] | None = None) -> int:
             db = read_output(args.database) if args.database else run(args.input, config_paths=args.config) if args.input else Database()
             documents = prepare_documents(catalog, args.workspace, fetch=args.fetch, refresh=args.refresh) if catalog["sources"] else []
             if args.command == "search":
-                results = [search(LocationQuery(place, args.country, tuple(args.alias), args.max_passages), db,
+                results = [search(LocationQuery(place, args.country, tuple(args.alias), args.max_passages,
+                                                args.query_kind, tuple(args.candidate_id), args.max_field_claims), db,
                                   documents=documents, catalog=catalog) for place in args.place]
                 print(dumps({"outputs": save_reports(results, args.output), "claims_are_draft": True,
                              "queries": [{"place": r["query"]["place"], "candidates": len(r["candidates"]),
-                                          "document_claims": len(r["document_claims"]), "issues": len(r["issues"])} for r in results]}))
+                                          "document_claims": len(r["document_claims"]), "field_claims": len(r["field_claims"]),
+                                          "conflicts": len(r["conflict_groups"]), "issues": len(r["issues"])} for r in results]}))
             else:
                 from .location.web import make_server
                 with make_server(db, documents, catalog, port=args.port) as server:

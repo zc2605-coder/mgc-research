@@ -1,0 +1,30 @@
+title: Fictional extraction and conflict demonstration
+places:
+  - place_id: demo_country
+    name: Exampleland
+    kind: country
+    aliases: [Example Country]
+  - place_id: demo_city
+    name: Falcon City
+    kind: city
+    parent_id: demo_country
+  - place_id: demo_asset
+    name: Falcon Mine
+    aliases: [Falcon Demo]
+    kind: asset
+    parent_id: demo_city
+requirements:
+  - family: demonstration
+    priority: required
+    requirement: Check draft fields, exact text, conflicting ownership, and parent/child amounts.
+sources:
+  - source_id: fictional_report
+    family: demonstration
+    title: Fictional report with explicit statements
+    local_path: report.txt
+    role: evidence_candidate
+  - source_id: fictional_alternative
+    family: demonstration
+    title: Fictional conflicting report
+    local_path: alternative.txt
+    role: evidence_candidate

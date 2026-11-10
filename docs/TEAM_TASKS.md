@@ -12,4 +12,6 @@ Agree on the [interface contract](LOCATION_FRAMEWORK.md) first, then work indepe
 
 The parallel branches are `feature/source-connectors`, `feature/location-extraction`, and `feature/research-interface`. Follow the [parallel development guide](PARALLEL_WORK.md) for separate checkouts, starting commands, ownership, and handoffs. C coordinates changes to `cli.py` and the root README. Review shared-schema changes together. Keep local datasets, downloaded caches, credentials, and reviewed research outputs out of the code repository.
 
+B's first working milestone now includes explicit location hierarchy, field drafts, conflict groups and source-namespaced transaction candidates. The [B handoff](tasks/02_extraction_handoff.md) documents additive CLI/report changes for C to preserve. Its branch builds on A's source and OCR work; integration into `main` remains separate.
+
 Acceptance order: complete one real location, handle ambiguous names and missing sources, then extend to another case. Changing a record to `approved` is never a way to pass automated tests. Approval, conflict adjudication, and source verification are research tasks.
