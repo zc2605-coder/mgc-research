@@ -10,9 +10,10 @@ from itertools import zip_longest
 from ..errors import PipelineError
 from ..models import Database, stable_id
 from ..research.sources import ALERT
-from .text import contains, normalize
+from .text import contains, normalize, names
 from .matching import KINDS, matching_context
 from .extraction import extract_fields, conflict_groups, transaction_candidates
+from .event_review import event_reviews
 
 
 @dataclass(frozen=True)
@@ -209,10 +210,17 @@ def search(query: LocationQuery, db: Database | None = None, *, documents: list[
                              "status": "human_review_required" if any(s["matched_passages"] for s in family) else "coverage_gap"})
     extracted = extract_fields(list(documents) if scoped else [], context["active"], context["extraction_terms"],
                                db.tables["Entities"], collection=context["collection"], limit=query.max_field_claims,
-                               known_countries=tuple({r["country"] for r in db.tables["Complexes_Facilities"] if r.get("country")}))
+                               known_countries=tuple({r["country"] for r in db.tables["Complexes_Facilities"] if r.get("country")}),
+                               known_assets=tuple(n for r in db.tables["Complexes_Facilities"] for n in names(r) if n))
     issues.extend(extracted["issues"])
     conflicts = conflict_groups(extracted["claims"])
     events = transaction_candidates(extracted["claims"])
+    event_matches, event_matches_limited = event_reviews(extracted["claims"])
+    for match in event_matches:
+        issue("possible_duplicate_loan", "These loan observations may describe the same event. Check parties, date, currency and amount scope; do not add or merge them automatically.",
+              review_id=match["review_id"], claim_ids=match["claim_ids"])
+    if event_matches_limited:
+        issue("event_comparison_limit", "Potential event comparisons were limited; narrow the query for additional review.")
     if events:
         issue("transaction_scope_review", "Document transaction candidates are excluded from totals. Check event identity, parent labels, amount type and currency before aggregation.",
               transaction_candidate_ids=[t["transaction_candidate_id"] for t in events])
@@ -230,9 +238,10 @@ def search(query: LocationQuery, db: Database | None = None, *, documents: list[
                           "collection": context["collection"], "identity_confirmed": False},
             "field_claims": extracted["claims"], "field_coverage": extracted["coverage"], "conflict_groups": conflicts,
             "transaction_candidates": events,
+            "event_match_candidates": event_matches,
             "extraction_scope": {"version": extracted["extractor_version"], "statements_scanned": extracted["statements_scanned"],
                                  "claim_limit": query.max_field_claims, "independent_of_passage_limit": True,
-                                 "limitations": "Conservative English/Chinese statement rules only. No pronoun resolution, general table parsing, identity decisions or financial aggregation. Unextracted fields remain unknown."},
+                                 "limitations": "Bounded statement and narrative rules only. Context associations and potential repeated loans need human review. General table parsing, unrestricted coreference, identity decisions and financial aggregation are not automated. Unextracted fields remain unknown."},
             "review_state": "draft", "candidates": candidates, "tables": tables, "document_claims": excerpts,
             "discovery_hits": discovery, "source_coverage": coverage, "required_sources": requirements, "issues": issues,
             "scope": {"document_passages_found": matched_total, "document_passages_returned": len(excerpts)+len(discovery),

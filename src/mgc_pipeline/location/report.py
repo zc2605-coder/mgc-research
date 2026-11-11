@@ -61,17 +61,25 @@ def render(results: list[dict] = (), *, interactive: bool = False, error: str = 
         if any(i["issue_type"] == "ambiguous_place" for i in result["issues"]):
             chunks.append('<p class="banner">Multiple candidates or asset levels remain unresolved. Candidate counts are not counts of confirmed mines.</p>')
         chunks.append(table(result["candidates"], [("name", "Place candidate"), ("country", "Country"), ("object_type", "Type"), ("match_reason", "Match reason"), ("object_id", "Candidate ID"), ("selected", "Included")]))
-        chunks.append('<h2>Extracted field drafts</h2><p>Each field below comes from an explicit statement rule. Candidate links and company identities remain unconfirmed. Missing fields mean no supported extraction, not verified absence.</p>')
+        chunks.append('<h2>Extracted field drafts</h2><p>Fields come from statement rules or bounded context candidates. Check the quoted context anchors before accepting an association. Candidate links and company identities remain unconfirmed. Missing fields mean no supported extraction, not verified absence.</p>')
         chunks.append(table(result.get("field_coverage", []), [("field", "Field"), ("draft_claims", "Drafts"), ("status", "Coverage")]))
         for claim in result.get("field_claims", []):
+            currency_note = ""
+            if claim["field"] == "financing_amount":
+                currency_note = f' · Currency: {e(claim.get("currency") or "unresolved")} ({e(claim.get("currency_symbol"))})'
+            anchors = "".join(f'<small>Association anchor — requires review</small><blockquote>{e(s["text"])}</blockquote>'
+                              for s in claim.get("evidence_spans", []) if s["role"] == "association_anchor")
             detail = {k: claim.get(k) for k in ("candidate_object_ids", "object_candidate", "actor_mention", "actor_entity_candidates",
-                "direct_or_indirect", "denominator", "target_type", "currency", "currency_symbol", "amount_type", "amount_scope", "price_basis",
+                "observation_kind", "target_attribution", "evidence_spans", "borrower_mentions", "signatory_mentions", "lender_text", "party_attribution",
+                "direct_or_indirect", "denominator", "target_type", "intermediary_entity_mention", "currency", "currency_symbol", "amount_type", "amount_scope", "amount_role", "price_basis",
+                "narrative_event_id", "narrative_parent_event_id", "related_narrative_event_id", "purpose_equity_percentage", "purpose_equity_path", "tranche_label",
                 "source_event_id", "source_parent_event_id", "aggregation_status", "effective_date", "effective_date_precision",
                 "date_candidates", "date_attribution", "source_date", "source_file", "context_text", "context_char_start", "context_char_end", "extraction_rule", "source_hash", "page_text_sha256", "source_snapshot_id",
                 "char_start", "char_end", "ocr_review_required", "ocr_provenance") if claim.get(k) is not None}
             chunks.append(f'<article class="card" id="{e(claim["claim_id"])}"><strong>{e(claim["field"])}: {e(claim["value"])}</strong> · draft'
+                          f'<p><small>Meaning: {e(claim.get("amount_type") or claim.get("observation_kind", "statement"))}{currency_note} · Association: {e(claim.get("target_attribution", "explicit statement"))}</small></p>'
                           f'<p>{e(claim["target_mention"])} · Actor: {e(claim.get("actor_mention"))} · Effective date: {e(claim.get("effective_date"))}</p>'
-                          f'<blockquote>{e(claim["supporting_text"])}</blockquote><small>{source_link(claim.get("source_url"))} · '
+                          f'{anchors}<blockquote>{e(claim["supporting_text"])}</blockquote><small>{source_link(claim.get("source_url"))} · '
                           f'{e(claim.get("source_title") or claim["source_id"])} · {e(claim.get("page_section") or claim.get("page"))}</small>'
                           f'<details><summary>Scope and provenance</summary>{table([{"key": k, "value": v} for k,v in detail.items()], [("key", "Field"), ("value", "Value")])}</details></article>')
         if result.get("conflict_groups"):
@@ -79,8 +87,11 @@ def render(results: list[dict] = (), *, interactive: bool = False, error: str = 
                           [("field", "Field"), ("values", "Source values"), ("effective_date", "Stated date"), ("status", "Review reason"), ("claim_ids", "Claim IDs")]))
         if result.get("transaction_candidates"):
             chunks.append('<details class="card"><summary>Document transaction candidates — excluded from aggregation</summary>' + table(result["transaction_candidates"],
-                          [("source_event_id", "Source event ID"), ("source_parent_event_ids", "Source parent IDs"), ("parent_candidate_ids", "Parent candidates"),
+                          [("transaction_candidate_id", "Candidate ID"), ("source_event_id", "Source event ID"), ("amount_observations", "Amount observations"), ("parent_candidate_ids", "Parent candidates"),
                            ("claim_ids", "Amount claims"), ("aggregation_status", "Aggregation status")]) + '</details>')
+        if result.get("event_match_candidates"):
+            chunks.append('<h2>Possible repeated loans</h2><p>These observations may describe one event. They remain separate and excluded from totals until reviewed.</p>' + table(result["event_match_candidates"],
+                          [("claim_ids", "Claims"), ("observations", "Source observations"), ("amount_comparison", "Amount comparison"), ("source_independence", "Source independence"), ("status", "Status")]))
         chunks.append('<h2>Facility information</h2>' + table(data["Complexes_Facilities"], [("canonical_name", "Name"), ("mineral", "Mineral"), ("latitude", "Latitude"), ("longitude", "Longitude"), ("review_state", "Status")]))
         chunks.append('<h2>Companies, relationships, and transactions</h2>' + table(data["Entities"], [("object_id", "Entity ID"), ("canonical_name", "Company name"), ("jurisdiction", "Jurisdiction")]))
         for label, name, fields in [

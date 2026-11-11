@@ -1,5 +1,7 @@
 # B validation — 2026-11-09
 
+Historical record for the first B milestone. See the [November 11 narrative update](02_narrative_update.md) for subsequent changes and current validation results.
+
 Software validation is separate from factual verification. No output has been marked source-verified, peer-checked, or approved.
 
 ## Automated checks

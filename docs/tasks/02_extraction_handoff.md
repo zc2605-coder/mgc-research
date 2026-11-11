@@ -2,6 +2,8 @@
 
 Implemented on `feature/location-extraction`, based on A's source/OCR commit `fe54202`. This is the first working deterministic extraction milestone, not a general document-understanding system. The existing `location-query/1` contract is extended additively; imported tables and source passages retain their previous meaning.
 
+Current extension: the [November 11 narrative update](02_narrative_update.md) adds bounded product context, selected multi-party loans, acquisitions and repeated-event review. Its additive fields and acceptance results supplement the original contract below.
+
 ## Run the shareable example
 
 From the repository root after installing `.[research,test]`:
@@ -46,6 +48,7 @@ Catalogue `places` entries may contain `place_id`, `name`, `aliases`, `kind`, `c
 | `field_coverage` | Returned draft count per field; missing means `no_supported_extraction`, never verified absence |
 | `conflict_groups` | Comparable ownership/operator/explicit-event amount observations with different values; all versions retained |
 | `transaction_candidates` | Source-namespaced event labels, parent candidates and amount observations; excluded from aggregation |
+| `event_match_candidates` | Possible repeated loan observations, kept separate for human comparison |
 | `extraction_scope` | Rule version, scanned statement count, claim limit, and limitations |
 
 Every field claim includes:
@@ -53,7 +56,7 @@ Every field claim includes:
 - `claim_id`, `field`, `value`, `raw_value`, `object_id=null`, `candidate_object_ids`, and an unconfirmed `object_candidate`.
 - Source ID, URL/local path, raw-file hash, snapshot/index hashes, page/section, page-text hash, and retrieval metadata. `source_origins` retains duplicate snapshot origins without counting identical text twice.
 - Exact `supporting_text` with zero-based, end-exclusive `char_start` / `char_end` in **indexed page text**. `context_text` and separate context offsets preserve the surrounding statement, including date qualifications. These are not PDF byte offsets or bounding boxes.
-- `extraction_method=statement-rules/1` and the specific rule. `raw_value` reflects normalized match text; the supporting text preserves original characters, including Unicode ligatures and line wraps.
+- `extraction_method=statement-rules/2` and the specific rule. `raw_value` reflects normalized match text; the supporting text preserves original characters, including Unicode ligatures and line wraps. Additional evidence spans preserve narrative anchors and amount/party context.
 - Statement date candidates, candidate effective date and precision, and a separate publication date. Named mineral descriptions do not inherit a loan date from their surrounding sentence. Publication or retrieval dates never fill missing effective dates.
 - Actor mentions and exact-name entity candidates. These are not resolved legal entities. Equity preserves direct/indirect wording and a denominator of equity in the named target; whether that target is a facility or its legal entity remains unresolved.
 - Finance preserves currency or an ambiguous symbol, amount type/scope, explicit constant-price basis, source event/parent labels, and an aggregation exclusion. Dollar signs alone do not establish USD.
@@ -66,7 +69,7 @@ Extraction reads eligible indexed pages independently of the passage preview lim
 
 Rules cover controlled mineral/product terms, explicit production and processing verbs, named mineral mines, operator clauses, direct/indirect equity percentages, and simple explicitly linked loans/grants/acquisition amounts. English forms have broader coverage; selected Chinese production and equity forms are supported. `stage` describes an activity such as mining or refining, not confirmation that the facility is currently operating.
 
-No LLM/API or extra dependency is required. Unsupported languages, unnamed actors, pronouns, multi-party loan descriptions, complex ownership chains, general PDF tables, legal interpretation, and relationships implied across paragraphs remain outside these rules. Source passages remain available for manual reading. A zero field count can reflect these limitations; it is not proof that the information is absent from a document.
+No LLM/API or extra dependency is required. Selected multi-party acquisition-finance and product-context forms are now covered by the narrative update. Unsupported languages, unnamed actors, unrestricted pronouns, complex ownership chains, general PDF tables, legal interpretation, and unrestricted relationships across paragraphs remain outside these rules. Source passages remain available for manual reading. A zero field count can reflect these limitations; it is not proof that the information is absent from a document.
 
 Conflict comparison is limited to compatible stated scopes: same target candidates, actor (where relevant), ownership denominator/path or financial namespace/type/currency/price basis, and date precision. Unknown dates produce potential conflicts. Different explicit dates are not automatically contradictory. Event IDs from different sources are not automatically merged. Parent labels and even source cycles are retained for review, never summed. This is not comprehensive contradiction detection or cross-source event resolution.
 
