@@ -145,8 +145,9 @@ def search(query: LocationQuery, db: Database | None = None, *, documents: list[
             issue("source_gap", "Source unavailable, outside catalogue scope, or not fetched; coverage is incomplete.", source_id=source["source_id"], detail=status)
             continue
         alerts = source.get("instruction_alerts") or [
-            {"page": p.get("page"), "excerpt": p.get("text", "")[max(0, m.start()-40):m.end()+120]}
-            for p in source.get("pages", []) for m in ALERT.finditer(p.get("text", ""))]
+            {"page": p.get("page"), "excerpt": text[max(0, m.start()-40):m.end()+120]}
+            for p in source.get("pages", []) for text in [p.get("text", ""), *(t.get("text", "") for t in p.get("tables", []))]
+            for m in ALERT.finditer(text)]
         if alerts or source.get("extraction_status") == "quarantined":
             view["access_status"] = "quarantined"
             issue("source_instruction_alert", "Possible instruction or AI-use restriction: inspect before using this source.",
@@ -213,6 +214,15 @@ def search(query: LocationQuery, db: Database | None = None, *, documents: list[
                                known_countries=tuple({r["country"] for r in db.tables["Complexes_Facilities"] if r.get("country")}),
                                known_assets=tuple(n for r in db.tables["Complexes_Facilities"] for n in names(r) if n))
     issues.extend(extracted["issues"])
+    from .table_extraction import extract_tables
+    tabular = extract_tables(list(documents) if scoped else [], context["active"], context["extraction_terms"],
+                             db.tables["Entities"], collection=context["collection"],
+                             limit=max(0, query.max_field_claims-len(extracted["claims"])))
+    extracted["claims"].extend(tabular["claims"])
+    issues.extend(tabular["issues"])
+    for row in extracted["coverage"]:
+        row["draft_claims"] = sum(c["field"] == row["field"] for c in extracted["claims"])
+        row["status"] = "draft_candidates" if row["draft_claims"] else "no_supported_extraction"
     conflicts = conflict_groups(extracted["claims"])
     events = transaction_candidates(extracted["claims"])
     event_matches, event_matches_limited = event_reviews(extracted["claims"])
@@ -239,9 +249,11 @@ def search(query: LocationQuery, db: Database | None = None, *, documents: list[
             "field_claims": extracted["claims"], "field_coverage": extracted["coverage"], "conflict_groups": conflicts,
             "transaction_candidates": events,
             "event_match_candidates": event_matches,
+            "table_evidence": tabular["evidence"],
             "extraction_scope": {"version": extracted["extractor_version"], "statements_scanned": extracted["statements_scanned"],
+                                 "table_version": tabular["version"], "tables_scanned": tabular["tables_scanned"],
                                  "claim_limit": query.max_field_claims, "independent_of_passage_limit": True,
-                                 "limitations": "Bounded statement and narrative rules only. Context associations and potential repeated loans need human review. General table parsing, unrestricted coreference, identity decisions and financial aggregation are not automated. Unextracted fields remain unknown."},
+                                 "limitations": "Bounded narrative and explicit asset-row table rules only. Table indexing is opt-in on selected pages. Merged/multiple headers, scanned tables, unrestricted coreference, identity decisions and financial aggregation need human interpretation. Unextracted fields remain unknown."},
             "review_state": "draft", "candidates": candidates, "tables": tables, "document_claims": excerpts,
             "discovery_hits": discovery, "source_coverage": coverage, "required_sources": requirements, "issues": issues,
             "scope": {"document_passages_found": matched_total, "document_passages_returned": len(excerpts)+len(discovery),

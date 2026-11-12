@@ -36,7 +36,8 @@ def extract_fields(documents: list[dict], candidates: list[dict], terms: list[st
             if source.get("access_status") != "retrieved" or source.get("role", "evidence_candidate") != "evidence_candidate":
                 continue
             if source.get("extraction_status") == "quarantined" or source.get("instruction_alerts") or any(
-                    ALERT.search(p.get("text", "")) for p in source.get("pages", [])):
+                    ALERT.search(text) for p in source.get("pages", [])
+                    for text in [p.get("text", ""), *(t.get("text", "") for t in p.get("tables", []))]):
                 continue
             for page in source.get("pages", []):
                 if page.get("needs_ocr"):

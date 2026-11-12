@@ -61,7 +61,7 @@ def render(results: list[dict] = (), *, interactive: bool = False, error: str = 
         if any(i["issue_type"] == "ambiguous_place" for i in result["issues"]):
             chunks.append('<p class="banner">Multiple candidates or asset levels remain unresolved. Candidate counts are not counts of confirmed mines.</p>')
         chunks.append(table(result["candidates"], [("name", "Place candidate"), ("country", "Country"), ("object_type", "Type"), ("match_reason", "Match reason"), ("object_id", "Candidate ID"), ("selected", "Included")]))
-        chunks.append('<h2>Extracted field drafts</h2><p>Fields come from statement rules or bounded context candidates. Check the quoted context anchors before accepting an association. Candidate links and company identities remain unconfirmed. Missing fields mean no supported extraction, not verified absence.</p>')
+        chunks.append('<h2>Extracted field drafts</h2><p>Fields come from statement rules, bounded context or explicit asset rows in tables. Check context anchors or the original table headers and row before accepting an association. Candidate links and company identities remain unconfirmed. Missing fields mean no supported extraction, not verified absence.</p>')
         chunks.append(table(result.get("field_coverage", []), [("field", "Field"), ("draft_claims", "Drafts"), ("status", "Coverage")]))
         for claim in result.get("field_claims", []):
             currency_note = ""
@@ -71,17 +71,28 @@ def render(results: list[dict] = (), *, interactive: bool = False, error: str = 
                               for s in claim.get("evidence_spans", []) if s["role"] == "association_anchor")
             detail = {k: claim.get(k) for k in ("candidate_object_ids", "object_candidate", "actor_mention", "actor_entity_candidates",
                 "observation_kind", "target_attribution", "evidence_spans", "borrower_mentions", "signatory_mentions", "lender_text", "party_attribution",
+                "table_id", "table_row", "table_column", "table_headers", "table_row_values", "table_method", "table_bbox", "table_cell_bbox", "table_text_sha256", "text_offset_basis",
                 "direct_or_indirect", "denominator", "target_type", "intermediary_entity_mention", "currency", "currency_symbol", "amount_type", "amount_scope", "amount_role", "price_basis",
                 "narrative_event_id", "narrative_parent_event_id", "related_narrative_event_id", "purpose_equity_percentage", "purpose_equity_path", "tranche_label",
                 "source_event_id", "source_parent_event_id", "aggregation_status", "effective_date", "effective_date_precision",
                 "date_candidates", "date_attribution", "source_date", "source_file", "context_text", "context_char_start", "context_char_end", "extraction_rule", "source_hash", "page_text_sha256", "source_snapshot_id",
                 "char_start", "char_end", "ocr_review_required", "ocr_provenance") if claim.get(k) is not None}
             chunks.append(f'<article class="card" id="{e(claim["claim_id"])}"><strong>{e(claim["field"])}: {e(claim["value"])}</strong> · draft'
-                          f'<p><small>Meaning: {e(claim.get("amount_type") or claim.get("observation_kind", "statement"))}{currency_note} · Association: {e(claim.get("target_attribution", "explicit statement"))}</small></p>'
+                          f'<p><small>Meaning: {e(claim.get("amount_type") or claim.get("observation_kind", "statement"))}{currency_note} · Association: {e(claim.get("target_attribution", "explicit table row" if claim.get("table_id") else "explicit statement"))}</small></p>'
                           f'<p>{e(claim["target_mention"])} · Actor: {e(claim.get("actor_mention"))} · Effective date: {e(claim.get("effective_date"))}</p>'
                           f'{anchors}<blockquote>{e(claim["supporting_text"])}</blockquote><small>{source_link(claim.get("source_url"))} · '
                           f'{e(claim.get("source_title") or claim["source_id"])} · {e(claim.get("page_section") or claim.get("page"))}</small>'
                           f'<details><summary>Scope and provenance</summary>{table([{"key": k, "value": v} for k,v in detail.items()], [("key", "Field"), ("value", "Value")])}</details></article>')
+        if result.get("table_evidence"):
+            chunks.append('<h2>Table evidence for review</h2><p>These are machine-read cells. Matching a name does not confirm a facility or a fact. Merged cells are left empty, and unsupported layouts remain evidence only. Full cells and coordinates are in JSON; previews show at most 30 rows.</p>')
+            for item in result["table_evidence"]:
+                rows = item["rows"]
+                width = max((len(r) for r in rows), default=0)
+                preview = [{"row": i, **{str(c["column"]): c["text"] for c in row}} for i,row in enumerate(rows[:30], 1)]
+                chunks.append(f'<article class="card"><strong>{e(item.get("source_title") or item["source_id"])}</strong> · {e(item["page_section"])} · draft'
+                              f'<p>{e(item["structure_status"])} · {e(item["table_method"])} · {source_link(item.get("source_url"))}</p>'
+                              + table(preview, [("row", "Row"), *[(str(i), f"Column {i}") for i in range(1,width+1)]])
+                              + f'<details><summary>Matched cells and provenance</summary><pre>{e({k:item.get(k) for k in ("matched_cells", "table_bbox", "source_hash", "source_index_sha256", "table_text_sha256", "text_offset_basis")})}</pre></details></article>')
         if result.get("conflict_groups"):
             chunks.append('<h2>Conflicting field drafts</h2><p>Both versions are retained. No preferred value has been selected.</p>' + table(result["conflict_groups"],
                           [("field", "Field"), ("values", "Source values"), ("effective_date", "Stated date"), ("status", "Review reason"), ("claim_ids", "Claim IDs")]))

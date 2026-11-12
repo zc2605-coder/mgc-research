@@ -1,5 +1,7 @@
 # B handoff: matching and statement extraction
 
+The [12 November table update](02_table_update.md) adds opt-in cell indexing, `table_evidence` and `table-rules/1` claims. Their offsets use `indexed_table_text`, not native page text; C must retain this distinction. See the update for the full additive contract and current validation.
+
 Implemented on `feature/location-extraction`, based on A's source/OCR commit `fe54202`. This is the first working deterministic extraction milestone, not a general document-understanding system. The existing `location-query/1` contract is extended additively; imported tables and source passages retain their previous meaning.
 
 Current extension: the [November 11 narrative update](02_narrative_update.md) adds bounded product context, selected multi-party loans, acquisitions and repeated-event review. Its additive fields and acceptance results supplement the original contract below.

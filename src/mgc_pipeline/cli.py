@@ -75,6 +75,7 @@ def main(argv: list[str] | None = None) -> int:
                              "queries": [{"place": r["query"]["place"], "candidates": len(r["candidates"]),
                                           "document_claims": len(r["document_claims"]), "field_claims": len(r["field_claims"]),
                                           "event_matches": len(r["event_match_candidates"]),
+                                          "table_evidence": len(r["table_evidence"]),
                                           "conflicts": len(r["conflict_groups"]), "issues": len(r["issues"])} for r in results]}))
             else:
                 from .location.web import make_server

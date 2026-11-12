@@ -31,6 +31,10 @@ def validate_catalog(config: dict) -> None:
         notes = spec.get("review_notes", [])
         if not isinstance(notes, list) or any(not isinstance(note, str) or not note.strip() for note in notes):
             raise PipelineError("Source review_notes must be a list of non-empty strings")
+        pages = spec.get("table_pages")
+        if pages is not None and (not isinstance(pages, list) or not pages or len(pages) > 100
+                                  or any(type(p) is not int or p < 1 for p in pages) or len(set(pages)) != len(pages)):
+            raise PipelineError("table_pages must contain 1-100 unique positive integer page numbers")
     for requirement in config.get("requirements", []):
         if not isinstance(requirement, dict) or not isinstance(requirement.get("family"), str):
             raise PipelineError("Each requirement needs a family")
@@ -89,5 +93,12 @@ def prepare_documents(config: dict, workspace: Path, *, fetch: bool = False, ref
                 record.update(pages=index["pages"], links=index.get("links", []))
             except (OSError, ValueError, KeyError, PipelineError) as exc:
                 record.update(access_status="cache_error", error=str(exc))
+        if spec.get("table_pages") and record.get("access_status") == "retrieved":
+            from ..research.tables import enrich_tables
+            try:
+                record = enrich_tables(ws, record, spec["table_pages"])
+            except Exception as exc:
+                # Native passages remain available even if optional table processing fails.
+                record["table_index"] = {"status": "failed", "pages": spec["table_pages"], "error": str(exc)}
         documents.append(record)
     return documents

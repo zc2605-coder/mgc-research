@@ -1,0 +1,13 @@
+sources:
+  - source_id: fictional_asset_table
+    family: synthetic
+    role: evidence_candidate
+    local_path: report.html
+    table_pages: [1]
+  - source_id: fictional_alternative_table
+    family: synthetic
+    role: evidence_candidate
+    local_path: alternative.html
+    table_pages: [1]
+requirements: []
+places: []
