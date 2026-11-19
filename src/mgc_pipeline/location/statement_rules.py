@@ -6,8 +6,8 @@ from datetime import datetime
 from decimal import Decimal, InvalidOperation
 from .text import contains, names, normalize
 
-VERSION = "statement-rules/2"
-FIELDS = ("mineral", "product", "stage", "operator", "ownership_percentage", "financing_amount", "financing_type")
+VERSION = "statement-rules/3"
+FIELDS = ("mineral", "product", "stage", "operator", "owner", "location", "ownership_percentage", "financing_amount", "financing_type")
 MINERALS = {"copper": "copper", "cobalt": "cobalt", "nickel": "nickel", "lithium": "lithium",
             "niobium": "niobium", "graphite": "graphite", "manganese": "manganese",
             "rare earths": "rare_earths", "zinc": "zinc", "bauxite": "bauxite",
@@ -15,7 +15,7 @@ MINERALS = {"copper": "copper", "cobalt": "cobalt", "nickel": "nickel", "lithium
 PRODUCTS = {"copper cathodes": "copper_cathode", "copper cathode": "copper_cathode",
             "cobalt hydroxide": "cobalt_hydroxide", "nickel concentrate": "nickel_concentrate",
             "copper concentrate": "copper_concentrate", "lithium carbonate": "lithium_carbonate",
-            "ferroniobium": "ferroniobium", "阴极铜": "copper_cathode", "氢氧化钴": "cobalt_hydroxide"}
+            "ferroniobium": "ferroniobium", "ferro-niobium": "ferroniobium", "阴极铜": "copper_cathode", "氢氧化钴": "cobalt_hydroxide"}
 QUALIFIED = re.compile(r"\b(?:not|never|no longer|proposed|planned|plans? to|expected to|may|might|would|will|could|denied|previously|formerly|sold|sell|increase|decrease)\b|拟|计划|预计|尚未|不持有", re.I)
 MONEY = r"(?P<currency>US\$|USD|EUR|CNY|RMB|US dollars?|\$|€|¥)\s*(?P<number>\d[\d,.]*)(?:\s*(?P<scale>billion|million|thousand|bn|mn|m|b))?\b"
 # Case-sensitive proper-name tokens, even when the surrounding verb rule is /i.
@@ -25,7 +25,14 @@ NAME = r"(?-i:(?:[A-ZÀ-ÖØ-Þ][\w'’.,-]*|[\u3400-\u9fff][\w·]*)(?:\s+(?:[A-
 
 def alias_regex(value: str) -> str:
     words = normalize(value).split()
-    middle = r"[\W_]+".join(re.escape(w) for w in words)
+    # PDF extraction can drop a space ("BoaVista"). Only joints between two
+    # alphabetic words of 3+ letters may vanish; short tokens (TF M) never merge.
+    middle = ""
+    for i, w in enumerate(words):
+        if i:
+            prev = words[i - 1]
+            middle += r"[\W_]*" if prev.isalpha() and w.isalpha() and len(prev) >= 3 and len(w) >= 3 else r"[\W_]+"
+        middle += re.escape(w)
     return middle if re.search(r"[\u3400-\u9fff]", value) else rf"(?<!\w){middle}(?!\w)"
 
 
@@ -41,10 +48,16 @@ def statements(text: str):
     flat = "".join(flat)
     start = 0
     ends = []
-    for m in re.finditer(r"[!?。！？]|(?<=[A-Za-z)])\.\d{1,3}(?=\s+[A-Z])|[.](?=\s+[A-Z]|\s*$)", flat):
+    # The last alternative splits "in Brazil.The mine" where a web page lost the space.
+    for m in re.finditer(r"[!?。！？]|(?<=[A-Za-z)])\.\d{1,3}(?=\s+[A-Z])|[.](?=\s+[A-Z]|\s*$)|(?<=[a-z]{3})[.](?=[A-Z][a-z]{2})", flat):
         if m.group() == "." and re.search(r"\b(?:Ltd|Inc|Co|Corp|Dr|Mr|Ms)\.$", flat[:m.end()], re.I):
             continue
         ends.append(m.end())
+    # Annual/interim report DEFINITIONS pages list many quoted terms without full
+    # stops. Each quoted entry is a separate statement there, so one entry's
+    # qualifier or asset never leaks into another. Prose quotes are unaffected.
+    if re.search(r"\bDEFINITIONS?\b|\bDEFINITION OF COMMON TERMS\b", flat):
+        ends.extend(m.start() for m in re.finditer(r"(?<=\s)[“\x98\"](?=[A-Z][^”\x99\"]{1,80}[”\x99\"])", flat))
     for end in sorted(set(ends + paragraph_ends + [len(flat)])):
         while start < end and flat[start].isspace():
             start += 1
@@ -90,9 +103,17 @@ def number(raw: str, *, percentage: bool = False) -> str | None:
         return None
 
 
+MONTH_OR_YEAR = re.compile(r"(?:\d{4}\s+)?(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)(?:\s+\d{1,4})?|\d{4}", re.I)
+
+
 def actor_name(raw: str) -> str:
     raw = re.sub(r"^(?:As of|As at|In|On)\s+[^,]+,\s*", "", raw.strip(), flags=re.I)
     return raw.strip(" ,;:")
+
+
+def is_date_label(raw: str | None) -> bool:
+    """Slide timelines put "2016 October" before a verb; a date is never an actor."""
+    return bool(raw) and MONTH_OR_YEAR.fullmatch(actor_name(raw)) is not None
 
 
 def entity_matches(name: str, entities: list[dict]) -> list[str]:
@@ -132,6 +153,22 @@ def statement_rules(statement: str, target: str):
                 (v for k, v in (("mine", "mining"), ("process", "processing"), ("refine", "refining"), ("smelt", "smelting")) if verb.startswith(k)), None)
             if stage:
                 yield "stage", stage, m.group(), span(m, {"target_mention": m.group("target")}), rule
+    # Location and stated owner: "<target> [niobium] [mine] located in the Catalão
+    # mining area in Brazil, which is owned by CMOC Brasil". No percentage is implied.
+    lead = rf"{t}(?:\s+(?:{list_terms}))?(?:\s+(?:mine|project|operation|complex|deposit))?"
+    for m in re.finditer(rf"{lead},?\s+(?:which\s+is\s+|is\s+)?located\s+(?P<prep>in|at|near)\s+(?:the\s+)?(?P<loc>{NAME})"
+                         rf"(?:\s+(?P<area>mining\s+area|region|province|state|municipality))?(?:,?\s+in\s+(?:the\s+)?(?P<country>{NAME}))?", statement, re.I):
+        loc = actor_name(m.group("loc")).rstrip(".")
+        yield "location", loc, m.group("loc"), span(m, {"target_mention": m.group("target"), "location_preposition": m.group("prep").lower(),
+            "location_area_type": (m.group("area") or "").lower() or None,
+            "location_country_mention": actor_name(m.group("country")).rstrip(".") if m.group("country") else None,
+            "location_level": "unresolved_place_name"}), "located_in"
+    for m in re.finditer(rf"{lead}(?:,?\s+(?:which\s+is\s+)?located\s+(?:in|at|near)\s+[^,;]{{1,160}}?)?,?\s+(?:which\s+is\s+|is\s+)?"
+                         rf"(?P<wholly>wholly[- ]\s*)?owned\s+by\s+(?P<actor>{NAME})", statement, re.I):
+        actor = actor_name(m.group("actor")).rstrip(".")
+        yield "owner", actor, actor, span(m, {"target_mention": m.group("target"), "actor_mention": actor,
+            "ownership_wording": "wholly_owned" if m.group("wholly") else "owned_by", "percentage_stated": False,
+            "target_type": "unresolved_asset_or_legal_entity"}), "owned_by_clause"
     operator_patterns = [
         rf"{t}\s+is\s+operated\s+by\s+(?P<actor>{NAME})(?=[.;]?$|[;]|\s+(?:and|as of|in \d{{4}})\b)",
         rf"(?P<actor>{NAME})\s+operates?\s+{t}",
@@ -142,7 +179,7 @@ def statement_rules(statement: str, target: str):
             actor = actor_name(m.group("actor"))
             yield "operator", actor, actor, span(m, {"target_mention": m.group("target"), "actor_mention": actor}), "operator_clause"
     equity = [
-        rf"(?P<actor>{NAME})\s+(?:(?:thus\s+)?now\s+|currently\s+)?(?:holds?|owns?)\s+(?:an?\s+)?(?P<path>direct|indirect)?\s*(?P<percentage>\d+(?:[.,]\d+)?)\s*%\s*(?P<path2>direct|indirect)?\s*(?:equity\s+(?:interest|stake)|ownership\s+stake|equity|stake|shareholding|interest)\s+in\s+(?:the\s+)?{t}",
+        rf"(?P<actor>{NAME})\s+(?:(?:thus\s+)?now\s+|currently\s+)?(?P<adverb>directly\s+|indirectly\s+)?(?:holds?|owns?)\s+(?:an?\s+)?(?P<path>direct|indirect)?\s*(?P<percentage>\d+(?:[.,]\d+)?)\s*%\s*(?P<path2>direct|indirect)?\s*(?:equity\s+(?:interest|stake)|ownership\s+stake|equity|stake|shareholding|interest)\s+in\s+(?:the\s+)?{t}",
         rf"(?P<actor>{NAME})\s+(?:directly\s+|indirectly\s+)?owns?\s+(?P<percentage>\d+(?:[.,]\d+)?)\s*%\s+of\s+{t}",
         rf"(?P<actor>[\w\u3400-\u9fff&· ]{{2,70}}?)(?P<cnpath>直接|间接)?持有\s*{t}\s*(?P<percentage>\d+(?:[.,]\d+)?)\s*%\s*(?:的)?(?:股权|股份)",
     ]
@@ -152,7 +189,8 @@ def statement_rules(statement: str, target: str):
             if value is None or not Decimal("0") <= Decimal(value) <= Decimal("100"):
                 continue
             groups = m.groupdict()
-            path = groups.get("path") or groups.get("path2") or {"直接": "direct", "间接": "indirect"}.get(groups.get("cnpath"))
+            path = groups.get("path") or groups.get("path2") or (groups.get("adverb") or "").strip().lower().removesuffix("ly") or None
+            path = path or {"直接": "direct", "间接": "indirect"}.get(groups.get("cnpath"))
             if not path:
                 path = "indirect" if re.search(r"\bindirectly\b", m.group(), re.I) else "direct" if re.search(r"\bdirectly\b", m.group(), re.I) else None
             actor = actor_name(m.group("actor"))
@@ -163,7 +201,7 @@ def statement_rules(statement: str, target: str):
     # Finance rules require an explicit event and an explicit link to the target.
     finance = [
         ("loan", rf"(?P<actor>{NAME})\s+(?:provided|extended|committed)\s+(?:an?\s+)?{MONEY}\s+(?P<type>syndicated loan|loan tranche|loan|credit facility|grant)\s+(?:to|for)\s+{t}"),
-        ("acquisition", rf"(?P<actor>{NAME})\s+acquired\s+(?:(?P<share>\d+(?:\.\d+)?)\s*%\s+(?:of\s+|(?:direct|indirect)\s+)?(?:equity\s+(?:of|in)\s+|stake\s+in\s+)?)?{t}\s+for\s+{MONEY}"),
+        ("acquisition", rf"(?:(?P<actor>{NAME})\s+acquired|(?:^|(?<=[\s)）]))(?-i:Acquired))\s+(?:(?P<share>\d+(?:\.\d+)?)\s*%\s+(?:of\s+|(?:direct|indirect)\s+)?(?:equity\s+(?:of|in)\s+|(?:stake|interest)\s+in\s+)?)?(?:the\s+)?{t}\s+for\s+{MONEY}"),
     ]
     for rule, pattern in finance:
         for m in re.finditer(pattern, statement, re.I):
@@ -179,7 +217,10 @@ def statement_rules(statement: str, target: str):
             event = re.search(r"\bLoan_Event_ID\s*[:=]\s*([A-Za-z0-9_-]+)", statement, re.I)
             parent = re.search(r"\bParent_Loan_Event_ID\s*[:=]\s*([A-Za-z0-9_-]+)", statement, re.I)
             amount_type = "acquisition_consideration" if rule == "acquisition" else "loan_tranche" if groups["type"].lower() == "loan tranche" else groups["type"].lower().replace(" ", "_")
-            details = {"target_mention": groups["target"], "actor_mention": actor_name(m.group("actor")),
+            actor = m.group("actor") if m.group("actor") and not is_date_label(m.group("actor")) else None
+            details = {"target_mention": groups["target"], "actor_mention": actor_name(actor) if actor else None,
+                       "actor_attribution": "explicit" if actor else "implicit_issuer_requires_review",
+                       "acquired_share_percent": number(groups["share"], percentage=True) if groups.get("share") else None,
                        "currency": currency, "currency_symbol": symbol, "amount_type": amount_type,
                        "amount_scope": "tranche" if amount_type == "loan_tranche" else "named_event_unspecified_scope",
                        "source_event_id": event.group(1) if event else None, "source_parent_event_id": parent.group(1) if parent else None,

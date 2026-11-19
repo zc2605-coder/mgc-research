@@ -72,7 +72,8 @@ def render(results: list[dict] = (), *, interactive: bool = False, error: str = 
             detail = {k: claim.get(k) for k in ("candidate_object_ids", "object_candidate", "actor_mention", "actor_entity_candidates",
                 "observation_kind", "target_attribution", "evidence_spans", "borrower_mentions", "signatory_mentions", "lender_text", "party_attribution",
                 "table_id", "table_row", "table_column", "table_headers", "table_row_values", "table_method", "table_bbox", "table_cell_bbox", "table_text_sha256", "text_offset_basis",
-                "direct_or_indirect", "denominator", "target_type", "intermediary_entity_mention", "currency", "currency_symbol", "amount_type", "amount_scope", "amount_role", "price_basis",
+                "direct_or_indirect", "denominator", "target_type", "intermediary_entity_mention", "ownership_wording", "percentage_stated",
+                "location_preposition", "location_area_type", "location_country_mention", "location_level", "actor_attribution", "acquired_share_percent", "currency", "currency_symbol", "amount_type", "amount_scope", "amount_role", "price_basis",
                 "narrative_event_id", "narrative_parent_event_id", "related_narrative_event_id", "purpose_equity_percentage", "purpose_equity_path", "tranche_label",
                 "source_event_id", "source_parent_event_id", "aggregation_status", "effective_date", "effective_date_precision",
                 "date_candidates", "date_attribution", "source_date", "source_file", "context_text", "context_char_start", "context_char_end", "extraction_rule", "source_hash", "page_text_sha256", "source_snapshot_id",
@@ -83,6 +84,22 @@ def render(results: list[dict] = (), *, interactive: bool = False, error: str = 
                           f'{anchors}<blockquote>{e(claim["supporting_text"])}</blockquote><small>{source_link(claim.get("source_url"))} · '
                           f'{e(claim.get("source_title") or claim["source_id"])} · {e(claim.get("page_section") or claim.get("page"))}</small>'
                           f'<details><summary>Scope and provenance</summary>{table([{"key": k, "value": v} for k,v in detail.items()], [("key", "Field"), ("value", "Value")])}</details></article>')
+        if result.get("ownership_chain_candidates"):
+            chunks.append('<h2>Ownership chain candidates</h2><p>An asset-owner statement and an upstream holding statement share a registered entity name. The intermediate entity may hold other assets, and its own share in this asset is not stated, so no indirect interest is calculated.</p>'
+                          + table([{**c, "upstream_text": "; ".join(f'{h["holder_mention"] or "unnamed holder"} holds {h["percentage"]}% of {c["intermediate_entity"]} ({h["source_id"]}, p.{h["page"]})' for h in c["upstream_holdings"]),
+                                    "owner_text": f'{len(c["asset_owner_claim_ids"])} statement(s): asset owned by {c["intermediate_entity"]}',
+                                    "interest_text": "Not calculated — intermediate share in the asset not stated"} for c in result["ownership_chain_candidates"]],
+                                  [("upstream_text", "Upstream holding"), ("owner_text", "Asset owner"), ("interest_text", "Indirect interest"), ("note", "Next action")]))
+        if result.get("related_entity_claims"):
+            chunks.append('<h2>Related entity and business-perimeter statements</h2><p>Statements about registered companies or business perimeters around this asset. They are not asset-level fields: a 100% holding in a company, or a price for a business, is not a holding in or a price for the mine.</p>')
+            for claim in [c for c in result["related_entity_claims"] if c["field"] != "financing_type"]:
+                money = f' · {e(claim.get("currency") or "currency unresolved")} · {e(claim.get("amount_type"))}' if claim["field"] == "financing_amount" else ""
+                chunks.append(f'<article class="card"><strong>{e(claim["field"])}: {e(claim["value"])}</strong>{money} · draft'
+                              f'<p>{e(claim["related_entity_name"])} ({e(claim["target_type"])}) · Actor: {e(claim.get("actor_mention"))} ({e(claim.get("actor_attribution", "explicit"))}) · Effective date: {e(claim.get("effective_date"))}</p>'
+                              f'<blockquote>{e(claim["supporting_text"])}</blockquote><small>{source_link(claim.get("source_url"))} · {e(claim.get("source_title") or claim["source_id"])} · {e(claim.get("page_section") or claim.get("page"))}</small></article>')
+        if result.get("alias_leads"):
+            chunks.append('<h2>Names defined in source documents</h2><p>Report definitions that name a registered target. A definition can refer to a legal entity or business rather than the asset. Review before adding a term to the catalogue.</p>'
+                          + table(result["alias_leads"], [("defined_term", "Defined term"), ("names_registered_target", "Names"), ("status", "Status"), ("definition_text", "Definition"), ("source_title", "Source"), ("page", "Page")]))
         if result.get("table_evidence"):
             chunks.append('<h2>Table evidence for review</h2><p>These are machine-read cells. Matching a name does not confirm a facility or a fact. Merged cells are left empty, and unsupported layouts remain evidence only. Full cells and coordinates are in JSON; previews show at most 30 rows.</p>')
             for item in result["table_evidence"]:

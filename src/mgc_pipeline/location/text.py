@@ -12,7 +12,15 @@ def contains(text: str, term: str) -> bool:
     haystack, needle = normalize(text), normalize(term)
     if not needle:
         return False
-    return needle in haystack if re.search(r"[\u3400-\u9fff]", needle) else f" {needle} " in f" {haystack} "
+    if re.search(r"[\u3400-\u9fff]", needle):
+        return needle in haystack
+    if f" {needle} " in f" {haystack} ":
+        return True
+    # PDF text can drop a space between words ("BoaVista"). Allow a compact match
+    # only for multi-word terms made of alphabetic words of 3+ letters.
+    words = needle.split()
+    return (len(words) > 1 and all(w.isalpha() and len(w) >= 3 for w in words)
+            and f" {''.join(words)} " in f" {haystack} ")
 
 
 def names(row: dict) -> list[str]:

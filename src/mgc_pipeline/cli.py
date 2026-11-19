@@ -27,6 +27,11 @@ def main(argv: list[str] | None = None) -> int:
     qc.add_argument("input", type=Path)
     qc.add_argument("--output", type=Path, help="Write QC findings as JSON; never edits workbook")
     qc.add_argument("--fail-on", choices=["error", "warning", "never"], default="error")
+    ev = commands.add_parser("evaluate", help="Compare a search result with a researcher-coded reference file")
+    ev.add_argument("--results", type=Path, required=True, help="results.json written by search")
+    ev.add_argument("--reference", type=Path, required=True, help="Reference YAML, e.g. config/evaluation/cmoc_brasil_boa_vista.yaml")
+    ev.add_argument("--place", help="Query place to evaluate when results.json holds several")
+    ev.add_argument("--output", type=Path, required=True, help="New output directory")
     for name in ("search", "serve"):
         cmd = commands.add_parser(name, help="Query locations in supplied data and registered sources")
         inputs = cmd.add_mutually_exclusive_group()
@@ -85,6 +90,21 @@ def main(argv: list[str] | None = None) -> int:
                         server.serve_forever()
                     except KeyboardInterrupt:
                         pass
+        elif args.command == "evaluate":
+            from .location.evaluation import evaluate, load_reference, markdown
+            if args.output.exists():
+                raise PipelineError(f"Output directory exists: {args.output}; choose a new run directory")
+            data = json.loads(args.results.read_text(encoding="utf-8"))
+            results = data["results"] if isinstance(data, dict) and "results" in data else data if isinstance(data, list) else [data]
+            chosen = [r for r in results if not args.place or r.get("query", {}).get("place") == args.place]
+            if len(chosen) != 1:
+                raise PipelineError("Select exactly one query with --place")
+            report = evaluate(chosen[0], load_reference(args.reference))
+            args.output.mkdir(parents=True)
+            (args.output / "evaluation.json").write_text(dumps(report), encoding="utf-8")
+            (args.output / "evaluation.md").write_text(markdown(report), encoding="utf-8")
+            print(dumps({"outputs": {"json": str((args.output / "evaluation.json").resolve()), "markdown": str((args.output / "evaluation.md").resolve())},
+                         "summary": report["summary"]}))
         elif args.command == "run":
             from .pipeline import run
             db = run(args.inputs, config_paths=args.config, case=args.case, output=args.output, force=args.force)

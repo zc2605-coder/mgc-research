@@ -14,6 +14,7 @@ from .text import contains, normalize, names
 from .matching import KINDS, matching_context
 from .extraction import extract_fields, conflict_groups, transaction_candidates
 from .event_review import event_reviews
+from .statement_rules import alias_regex
 
 
 @dataclass(frozen=True)
@@ -101,7 +102,7 @@ def _passages(page: dict, terms: list[str]):
         end = spans[min(len(spans) - 1, i + 1)].end()
         # Long PDF/HTML lines: keep a bounded excerpt centered on a matching token.
         if end - start > 900:
-            match = next((m for t in matched for m in re.finditer(r"[\W_]+".join(map(re.escape, normalize(t).split())), text[span.start():span.end()], re.I)), None)
+            match = next((m for t in matched for m in re.finditer(alias_regex(t), text[span.start():span.end()], re.I)), None)
             if match:
                 center = span.start() + match.start()
                 start = max(start, center - 250)
@@ -214,6 +215,30 @@ def search(query: LocationQuery, db: Database | None = None, *, documents: list[
                                known_countries=tuple({r["country"] for r in db.tables["Complexes_Facilities"] if r.get("country")}),
                                known_assets=tuple(n for r in db.tables["Complexes_Facilities"] for n in names(r) if n))
     issues.extend(extracted["issues"])
+    from .related import related_entities, annotate, ownership_chains
+    entities_registered = related_entities(catalog)
+    related_names = [n for e in entities_registered for n in [e["name"], *e["aliases"]]]
+    related_claims = []
+    if related_names and scoped:
+        # Separate pass: entity statements never become asset fields or count in asset coverage.
+        side = extract_fields(list(documents), [], related_names, db.tables["Entities"], limit=query.max_field_claims,
+                              known_assets=tuple(n for r in db.tables["Complexes_Facilities"] for n in names(r) if n))
+        related_claims = annotate(side["claims"], entities_registered)
+        kept = {c["claim_id"] for c in related_claims}
+        issues.extend(i for i in side["issues"] if set(i.get("claim_ids") or []) & kept)
+    chains = ownership_chains(extracted["claims"], related_claims, entities_registered)
+    for chain in chains:
+        issue("ownership_chain_review", "An asset owner statement and an upstream holding statement share a registered entity name. Do not state an indirect interest until the intermediate's share, identity and dates are confirmed.",
+              chain_id=chain["chain_id"], claim_ids=chain["asset_owner_claim_ids"] + [h["claim_id"] for h in chain["upstream_holdings"]])
+    if related_claims:
+        issue("related_entity_scope", "Entity-level or business-perimeter statements are listed separately. They do not establish asset-level ownership or a mine-specific price.",
+              claim_ids=[c["claim_id"] for c in related_claims])
+    from .aliases import defined_aliases
+    alias_leads = defined_aliases(list(documents) if scoped else [],
+                                  [*context["extraction_terms"], *(n for c in context["active"] for n in names(c) if n)] if not context["collection"] else [])
+    if any(a["status"] == "unregistered_alias_lead" for a in alias_leads):
+        issue("alias_lead_review", "A report definition names this asset under a term that is not in the catalogue. Review before adding it as an alias.",
+              alias_lead_ids=[a["alias_lead_id"] for a in alias_leads if a["status"] == "unregistered_alias_lead"])
     from .table_extraction import extract_tables
     tabular = extract_tables(list(documents) if scoped else [], context["active"], context["extraction_terms"],
                              db.tables["Entities"], collection=context["collection"],
@@ -248,6 +273,7 @@ def search(query: LocationQuery, db: Database | None = None, *, documents: list[
                           "collection": context["collection"], "identity_confirmed": False},
             "field_claims": extracted["claims"], "field_coverage": extracted["coverage"], "conflict_groups": conflicts,
             "transaction_candidates": events,
+            "related_entity_claims": related_claims, "ownership_chain_candidates": chains, "alias_leads": alias_leads,
             "event_match_candidates": event_matches,
             "table_evidence": tabular["evidence"],
             "extraction_scope": {"version": extracted["extractor_version"], "statements_scanned": extracted["statements_scanned"],

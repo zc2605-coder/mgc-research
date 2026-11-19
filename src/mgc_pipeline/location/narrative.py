@@ -200,7 +200,9 @@ def observation_frames(text, target, known_assets=()):
             loan_anchor = (i, parents[0][3])
         # Product context allows only tightly bounded, neutral mine-description
         # sentences following a direct asset statement. Any new topic resets it.
-        product = re.match(r"(?:The\s+)?(?:main\s+)?products?\s+(?:are|include)\s+(.+?)(?:[.]|$)", sentence, re.I)
+        product = (re.match(r"(?:The\s+)?(?:main\s+)?products?\s+(?:are|include)\s+(.+?)(?:[.]|$)", sentence, re.I)
+                   # "The mine's businesses cover ..., with ferro-niobium as the main product."
+                   or re.match(r"The\s+mine(?:'s|’s)?\s+[^.]{0,200}?\bwith\s+(.{2,80}?)\s+as\s+(?:its|the)\s+(?:main|primary|principal)\s+products?\b", sentence, re.I))
         if anchor is not None and product:
             a, mention, anchor_start, anchor_end = anchor
             joined, positions = join(parts[a:i+1])

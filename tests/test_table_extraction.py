@@ -14,6 +14,7 @@ from mgc_pipeline.errors import PipelineError
 from mgc_pipeline.location import LocationQuery, search
 from mgc_pipeline.location.catalog import load_catalog, prepare_documents, validate_catalog
 from mgc_pipeline.location.report import render
+from mgc_pipeline.location.statement_rules import VERSION
 from mgc_pipeline.models import Database
 from mgc_pipeline.research.sources import read_index
 from mgc_pipeline.research.store import Workspace
@@ -129,7 +130,7 @@ def test_month_date_and_native_statement_share_one_total_limit(tmp_path):
     assert c['effective_date']=='2025-05' and c['effective_date_precision']=='month'
     d[0]['pages'][0]['text'] += '\n\nFalcon Mine produces copper cathode.'
     r=query(d,max_field_claims=1)
-    assert len(r['field_claims'])==1 and r['field_claims'][0]['extraction_method']=='statement-rules/2'
+    assert len(r['field_claims'])==1 and r['field_claims'][0]['extraction_method']==VERSION
     assert any(i['issue_type']=='field_claim_limit' for i in r['issues'])
 
 
