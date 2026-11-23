@@ -61,6 +61,23 @@ def render(results: list[dict] = (), *, interactive: bool = False, error: str = 
         if any(i["issue_type"] == "ambiguous_place" for i in result["issues"]):
             chunks.append('<p class="banner">Multiple candidates or asset levels remain unresolved. Candidate counts are not counts of confirmed mines.</p>')
         chunks.append(table(result["candidates"], [("name", "Place candidate"), ("country", "Country"), ("object_type", "Type"), ("match_reason", "Match reason")]))
+        chunks.append("<h2>Candidate selection</h2>")
+
+        for candidate in result["candidates"]:
+            chunks.append(
+                '<details class="card">'
+                f'<summary>{e(candidate.get("name"))} '
+                f'— {e(candidate.get("country"))}</summary>'
+                f'<p><strong>Candidate ID:</strong> '
+                f'{e(candidate.get("object_id"))}</p>'
+                f'<p><strong>Type:</strong> '
+                f'{e(candidate.get("object_type"))}</p>'
+                f'<p><strong>Match reason:</strong> '
+                f'{e(candidate.get("match_reason"))}</p>'
+                '<p><small>Candidate identity has not been '
+                'independently confirmed.</small></p>'
+                '</details>'
+            )
         chunks.append('<h2>Facility information</h2>' + table(data["Complexes_Facilities"], [("canonical_name", "Name"), ("mineral", "Mineral"), ("latitude", "Latitude"), ("longitude", "Longitude"), ("review_state", "Status")]))
         chunks.append('<h2>Companies, relationships, and transactions</h2>' + table(data["Entities"], [("object_id", "Entity ID"), ("canonical_name", "Company name"), ("jurisdiction", "Jurisdiction")]))
         for label, name, fields in [
