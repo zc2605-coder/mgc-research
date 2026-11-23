@@ -74,9 +74,13 @@ def render(results: list[dict] = (), *, interactive: bool = False, error: str = 
                 f'{e(candidate.get("object_type"))}</p>'
                 f'<p><strong>Match reason:</strong> '
                 f'{e(candidate.get("match_reason"))}</p>'
-                '<p><small>Candidate identity has not been '
+             '<p><small>Candidate identity has not been '
                 'independently confirmed.</small></p>'
+                '<label><input type="radio" name="selected_candidate" '
+                f'value="{e(candidate.get("object_id"))}"> '
+                'Select this candidate</label>'
                 '</details>'
+                
             )
         chunks.append('<h2>Facility information</h2>' + table(data["Complexes_Facilities"], [("canonical_name", "Name"), ("mineral", "Mineral"), ("latitude", "Latitude"), ("longitude", "Longitude"), ("review_state", "Status")]))
         chunks.append('<h2>Companies, relationships, and transactions</h2>' + table(data["Entities"], [("object_id", "Entity ID"), ("canonical_name", "Company name"), ("jurisdiction", "Jurisdiction")]))
