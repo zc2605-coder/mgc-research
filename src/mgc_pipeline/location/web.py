@@ -37,6 +37,15 @@ def make_server(db, documents, catalog, *, port: int = 8765) -> HTTPServer:
             try:
                 results = [search(LocationQuery(place, params.get("country", [""])[0]), db,
                                   documents=documents, catalog=catalog)] if place else []
+                if candidate_id and results:
+                    result = results[0]
+                    selected = [
+                        candidate for candidate in result["candidates"]
+                        if candidate["object_id"] == candidate_id
+                ]
+                    if selected:
+                        result["candidates"] = selected
+                        result["tables"] = select_tables(db, selected)
                 as_json = params.get("format") == ["json"]
                 body = dumps({"schema_version": "location-search/1", "results": results}) if as_json else render(results, interactive=True)
                 code = 200
