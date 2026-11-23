@@ -76,7 +76,7 @@ def render(results: list[dict] = (), *, interactive: bool = False, error: str = 
             for claim in result[name]:
                 chunks.append(f'<article class="card"><strong>{e(claim.get("source_title") or claim["source_id"])}</strong> · {e(claim["page_section"])}<blockquote>{e(claim["value"])}</blockquote><small>{source_link(claim.get("source_url"))} · Retrieved {e(claim.get("retrieved_at"))} · draft</small></article>')
         chunks.append('<h2>Required-source coverage</h2>' + table(result["required_sources"], [("family", "Source family"), ("registered", "Registered"), ("retrieved", "Retrieved"), ("matched_passages", "Matched passages"), ("verified", "Verified"), ("status", "Status")]))
-        chunks.append('<details class="card"><summary>Source access records</summary>' + table(result["source_coverage"], [("source_id", "Source"), ("access_status", "Access status"), ("matched_passages", "Matches"), ("error", "Error")]) + '</details>')
+        chunks.append( '<details class="card">'  '<summary>Source access records</summary>' + table(result["source_coverage"], [ ("source_id", "Source"), ("access_status", "Access status"),  ("retrieved_at", "Retrieval date"), ("published_date", "Publication date"), ("matched_passages", "Matches"),  ("error", "Error"), ]) + '</details>')
         chunks.append('<h2>Human follow-up</h2>' + table(result["issues"], [("issue_type", "Type"), ("question", "Next action"), ("source_id", "Source"), ("alerts", "Source alert")]))
         chunks.append(f'<p><small>{e(result["scope"]["limitations"])}</small></p>')
     chunks.append('<footer>MGC Research · Foundation v0.2 · Traceable drafts, human approval</footer></main></html>')
