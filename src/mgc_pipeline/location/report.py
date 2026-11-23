@@ -66,7 +66,8 @@ def render(results: list[dict] = (), *, interactive: bool = False, error: str = 
         for label, name, fields in [
             ("Relationships", "Relationships", [("subject_id", "Subject"), ("relationship_type", "Relationships"), ("object_id", "Object"), ("value", "Value"), ("effective_date", "Date")]),
             ("Transactions", "Transactions_Crosswalk", [("transaction_id", "Transaction ID"), ("amount_type", "Amount type"), ("amount", "Amount"), ("currency", "Currency"), ("parent_id", "Parent transaction"), ("aggregation_status", "Aggregation status")]),
-            ("Structured drafts and provenance", "Evidence_Claim_Checks", [("object_id", "Object"), ("field", "Field"), ("value", "Source value"), ("source_file", "File"), ("source_sheet", "Sheet"), ("source_row", "Row"), ("source_url", "Source URL")]),
+            ("Structured drafts and provenance", "Evidence_Claim_Checks", [
+           ("object_id", "Object"),("field", "Field"), ("value", "Source value"),("source_file", "File"), ("source_sheet", "Sheet"),("source_row", "Row"), ("source_url", "Source URL"),("effective_date", "Effective date"),("retrieved_at", "Retrieved at"),("review_state", "Review status"),]),
             ("Data QC", "QC_Report", [("code", "Check"), ("severity", "Severity"), ("message", "Description")]),
         ]:
             chunks.append(f'<details class="card"><summary>{label}（{len(data[name])}）</summary>{table(data[name], fields)}</details>')
