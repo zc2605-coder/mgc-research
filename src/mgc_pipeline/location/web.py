@@ -7,7 +7,7 @@ from urllib.parse import parse_qs, urlparse
 
 from ..errors import PipelineError
 from ..models import dumps
-from .query import LocationQuery, search
+from .query import LocationQuery, search, select_tables
 from .report import render
 
 
