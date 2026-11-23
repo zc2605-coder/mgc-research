@@ -76,9 +76,12 @@ def render(results: list[dict] = (), *, interactive: bool = False, error: str = 
                 f'{e(candidate.get("match_reason"))}</p>'
              '<p><small>Candidate identity has not been '
                 'independently confirmed.</small></p>'
-                '<label><input type="radio" name="selected_candidate" '
-                f'value="{e(candidate.get("object_id"))}"> '
-                'Select this candidate</label>'
+                '<form method="get" action="/">'
+                f'<input type="hidden" name="place" value="{e(result["query"]["place"])}">'
+                f'<input type="hidden" name="country" value="{e(result["query"].get("country", ""))}">'
+                f'<button type="submit" name="candidate_id" value="{e(candidate.get("object_id"))}">'
+                'Select this candidate</button>'
+                '</form>'
                 '</details>'
                 
             )
