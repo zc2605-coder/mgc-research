@@ -33,6 +33,7 @@ def make_server(db, documents, catalog, *, port: int = 8765) -> HTTPServer:
                 return
             params = parse_qs(parsed.query)
             place = params.get("place", [""])[0]
+            candidate_id = params.get("candidate_id", [""])[0]
             try:
                 results = [search(LocationQuery(place, params.get("country", [""])[0]), db,
                                   documents=documents, catalog=catalog)] if place else []
