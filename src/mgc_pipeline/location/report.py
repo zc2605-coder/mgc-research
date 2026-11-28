@@ -129,6 +129,10 @@ def render(results: list[dict] = (), *, interactive: bool = False, error: str = 
             ("Data QC", "QC_Report", [("code", "Check"), ("severity", "Severity"), ("message", "Description")]),
         ]:
             chunks.append(f'<details class="card"><summary>{label}（{len(data[name])}）</summary>{table(data[name], fields)}</details>')
+        if result.get("unlinked_same_file_transactions"):
+            chunks.append('<h2>Unlinked transactions in the same input file</h2><p>These rows come from the file that defines this asset but name no facility. They are not attributed to the asset and are excluded from totals until a researcher links or rejects them.</p>'
+                          + table(result["unlinked_same_file_transactions"], [("source_transaction_id", "Source ID"), ("transaction_type", "Type"), ("amount", "Amount"), ("currency", "Currency"),
+                                  ("date", "Date"), ("acquirer_names", "Acquirer"), ("seller_names", "Seller"), ("next_action", "Next action")]))
         for heading, name in [("Evidence passages (not yet established as facts)", "document_claims"), ("Discovery leads (catalogues, not factual evidence)", "discovery_hits")]:
             chunks.append(f'<h2>{heading}</h2>')
             for claim in result[name]:

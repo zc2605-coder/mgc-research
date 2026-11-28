@@ -55,6 +55,7 @@ Catalogue `places` entries may contain `place_id`, `name`, `aliases`, `kind`, `c
 | `related_entity_claims` | Equity/finance statements about catalogue `related_entities` (legal entities or business perimeters); never asset fields, `asset_level: false` |
 | `ownership_chain_candidates` | "Asset owned by X" joined with "Y holds p% of X"; `effective_interest` is always `null` |
 | `alias_leads` | Report DEFINITIONS entries naming a registered target; unregistered terms are leads, never auto-added |
+| `unlinked_same_file_transactions` | Transactions with no facility link from the same case file (≤3 assets) as the matched asset; leads only, never attributed or totalled |
 
 Field drafts can now also have `field` = `owner` (stated owner, no percentage) and `location` (place name as written). See the [second-case update](02_second_case_brasil.md).
 

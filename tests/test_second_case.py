@@ -235,3 +235,33 @@ def test_web_split_does_not_break_abbreviations_or_decimals():
     from mgc_pipeline.location.statement_rules import statements
     parts = [s for s, _ in statements("Revenue was RMB7.693 billion in the U.S.A. market. Brazil.The mine is open.")]
     assert parts == ["Revenue was RMB7.693 billion in the U.S.A. market.", "Brazil.", "The mine is open."]
+
+
+def _db_with_files():
+    db = database()
+    db.tables["Source_Crosswalk"] = [
+        {"source_row_id": "r_fac", "source_file": "case.xlsx", "object_ids": ["falcon"]},
+        {"source_row_id": "r_tx", "source_file": "case.xlsx", "object_ids": []},
+        {"source_row_id": "r_linked", "source_file": "case.xlsx", "object_ids": []},
+        {"source_row_id": "r_global_fac", "source_file": "global.xlsx", "object_ids": ["falcon", "birch", "x1", "x2"]},
+        {"source_row_id": "r_global_tx", "source_file": "global.xlsx", "object_ids": []}]
+    db.tables["Complexes_Facilities"] += [{"object_id": "x1", "canonical_name": "X1"}, {"object_id": "x2", "canonical_name": "X2"}]
+    db.tables["Entities"] = [{"object_id": "e_buyer", "canonical_name": "Example Buyer"}]
+    db.tables["Transactions_Crosswalk"] = [
+        {"transaction_id": "t_unlinked", "source_transaction_id": "TX1", "source_row_id": "r_tx", "facility_id": None,
+         "transaction_type": "acquisition", "amount": "10", "currency": "USD", "acquirer_ids": ["e_buyer"]},
+        {"transaction_id": "t_linked", "source_row_id": "r_linked", "facility_id": "falcon", "transaction_type": "loan"},
+        {"transaction_id": "t_global", "source_row_id": "r_global_tx", "facility_id": None, "transaction_type": "loan"}]
+    return db
+
+
+def test_unlinked_transactions_from_case_file_are_leads_not_links():
+    r = search(LocationQuery("Falcon Mine"), _db_with_files(), documents=[], catalog={})
+    assert [t["transaction_id"] for t in r["tables"]["Transactions_Crosswalk"]] == ["t_linked"]
+    lead, = r["unlinked_same_file_transactions"]
+    assert lead["transaction_id"] == "t_unlinked" and lead["acquirer_names"] == ["Example Buyer"]
+    assert lead["link_status"] == "unlinked_same_input_file" and lead["review_state"] == "draft"
+    assert any(i["issue_type"] == "unlinked_transaction_review" for i in r["issues"])
+    assert "Unlinked transactions in the same input file" in render([r])
+    # A global dataset row (file defines more than a few assets) is never offered.
+    assert "t_global" not in {t["transaction_id"] for t in r["unlinked_same_file_transactions"]}

@@ -90,6 +90,43 @@ def select_tables(db: Database, candidates: list[dict]) -> dict:
     }
 
 
+CASE_FILE_MAX_ASSETS = 3
+
+
+def unlinked_same_file_transactions(db: Database, candidates: list[dict], tables: dict) -> list[dict]:
+    """Transactions with no facility link that come from the same input file as a matched asset.
+
+    A researcher's sheet may list an acquisition without a facility column. Such rows
+    are leads only: they are never attached to the asset or used in totals.
+    """
+    asset_ids = {c["object_id"] for c in candidates}
+    crosswalk = db.tables["Source_Crosswalk"]
+    files = {r.get("source_file") for r in crosswalk if set(r.get("object_ids") or []) & asset_ids} - {None, ""}
+    # Only case files (a researcher sheet about a few assets). In a global dataset such as
+    # AidData, "same file" says nothing about which asset a row concerns.
+    all_assets = {a["object_id"] for a in db.tables["Complexes_Facilities"]}
+    assets_in_file: dict = {}
+    for r in crosswalk:
+        if r.get("source_file") in files:
+            assets_in_file.setdefault(r["source_file"], set()).update(set(r.get("object_ids") or []) & all_assets)
+    files = {f for f in files if len(assets_in_file.get(f, ())) <= CASE_FILE_MAX_ASSETS}
+    if not files:
+        return []
+    row_file = {r.get("source_row_id"): r.get("source_file") for r in crosswalk}
+    linked = {t["transaction_id"] for t in tables["Transactions_Crosswalk"]}
+    names = {e["object_id"]: e.get("canonical_name") for e in db.tables["Entities"]}
+    leads = []
+    for t in db.tables["Transactions_Crosswalk"]:
+        if t.get("facility_id") or t["transaction_id"] in linked or row_file.get(t.get("source_row_id")) not in files:
+            continue
+        leads.append({**_draft(t), "source_file": row_file.get(t.get("source_row_id")),
+                      "acquirer_names": [names.get(i, i) for i in t.get("acquirer_ids") or []],
+                      "seller_names": [names.get(i, i) for i in t.get("seller_ids") or []],
+                      "link_status": "unlinked_same_input_file",
+                      "next_action": "Add a facility_id (or mine_id/site_id) column to the transaction row and re-import, or confirm it does not concern this asset."})
+    return leads
+
+
 def _passages(page: dict, terms: list[str]):
     text = page.get("text", "")
     # Paragraph/line windows preserve exact original characters and offsets.
@@ -116,6 +153,7 @@ def search(query: LocationQuery, db: Database | None = None, *, documents: list[
     context = matching_context(query, db, catalog)
     terms, candidates = context["terms"], context["candidates"]
     tables = select_tables(db, context["active"])
+    unlinked_tx = unlinked_same_file_transactions(db, context["active"], tables) if not context["collection"] else []
     issues = []
 
     def issue(kind: str, message: str, **detail):
@@ -233,6 +271,9 @@ def search(query: LocationQuery, db: Database | None = None, *, documents: list[
     if related_claims:
         issue("related_entity_scope", "Entity-level or business-perimeter statements are listed separately. They do not establish asset-level ownership or a mine-specific price.",
               claim_ids=[c["claim_id"] for c in related_claims])
+    if unlinked_tx:
+        issue("unlinked_transaction_review", "The input file that defines this asset also lists transactions without a facility link. They are shown separately and are not attributed to the asset.",
+              transaction_ids=[t["transaction_id"] for t in unlinked_tx])
     from .aliases import defined_aliases
     alias_leads = defined_aliases(list(documents) if scoped else [],
                                   [*context["extraction_terms"], *(n for c in context["active"] for n in names(c) if n)] if not context["collection"] else [])
@@ -274,6 +315,7 @@ def search(query: LocationQuery, db: Database | None = None, *, documents: list[
             "field_claims": extracted["claims"], "field_coverage": extracted["coverage"], "conflict_groups": conflicts,
             "transaction_candidates": events,
             "related_entity_claims": related_claims, "ownership_chain_candidates": chains, "alias_leads": alias_leads,
+            "unlinked_same_file_transactions": unlinked_tx,
             "event_match_candidates": event_matches,
             "table_evidence": tabular["evidence"],
             "extraction_scope": {"version": extracted["extractor_version"], "statements_scanned": extracted["statements_scanned"],

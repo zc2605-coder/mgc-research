@@ -2,6 +2,56 @@
   "version": "0.2.0",
   "configurations": [
     {
+      "name": "MGC: Location search UI — Boa Vista (Brazil)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "mgc_pipeline",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "args": [
+        "serve",
+        "--database",
+        "outputs/integration.json",
+        "--catalog",
+        "config/research/cmoc_brasil.yaml",
+        "--workspace",
+        "research/brasil-demo",
+        "--port",
+        "8765"
+      ],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+      },
+      "noDebug": true
+    },
+    {
+      "name": "MGC: Location search UI — TFM (DRC)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "mgc_pipeline",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "args": [
+        "serve",
+        "--database",
+        "outputs/integration.json",
+        "--catalog",
+        "outputs/source-a-final-2026-11-09/expanded-catalog.yaml",
+        "--workspace",
+        "research/source-a-validated-2026-11-08",
+        "--port",
+        "8766"
+      ],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+      },
+      "noDebug": true
+    },
+    {
       "name": "MGC: Debug TFM pipeline",
       "type": "debugpy",
       "request": "launch",

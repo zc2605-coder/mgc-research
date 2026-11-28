@@ -76,6 +76,10 @@ The business page names the mine "NML niobium mine" (added as an alias) and stat
 
 Evaluation after round 2: **8 of 8** reference facts in indexed sources found (ownership now matched by the asset-level statement, not only the chain); 20 agreeing drafts, 0 disagreeing. Whether "NML niobium mine" and Mina Boa Vista are the same asset is left for the researcher.
 
+## Data finding: transactions without a facility link (28 November)
+
+Both researcher workbooks list transactions without a `facility_id` column, so the importer could not attach them to an asset: `Zhe_NB_Cmoc_brasil.xlsx` (TXN_BR_2016_ACQ, TXN_BR_FINANCE_SEARCH) and `Zhe_TFM.xlsx` (nine 2016–2017 acquisitions, loans and tranches). The search correctly did not attach them through the parent company. They are now shown as `unlinked_same_file_transactions`, only for case files that define at most three assets, so a global dataset such as AidData never floods the list. The lasting fix is to add a `facility_id` (or `mine_id`/`site_id`) column to those transaction rows and re-import.
+
 ## TFM regression
 
 Same snapshots and database as the 12 November report. No TFM field draft was removed; tables, passages, transaction candidates and the duplicate-loan review are unchanged. Eight drafts were added, all from the TFM definitions entry "TFM Copper and Cobalt Mine" (copper/cobalt, mining), which the one-statement page had previously hidden. Two spurious `qualified_statement` issues disappeared. One new alias lead appears: "TFM Copper and Cobalt Mine".
