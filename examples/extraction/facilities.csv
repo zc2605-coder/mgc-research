@@ -1,0 +1,4 @@
+facility_id,facility_name,country,mineral,operator,aliases
+B001,Falcon Mine,Exampleland,copper,Example Mining Ltd,Falcon Demo
+B002,Falcon Mine,Demo Republic,nickel,Other Mining Ltd,
+B003,Birch Mine,Exampleland,lithium,Example Mining Ltd,

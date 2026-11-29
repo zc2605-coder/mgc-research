@@ -1,0 +1,20 @@
+title: Fictional narrative extraction and event review
+places:
+  - name: Falcon Mine
+    aliases: [Falcon Demo]
+    country: Exampleland
+requirements:
+  - family: demonstration
+    priority: required
+    requirement: Check contextual products, operator, loan scopes, parent links, dates and disagreement.
+sources:
+  - source_id: fictional_narrative
+    family: demonstration
+    role: evidence_candidate
+    title: Fictional narrative report
+    local_path: report.txt
+  - source_id: fictional_alternative_narrative
+    family: demonstration
+    role: evidence_candidate
+    title: Fictional alternative loan and ownership observations
+    local_path: alternative.txt

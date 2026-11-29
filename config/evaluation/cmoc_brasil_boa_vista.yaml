@@ -1,0 +1,134 @@
+case: CMOC Brasil — Mina Boa Vista (niobium)
+basis: >-
+  Zhe Chen's draft workbook Zhe_NB_Cmoc_brasil.xlsx (checked 2026-10-18; review_state
+  draft, no peer reviewer). in_retrieved_sources records whether the registered, indexed
+  sources contain the fact: the saved CMOC/HKEX snapshots (2026-11-08 workspace) plus the
+  CMOC Brazil business page and CMOC Brasil niobium page captured on 2026-11-18. The
+  sustainability report, ANM report, UnB study and 2019 HKEX filing were downloaded on
+  2026-11-18 but are not yet indexed. The Goiás portal forbids automated tools.
+expectations:
+- id: BR-MINERAL
+  description: Mineral
+  reference_value: Niobium
+  reference_source: CLM_BR_01 / Facilities sheet
+  in_retrieved_sources: true
+  evidence_location: Interim Report 2026 p.13 and Annual Report 2025 p.4 definitions; Interim p.46
+  field: mineral
+  match: {value_contains: niobium}
+- id: BR-STAGE
+  description: Stage
+  reference_value: extraction (mining)
+  reference_source: Facilities sheet
+  in_retrieved_sources: true
+  evidence_location: '"Boa Vista niobium mine" (definitions)'
+  field: stage
+  match: {value_equals: mining}
+- id: BR-LOCATION
+  description: Location (municipality / mining area)
+  reference_value: Catalão, Goiás
+  reference_source: CLM_BR_01
+  in_retrieved_sources: true
+  evidence_location: '"located in the Catalão mining area in Brazil" (definitions)'
+  field: location
+  match: {value_equals: Catalão}
+  note: Goiás is not stated next to the mine in the retrieved CMOC text.
+- id: BR-OWNER-ENTITY
+  description: Owning / operating legal entity
+  reference_value: CMOC Brasil Mineração, Indústria e Participações Ltda.
+  reference_source: REL_BR_OPERATOR, CLM_BR_02
+  in_retrieved_sources: true
+  evidence_location: '"which is owned by CMOC Brasil" (definitions)'
+  field: [owner, operator]
+  match: {actor_equals: CMOC Brasil}
+  status_when_matched: matched_with_scope_caveat
+  note: The source states ownership; the workbook's operator role comes from the Goiás licence, which was not fetched.
+- id: BR-PARENT-100
+  description: CMOC indirect equity in the niobium mine
+  reference_value: 100% indirect
+  reference_source: REL_BR_OWN, CLM_BR_04
+  in_retrieved_sources: true
+  evidence_location: CMOC Brazil business page "CMOC indirectly holds a 100% stake in NML niobium mine in Brazil"; also ESG 2025 p.5 + definitions (two-step chain)
+  field: ownership_percentage
+  match: {decimal_equals: "100", actor_equals: CMOC, direct_or_indirect: indirect}
+  partial_collection: ownership_chain_candidates
+  partial_match: {intermediate_entity: CMOC Brasil, upstream_holder_percentage: [CMOC, "100"]}
+  note: Matched only when a source states the asset-level indirect share; the two-step chain alone counts as partial. "NML niobium mine" must be confirmed as the same asset as Mina Boa Vista.
+- id: BR-ACQ-PRICE
+  description: 2016 acquisition price
+  reference_value: USD 1.5bn
+  reference_source: TXN_BR_2016_ACQ, CLM_BR_07
+  in_retrieved_sources: true
+  evidence_location: Investor Presentation 2026 Interim p.18 "Acquired 100% equity of Brazil's Nb & P business for USD1.5bn"
+  collection: related_entity_claims
+  field: financing_amount
+  match: {decimal_equals: "1500000000", currency: USD}
+  status_when_matched: matched_with_scope_caveat
+  note: The price covers the niobium and phosphate business perimeter, as the workbook note also says.
+- id: BR-ACQ-DATE
+  description: Acquisition completion date
+  reference_value: '2016-10-01'
+  reference_source: CLM_BR_07
+  in_retrieved_sources: false
+  evidence_location: Slide gives "2016 October" only; the day is in the unfetched 2019 HKEX filing.
+  collection: related_entity_claims
+  field: financing_amount
+  match: {effective_date: '2016-10-01'}
+- id: BR-ACQ-SELLER
+  description: Seller
+  reference_value: Anglo American plc
+  reference_source: TXN_BR_2016_ACQ
+  in_retrieved_sources: true
+  evidence_location: Annual Report 2025 p.235 note mentions Anglo American "in the course of the acquisition" (indemnity note, no seller clause)
+  collection: related_entity_claims
+  field: financing_amount
+  match: {seller_mention: Anglo American}
+  no_rule: true
+  note: No seller field or rule yet; the only mention is in a tax-indemnity note.
+- id: BR-PRODUCT
+  description: Product
+  reference_value: ferroniobium
+  reference_source: Facilities sheet
+  in_retrieved_sources: true
+  evidence_location: CMOC Brazil business page (captured 2026-11-18); ESG 2025 p.5 refers to the company via "It"
+  field: product
+  match: {value_contains: ferroniobium}
+  note: Found on the CMOC business page ("The mine's businesses cover ..., with ferro-niobium as the main product"), a bounded context candidate after the NML ownership sentence. The ESG wording ("It ...") still needs pronoun resolution.
+- id: BR-COORDINATES
+  description: Coordinates
+  reference_value: -18.047586, -47.873714
+  reference_source: CLM_BR_06 (UnB study)
+  in_retrieved_sources: false
+  evidence_location: UnB study registered but not fetched
+  field: coordinates
+  no_rule: true
+- id: BR-METHOD
+  description: Mining method
+  reference_value: open pit
+  reference_source: CLM_BR_06
+  in_retrieved_sources: false
+  field: mining_method
+  no_rule: true
+- id: BR-LICENCE
+  description: Active environmental licence and CNPJ
+  reference_value: valid 2025-06-18 to 2030-03-21; CNPJ 26.108.898/0006-14
+  reference_source: CLM_BR_02
+  in_retrieved_sources: false
+  evidence_location: Goiás portal registered but dynamic and not fetched
+  field: licence
+  no_rule: true
+- id: BR-NO-PROJECT-FINANCE
+  description: Project-specific mine financing
+  reference_value: unknown (not_yet_searched); unknown is not zero
+  reference_source: TXN_BR_FINANCE_SEARCH, ISS_BR_02
+  in_retrieved_sources: false
+  field: financing_amount
+  expect_absent: true
+  note: Any asset-level financing draft here would need scrutiny; entity/perimeter prices are listed separately.
+- id: BR-ALIAS-DEFINITION
+  description: Issuer's defined name for the mine
+  reference_value: '"Niobium Mine in Brazil"'
+  reference_source: not in workbook; found in CMOC definitions
+  in_retrieved_sources: true
+  collection: alias_leads
+  match: {defined_term: Niobium Mine in Brazil}
+  note: Extra check of alias discovery; not part of the researcher workbook.

@@ -5,6 +5,10 @@ aliases:
 - Tenke Fungurume
 - TFM
 - Tenke-Fungurume
+acquisition:
+  cited_domains:
+  - hkexnews.hk
+  - cmoc.com
 requirements:
 - family: aiddata
   priority: required
@@ -115,6 +119,11 @@ sources:
   url: https://www.datawarehouse.ctcpm.cd/public/upload/contrat/contrat_principal/CONVENTION-TENKE-FUNGURUME-TFM-1996-6723b377e50a1.pdf
   reuse_status: not_assessed
   role: evidence_candidate
+  review_notes:
+  - 'The filename/catalogue label says convention, but the saved PDF first-page heading
+    reads CONTRAT DE CONSULTANT. Verify document identity, scope, and relationship
+    to the mining convention before interpreting clauses. This is an unresolved
+    metadata discrepancy; OCR and visual inspection do not verify legal status.'
 - source_id: rc_search
   family: resourcecontracts
   title: TFM contract search

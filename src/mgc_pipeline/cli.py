@@ -27,6 +27,11 @@ def main(argv: list[str] | None = None) -> int:
     qc.add_argument("input", type=Path)
     qc.add_argument("--output", type=Path, help="Write QC findings as JSON; never edits workbook")
     qc.add_argument("--fail-on", choices=["error", "warning", "never"], default="error")
+    ev = commands.add_parser("evaluate", help="Compare a search result with a researcher-coded reference file")
+    ev.add_argument("--results", type=Path, required=True, help="results.json written by search")
+    ev.add_argument("--reference", type=Path, required=True, help="Reference YAML, e.g. config/evaluation/cmoc_brasil_boa_vista.yaml")
+    ev.add_argument("--place", help="Query place to evaluate when results.json holds several")
+    ev.add_argument("--output", type=Path, required=True, help="New output directory")
     for name in ("search", "serve"):
         cmd = commands.add_parser(name, help="Query locations in supplied data and registered sources")
         inputs = cmd.add_mutually_exclusive_group()
@@ -42,6 +47,9 @@ def main(argv: list[str] | None = None) -> int:
             cmd.add_argument("--country", default="", help="Exact country label in structured data")
             cmd.add_argument("--alias", action="append", default=[])
             cmd.add_argument("--max-passages", type=int, default=50)
+            cmd.add_argument("--query-kind", choices=["auto", "asset", "city", "region", "country"], default="auto")
+            cmd.add_argument("--candidate-id", action="append", default=[], help="Repeat to filter matched asset candidates; does not confirm identity")
+            cmd.add_argument("--max-field-claims", type=int, default=300)
             cmd.add_argument("--output", type=Path, required=True, help="New output directory for HTML and JSON")
         else:
             cmd.add_argument("--port", type=int, default=8765)
@@ -65,11 +73,15 @@ def main(argv: list[str] | None = None) -> int:
             db = read_output(args.database) if args.database else run(args.input, config_paths=args.config) if args.input else Database()
             documents = prepare_documents(catalog, args.workspace, fetch=args.fetch, refresh=args.refresh) if catalog["sources"] else []
             if args.command == "search":
-                results = [search(LocationQuery(place, args.country, tuple(args.alias), args.max_passages), db,
+                results = [search(LocationQuery(place, args.country, tuple(args.alias), args.max_passages,
+                                                args.query_kind, tuple(args.candidate_id), args.max_field_claims), db,
                                   documents=documents, catalog=catalog) for place in args.place]
                 print(dumps({"outputs": save_reports(results, args.output), "claims_are_draft": True,
                              "queries": [{"place": r["query"]["place"], "candidates": len(r["candidates"]),
-                                          "document_claims": len(r["document_claims"]), "issues": len(r["issues"])} for r in results]}))
+                                          "document_claims": len(r["document_claims"]), "field_claims": len(r["field_claims"]),
+                                          "event_matches": len(r["event_match_candidates"]),
+                                          "table_evidence": len(r["table_evidence"]),
+                                          "conflicts": len(r["conflict_groups"]), "issues": len(r["issues"])} for r in results]}))
             else:
                 from .location.web import make_server
                 with make_server(db, documents, catalog, port=args.port) as server:
@@ -78,6 +90,21 @@ def main(argv: list[str] | None = None) -> int:
                         server.serve_forever()
                     except KeyboardInterrupt:
                         pass
+        elif args.command == "evaluate":
+            from .location.evaluation import evaluate, load_reference, markdown
+            if args.output.exists():
+                raise PipelineError(f"Output directory exists: {args.output}; choose a new run directory")
+            data = json.loads(args.results.read_text(encoding="utf-8"))
+            results = data["results"] if isinstance(data, dict) and "results" in data else data if isinstance(data, list) else [data]
+            chosen = [r for r in results if not args.place or r.get("query", {}).get("place") == args.place]
+            if len(chosen) != 1:
+                raise PipelineError("Select exactly one query with --place")
+            report = evaluate(chosen[0], load_reference(args.reference))
+            args.output.mkdir(parents=True)
+            (args.output / "evaluation.json").write_text(dumps(report), encoding="utf-8")
+            (args.output / "evaluation.md").write_text(markdown(report), encoding="utf-8")
+            print(dumps({"outputs": {"json": str((args.output / "evaluation.json").resolve()), "markdown": str((args.output / "evaluation.md").resolve())},
+                         "summary": report["summary"]}))
         elif args.command == "run":
             from .pipeline import run
             db = run(args.inputs, config_paths=args.config, case=args.case, output=args.output, force=args.force)

@@ -1,0 +1,196 @@
+case_id: cmoc_brasil_boa_vista
+case_name: Mina Boa Vista
+as_of: '2026-11-18'
+# Second real case. Aliases are search terms only; a matching name never confirms
+# identity. "CMOC Brasil" is deliberately NOT an asset alias: the legal entity also
+# holds phosphate and gold assets. It is registered under related_entities instead.
+aliases:
+- Boa Vista
+- Boa Vista Mine
+- Boa Vista niobium mine
+- Mina Boa Vista
+- MBV
+- Catalão II
+- Niobium Mine in Brazil
+- Brazil Niobium Mine
+- NML niobium mine
+related_entities:
+- name: CMOC Brasil
+  aliases:
+  - CMOC Brasil Mineração, Indústria e Participações Ltda.
+  - CMOC Brasil Mineração Indústria e Participações Ltda
+  - CMOC Brazil
+  relation: reported_owner_or_operator_of_asset
+  note: Holds niobium, phosphate and gold businesses. Entity-level ownership is not asset-level ownership.
+- name: Brazil Nb & P business
+  aliases:
+  - Brazil’s Nb & P business
+  - Brazilian Niobium Phosphorus business
+  - Brazil niobium and phosphate business
+  - Brazilian niobium and phosphate businesses
+  relation: business_perimeter_including_asset
+  note: The 2016 Anglo American perimeter covered niobium and phosphate. A price for the perimeter is not a price for the mine.
+places:
+- place_id: place_brazil
+  name: Brazil
+  kind: country
+- place_id: place_goias
+  name: Goiás
+  aliases: [Goias]
+  kind: region
+  parent_id: place_brazil
+- place_id: place_catalao
+  name: Catalão
+  aliases: [Catalao]
+  kind: city
+  parent_id: place_goias
+  # Catalão also hosts the Chapadão phosphate mine and a niobium plant; a city query
+  # collects registered members only.
+acquisition:
+  cited_domains:
+  - hkexnews.hk
+  - cmoc.com
+  - cmocbrasil.com
+  - gov.br
+requirements:
+- family: cmoc
+  priority: required
+  requirement: Read CMOC annual, interim and ESG disclosures; distinguish Niobium Mine in Brazil from the CMOC Brasil legal entity and from the phosphate and gold businesses.
+- family: hkex
+  priority: required
+  requirement: Read original exchange filings for the 2016 Anglo American acquisition (price, completion date and perimeter).
+- family: operator
+  priority: required
+  requirement: Read CMOC Brasil pages and sustainability report for the operating unit name (Mina Boa Vista / MBV) and activity.
+- family: host_registry
+  priority: required
+  requirement: Confirm the operating licence holder (Goiás environmental licence) and federal ANM record; note licence dates and CNPJ.
+- family: academic
+  priority: required_where_feasible
+  requirement: Use the UnB technical study only for coordinates and mining method; do not use it for current status.
+- family: aiddata
+  priority: required
+  requirement: Search AidData CFTM v2 for any Boa Vista or CMOC Brasil financing record; no record is not proof of no financing.
+- family: maus
+  priority: required_where_feasible
+  requirement: Record a candidate polygon ID and imagery date; geometry does not establish ownership.
+sources:
+# CMOC group disclosures. URLs match the saved TFM workspace, so the same cached
+# snapshots can be reused offline. They are re-scoped here for the Brazil case.
+- source_id: cmoc_esg_2025
+  family: cmoc
+  title: CMOC 2025 ESG report
+  url: https://en.cmoc.com/uploadfile/attachment/CMOCEN2025ESG2026033010011000.pdf
+  reuse_status: not_assessed
+  role: evidence_candidate
+- source_id: source_5a9942dd4c1c60c23d728b13
+  family: cmoc
+  title: CMOC Annual Report 2025
+  url: https://en.cmoc.com/uploadfile/attachment/CMOC2025EN2026040610001.pdf
+  reuse_status: not_assessed
+  role: evidence_candidate
+- source_id: source_3b4d8640ed11b224b64ddad5
+  family: hkex
+  families: [cmoc, hkex]
+  title: CMOC Interim Report 2026 (HKEX, 26 Aug 2026)
+  url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082600592.pdf
+  reuse_status: not_assessed
+  role: evidence_candidate
+- source_id: source_9e53120f9ad05530ef1027bf
+  family: hkex
+  families: [cmoc, hkex]
+  title: CMOC Interim Report 2026 (HKEX, 19 Aug 2026)
+  url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0819/2026081901715.pdf
+  reuse_status: not_assessed
+  role: evidence_candidate
+- source_id: source_9fb207ef183ec1490acb700b
+  family: cmoc
+  title: CMOC Investor Presentation, 2026 Interim Results
+  url: https://en.cmoc.com/uploadfile/2026/0825/20260825041243286.pdf
+  reuse_status: not_assessed
+  role: evidence_candidate
+- source_id: source_cc907c04f31562e42609a617
+  family: cmoc
+  title: CMOC 2025 Annual Results Presentation
+  url: https://en.cmoc.com/uploadfile/attachment/2025Annual20260331209019313.pdf
+  reuse_status: not_assessed
+  role: evidence_candidate
+- source_id: source_fecd26c31f0ea1c8cd38a3f1
+  family: hkex
+  families: [cmoc, hkex]
+  title: CMOC 2026 Third Quarterly Report
+  url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1023/2026102301163.pdf
+  reuse_status: not_assessed
+  role: evidence_candidate
+# Brazil-specific sources from the researcher workbook (Zhe_NB_Cmoc_brasil.xlsx).
+# Captured or downloaded on 2026-11-18; see each entry's review_notes.
+- source_id: cmoc_brazil_business
+  family: cmoc
+  title: CMOC — Brazil niobium and phosphate business page
+  url: https://en.cmoc.com/html/Business/BRA-Nb-P/
+  local_path: ../../research/manual-brasil/cmoc_brazil_business.txt
+  reuse_status: not_assessed
+  role: evidence_candidate
+  review_notes:
+  - Page text captured in the built-in browser on 2026-11-18 (menus and footer removed). Original HTML 27,912 bytes, SHA-256 5712f9a9bda796948bdfd529cb7e8e3432dc6e1ca594e70f8d23b90e4f46ef35. Compare with the live page before citing.
+- source_id: hkex_2019_acquisition_note
+  family: hkex
+  title: CMOC filing summarising the 2016 Brazil niobium and phosphate acquisition
+  url: https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0426/ltn201904262396.pdf
+  reuse_status: not_assessed
+  role: evidence_candidate
+  review_notes:
+  - Downloaded 2026-11-18, 2,829,021 bytes, SHA-256 31ac4647c5b766e22a4acb98f164a761753c2612f4404c0b636be8db1b1c36fa.
+- source_id: cmocbrasil_niobio
+  family: operator
+  title: CMOC Brasil — Nióbio
+  url: https://cmocbrasil.com/niobio/
+  local_path: ../../research/manual-brasil/cmocbrasil_niobio.txt
+  reuse_status: not_assessed
+  role: evidence_candidate
+  review_notes:
+  - Page text captured in the built-in browser on 2026-11-18 (menus, cookie banner and repeated blocks removed). Original HTML 166,274 bytes, SHA-256 449997414978cb9ee447c4251f4dc3f9a85c064c323c70b2cbe711982c6fa971. Portuguese.
+- source_id: cmocbrasil_sustainability_2025
+  family: operator
+  title: CMOC Brasil Relatório de Sustentabilidade 2025 (Fosfatos e Nióbio)
+  url: https://sustentabilidade.cmocbrasil.com/wp-content/uploads/2026/07/Relatorio-de-Sustentabilidade-CMOC-Brasil-2025_FosNiob.pdf
+  reuse_status: not_assessed
+  role: evidence_candidate
+  review_notes:
+  - Downloaded 2026-11-18, 12,058,542 bytes, SHA-256 49f742a344bf31027ed0bb22689b5286f20b92373493c3115967944ec188b60c. Replaces the workbook's 2023 link, which now returns 404 (the 2023 report moved to /wp-content/uploads/2025/09/Relatorio_de_Sustentabilidade_CMOC_2023.pdf).
+- source_id: goias_licence_mbv
+  family: host_registry
+  title: Goiás environmental licence — researcher's manual record
+  local_path: ../../research/manual-brasil/goias_licence_manual_record.txt
+  reuse_status: not_assessed
+  role: evidence_candidate
+  review_notes:
+  - 'Manual only: the portal (https://portal.meioambiente.go.gov.br/ipe/pages/auth.mago?ca=HREL4UTTWV13D38&t=LIC) states it is for human use and forbids automated query tools. Do not add it as a fetchable URL. This entry holds the researcher''s hand-recorded values.'
+- source_id: anm_go_df_2017
+  family: host_registry
+  title: ANM — Desempenho Mineral Goiás/DF 2017
+  url: https://www.gov.br/anm/pt-br/centrais-de-conteudos/anm/publicacoes-economia-mineral/arquivos/desempenho_mineral_go_df_2017
+  reuse_status: not_assessed
+  role: evidence_candidate
+  review_notes:
+  - Downloaded 2026-11-18, 11,521,676 bytes, SHA-256 153f407edf3c519ee810a676fe0c4e2856ed3a9740a51e6a93bc644270ad9e4f.
+- source_id: unb_mbv_2020
+  family: academic
+  title: UnB technical study of Mina Boa Vista / Catalão II (2020)
+  url: https://bdm.unb.br/bitstream/10483/28847/1/2020_CamilaDeSouzaAzcutia_tcc.pdf
+  reuse_status: not_assessed
+  role: evidence_candidate
+  review_notes:
+  - Downloaded 2026-11-18, 3,846,430 bytes, SHA-256 ece0bb78ab0bfc67ccb6caed1e6386231e34ac0b1db53d0778a8218e5f827dfe.
+- source_id: aiddata_page
+  family: aiddata
+  title: AidData CFTM 2.0 catalogue
+  url: https://www.aiddata.org/data/aiddatas-chinese-financing-for-transition-minerals-dataset-version-2-0
+  reuse_status: not_assessed
+  role: discovery
+- source_id: maus_catalogue
+  family: maus
+  title: Global-scale mining polygons Version 2
+  url: https://doi.pangaea.de/10.1594/PANGAEA.942325?format=html
+  reuse_status: not_assessed
+  role: discovery

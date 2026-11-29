@@ -1,5 +1,7 @@
 # Task 1: Source discovery and acquisition (Owner A)
 
+The first implementation is available on `feature/source-connectors`; see [commands, output contracts, validation, and remaining work](01_sources_handoff.md).
+
 Goal: given a location/country, produce accessible, traceable source snapshots and explicit coverage gaps.
 
 Primary files: `research/sources.py`, `research/store.py`, `location/catalog.py`, and `config/research/`. The current foundation includes public HTTP retrieval, HTML/PDF text indexing, hashes, access/OCR/restriction alerts, and explicit catalogues. The next stage adds discovery and source-specific connectors.
