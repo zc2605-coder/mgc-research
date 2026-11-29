@@ -61,6 +61,28 @@ def render(results: list[dict] = (), *, interactive: bool = False, error: str = 
         if any(i["issue_type"] == "ambiguous_place" for i in result["issues"]):
             chunks.append('<p class="banner">Multiple candidates or asset levels remain unresolved. Candidate counts are not counts of confirmed mines.</p>')
         chunks.append(table(result["candidates"], [("name", "Place candidate"), ("country", "Country"), ("object_type", "Type"), ("match_reason", "Match reason"), ("object_id", "Candidate ID"), ("selected", "Included")]))
+        chunks.append("<h2>Candidate selection</h2>")
+        for candidate in result["candidates"]:
+            chunks.append(
+                '<details class="card">'
+                f'<summary>{e(candidate.get("name"))} '
+                f'— {e(candidate.get("country"))}</summary>'
+                f'<p><strong>Candidate ID:</strong> '
+                f'{e(candidate.get("object_id"))}</p>'
+                f'<p><strong>Type:</strong> '
+                f'{e(candidate.get("object_type"))}</p>'
+                f'<p><strong>Match reason:</strong> '
+                f'{e(candidate.get("match_reason"))}</p>'
+                '<p><small>Candidate identity has not been '
+                'independently confirmed.</small></p>'
+                '<form method="get" action="/">'
+                f'<input type="hidden" name="place" value="{e(result["query"]["place"])}">'
+                f'<input type="hidden" name="country" value="{e(result["query"].get("country", ""))}">'
+                f'<button type="submit" name="candidate_id" value="{e(candidate.get("object_id"))}">'
+                'Select this candidate</button>'
+                '</form>'
+                '</details>'
+            )
         chunks.append('<h2>Extracted field drafts</h2><p>Fields come from statement rules, bounded context or explicit asset rows in tables. Check context anchors or the original table headers and row before accepting an association. Candidate links and company identities remain unconfirmed. Missing fields mean no supported extraction, not verified absence.</p>')
         chunks.append(table(result.get("field_coverage", []), [("field", "Field"), ("draft_claims", "Drafts"), ("status", "Coverage")]))
         for claim in result.get("field_claims", []):
@@ -125,7 +147,7 @@ def render(results: list[dict] = (), *, interactive: bool = False, error: str = 
         for label, name, fields in [
             ("Relationships", "Relationships", [("subject_id", "Subject"), ("relationship_type", "Relationships"), ("object_id", "Object"), ("value", "Value"), ("effective_date", "Date")]),
             ("Transactions", "Transactions_Crosswalk", [("transaction_id", "Transaction ID"), ("amount_type", "Amount type"), ("amount", "Amount"), ("currency", "Currency"), ("parent_id", "Parent transaction"), ("aggregation_status", "Aggregation status")]),
-            ("Structured drafts and provenance", "Evidence_Claim_Checks", [("object_id", "Object"), ("field", "Field"), ("value", "Source value"), ("source_file", "File"), ("source_sheet", "Sheet"), ("source_row", "Row"), ("source_url", "Source URL")]),
+            ("Structured drafts and provenance", "Evidence_Claim_Checks", [("object_id", "Object"), ("field", "Field"), ("value", "Source value"), ("source_file", "File"), ("source_sheet", "Sheet"), ("source_row", "Row"), ("source_url", "Source URL"), ("effective_date", "Effective date"), ("retrieved_at", "Retrieved at"), ("review_state", "Review status")]),
             ("Data QC", "QC_Report", [("code", "Check"), ("severity", "Severity"), ("message", "Description")]),
         ]:
             chunks.append(f'<details class="card"><summary>{label}（{len(data[name])}）</summary>{table(data[name], fields)}</details>')
@@ -138,7 +160,7 @@ def render(results: list[dict] = (), *, interactive: bool = False, error: str = 
             for claim in result[name]:
                 chunks.append(f'<article class="card"><strong>{e(claim.get("source_title") or claim["source_id"])}</strong> · {e(claim["page_section"])}<blockquote>{e(claim["value"])}</blockquote><small>{source_link(claim.get("source_url"))} · Retrieved {e(claim.get("retrieved_at"))} · draft</small></article>')
         chunks.append('<h2>Required-source coverage</h2>' + table(result["required_sources"], [("family", "Source family"), ("registered", "Registered"), ("retrieved", "Retrieved"), ("matched_passages", "Matched passages"), ("verified", "Verified"), ("status", "Status")]))
-        chunks.append('<details class="card"><summary>Source access records</summary>' + table(result["source_coverage"], [("source_id", "Source"), ("access_status", "Access status"), ("matched_passages", "Matches"), ("error", "Error")]) + '</details>')
+        chunks.append('<details class="card"><summary>Source access records</summary>' + table(result["source_coverage"], [("source_id", "Source"), ("access_status", "Access status"), ("retrieved_at", "Retrieval date"), ("published_date", "Publication date"), ("matched_passages", "Matches"), ("error", "Error")]) + '</details>')
         chunks.append('<h2>Human follow-up</h2>' + table(result["issues"], [("issue_type", "Type"), ("question", "Next action"), ("source_id", "Source"), ("alerts", "Source alert")]))
         chunks.append(f'<p><small>{e(result["scope"]["limitations"])} {e(result.get("extraction_scope", {}).get("limitations", ""))}</small></p>')
     chunks.append('<footer>MGC Research · Foundation v0.2 · Traceable drafts, human approval</footer></main></html>')

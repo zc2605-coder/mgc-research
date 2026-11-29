@@ -327,3 +327,5 @@ def search(query: LocationQuery, db: Database | None = None, *, documents: list[
             "scope": {"document_passages_found": matched_total, "document_passages_returned": len(excerpts)+len(discovery),
                       "network_search": False, "catalogue_as_of": catalog.get("as_of"),
                       "limitations": "Supplied data and registered documents only. Keyword passages are candidates, not verified facts. Country filtering applies to structured asset records; document identity remains unconfirmed."}}
+
+

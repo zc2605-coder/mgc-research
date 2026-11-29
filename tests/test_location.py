@@ -254,3 +254,23 @@ def test_http_form_download_and_host_guard():
 def test_invalid_query(place):
     with pytest.raises(PipelineError):
         LocationQuery(place)
+
+def test_candidate_cards_render_safely():
+    """Candidate cards display details and escape unsafe HTML."""
+    db = assets()
+    result = search(LocationQuery("Alpha Mine"), db)
+
+    # Test HTML escaping with an intentionally unsafe name.
+    result["candidates"][0]["name"] = "<script>alert(1)</script>"
+
+    html = render([result])
+
+    assert "Candidate selection" in html
+    assert "<details" in html
+    assert "Candidate ID:" in html
+    assert "Match reason:" in html
+
+    # The candidate name must be escaped, not executed as HTML.
+    assert "&lt;script&gt;alert(1)&lt;/script&gt;" in html
+    assert "<script>alert(1)</script>" not in html
+
