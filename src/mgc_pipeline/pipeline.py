@@ -97,8 +97,13 @@ class Builder:
         v = row.values
         name = text(v.get("facility_name"))
         if not name:
-            if row.kind == "activity":
-                return self.facilities.lookup(row.source.namespace, v.get("facility_id"), "facility")
+            # Activity and transaction rows may point at a facility defined elsewhere in
+            # the same source by its ID. Lookup only: an unknown ID never creates a facility.
+            if row.kind in {"activity", "transaction"} and text(v.get("facility_id")):
+                found = self.facilities.lookup(row.source.namespace, v.get("facility_id"), "facility")
+                if found:
+                    self.row_facility[row.source.row_id] = found
+                return found
             return None
         exclude = row.plan.get("facility_exclude_regex")
         if exclude and re.search(exclude, name, re.I):
@@ -182,9 +187,11 @@ class Builder:
                 oid = self.entity(row, row.values.get("entity_name"), row.values.get("entity_id"), row.values.get("jurisdiction"), row.values.get("aliases"))
                 if oid:
                     self.row_entity[row.source.row_id] = oid
-        for row in rows:
-            if row.kind in {"facility", "transaction", "ownership"}:
-                self.facility(row)
+        # Named facilities first, so a row that only refers to a facility by ID finds it
+        # whatever the sheet order.
+        linkable = [r for r in rows if r.kind in {"facility", "transaction", "ownership"}]
+        for row in sorted(linkable, key=lambda r: not text(r.values.get("facility_name"))):
+            self.facility(row)
         for row in rows:
             v = row.values
             facility_id = self.row_facility.get(row.source.row_id)

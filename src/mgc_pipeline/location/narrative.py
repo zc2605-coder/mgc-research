@@ -176,8 +176,14 @@ def observation_frames(text, target, known_assets=()):
             anchor = loan_anchor = None
             continue
         matched = bool(re.search(target, sentence, re.I))
-        other_asset = any(contains(sentence, n) and not re.search(target, n, re.I) for n in known_assets if n)
-        other_asset = other_asset or bool(re.search(rf"(?:{target})\s+(?:and|or)\s+", sentence, re.I))
+        # Checking every sentence against every known asset name dominated run time.
+        # The result only matters for a matched sentence or while a context anchor is
+        # open, so it is computed only then; output is unchanged.
+        if matched or anchor is not None or loan_anchor is not None:
+            other_asset = any(contains(sentence, n) and not re.search(target, n, re.I) for n in known_assets if n)
+            other_asset = other_asset or bool(re.search(rf"(?:{target})\s+(?:and|or)\s+", sentence, re.I))
+        else:
+            other_asset = False
         raw = list(statement_rules(sentence, target)) + list(explicit_rules(sentence, target)) if matched else []
         if raw:
             yield sentence, offsets, raw, None

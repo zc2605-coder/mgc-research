@@ -265,3 +265,11 @@ def test_unlinked_transactions_from_case_file_are_leads_not_links():
     assert "Unlinked transactions in the same input file" in render([r])
     # A global dataset row (file defines more than a few assets) is never offered.
     assert "t_global" not in {t["transaction_id"] for t in r["unlinked_same_file_transactions"]}
+
+
+def test_linked_acquisition_parties_appear_in_entities():
+    db = _db_with_files()
+    db.tables["Entities"].append({"object_id": "e_seller", "canonical_name": "Example Seller"})
+    db.tables["Transactions_Crosswalk"][1].update(transaction_type="acquisition", acquirer_ids=["e_buyer"], seller_ids=["e_seller"])
+    r = search(LocationQuery("Falcon Mine"), db, documents=[], catalog={})
+    assert {"Example Buyer", "Example Seller"} <= {e["canonical_name"] for e in r["tables"]["Entities"]}

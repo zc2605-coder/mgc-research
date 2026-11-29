@@ -75,7 +75,7 @@ Only `--fetch` permits requests to registered public URLs. Without it, the progr
 
 `config/research/tfm.yaml` is a TFM-specific starting catalogue covering AidData, CGSP, CMOC, HKEX, ITIE-RDC, CTCPM, ResourceContracts, Maus, and Landry. It records known access gaps; **registration or retrieval does not mean the research requirement is complete**. See [source requirements](docs/SOURCE_REQUIREMENTS.md).
 
-Original workbooks, ZIPs, PDFs, downloaded caches, and research results remain local. Existing VS Code TFM tasks require the corresponding local files; other contributors must provide their own inputs and adjust paths.
+Original workbooks, ZIPs, PDFs, downloaded caches, and research results remain local and are shared as a separate data package. To run the real TFM and Boa Vista searches from a fresh checkout, follow [Running the real cases](docs/RUNNING.md).
 
 ## Development and three-person work plan
 
