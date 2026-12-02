@@ -306,3 +306,22 @@ def test_literal_companion_marker_is_not_interpreted_as_another_value(tmp_path):
     p = csvfile(tmp_path/"data.csv", ["facility_id", "facility_name"], [["1", "Alpha"], ["2", "@json:Complexes_Facilities:0:canonical_name"]])
     out = tmp_path/"out.xlsx"; run([p], output=out)
     assert read_output(out).tables["Complexes_Facilities"][1]["canonical_name"] == "@json:Complexes_Facilities:0:canonical_name"
+
+
+def test_transaction_links_to_facility_by_id_in_same_workbook(tmp_path):
+    path = tmp_path/"case.xlsx"
+    w = openpyxl.Workbook(); t = w.active; t.title = "Transactions"
+    # Transactions come before Facilities: the link must not depend on sheet order.
+    t.append(["transaction_id", "facility_id", "transaction_type", "amount", "currency", "amount_type", "source_url"])
+    t.append(["TX_LINKED", "FAC_1", "acquisition", 100, "USD", "consideration", "https://example.org/a"])
+    t.append(["TX_UNKNOWN", "FAC_404", "loan", 5, "USD", "loan_total", "https://example.org/b"])
+    t.append(["TX_NONE", None, "loan", 7, "USD", "loan_total", "https://example.org/c"])
+    f = w.create_sheet("Facilities")
+    f.append(["facility_id", "facility_name", "country"]); f.append(["FAC_1", "Alpha Mine", "Brazil"])
+    w.save(path)
+    db = run([path])
+    facilities = db.tables["Complexes_Facilities"]
+    assert [x["canonical_name"] for x in facilities] == ["Alpha Mine"]  # an unknown ID creates nothing
+    by_source = {x["source_transaction_id"]: x for x in db.tables["Transactions_Crosswalk"]}
+    assert by_source["TX_LINKED"]["facility_id"] == facilities[0]["object_id"]
+    assert not by_source["TX_UNKNOWN"]["facility_id"] and not by_source["TX_NONE"]["facility_id"]

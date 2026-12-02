@@ -72,7 +72,8 @@ def select_tables(db: Database, candidates: list[dict]) -> dict:
                  or r.get("source_row_id") in asset_rows]
     ids = asset_ids | txn_ids
     ids.update(r.get(k) for r in relations for k in ("subject_id", "object_id", "relationship_id"))
-    ids.update(e for t in txn_ids for k in ("borrower_ids", "lender_ids") for e in (txns[t].get(k) or []))
+    # Named parties of a linked transaction (not a fan-out through a parent company).
+    ids.update(e for t in txn_ids for k in ("borrower_ids", "lender_ids", "acquirer_ids", "seller_ids") for e in (txns[t].get(k) or []))
     ids.discard(None)
     claims = [_draft(c) for c in tables["Evidence_Claim_Checks"] if c.get("object_id") in ids]
     rows = {r.get("source_row_id") for r in [*claims, *relations, *(txns[t] for t in txn_ids)]}
