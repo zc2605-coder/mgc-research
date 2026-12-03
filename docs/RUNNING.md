@@ -18,7 +18,7 @@ The VS Code launchers expect the environment at `.venv` in the repository root.
 
 ## 2. Data package
 
-Ask Zhe for `mgc-data-YYYY-MM-DD.zip` (shared drive) and unzip it **in the repository root**, the folder that contains `pyproject.toml`:
+Download `mgc-data-2026-11-28.zip` from the repository's [Releases](https://github.com/zc2605-coder/mgc-research/releases/tag/data-2026-11-28) page (repository members only) and unzip it **in the repository root**, the folder that contains `pyproject.toml`:
 
 ```bash
 unzip ~/Downloads/mgc-data-2026-11-28.zip

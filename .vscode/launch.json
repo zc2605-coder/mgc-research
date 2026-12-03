@@ -52,6 +52,34 @@
       "noDebug": true
     },
     {
+      "name": "MGC: Fetch TFM sources (network)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "mgc_pipeline",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "args": [
+        "search",
+        "--database",
+        "outputs/integration.json",
+        "--catalog",
+        "config/research/tfm_expanded.yaml",
+        "--workspace",
+        "research/tfm-2026-12-02",
+        "--fetch",
+        "--place",
+        "TFM",
+        "--output",
+        "outputs/tfm-fetch-2026-12-02"
+      ],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+      },
+      "noDebug": true
+    },
+    {
       "name": "MGC: Debug TFM pipeline",
       "type": "debugpy",
       "request": "launch",
