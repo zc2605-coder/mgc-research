@@ -18,10 +18,10 @@ The VS Code launchers expect the environment at `.venv` in the repository root.
 
 ## 2. Data package
 
-Download `mgc-data-2026-11-28.zip` from the repository's [Releases](https://github.com/zc2605-coder/mgc-research/releases/tag/data-2026-11-28) page (repository members only) and unzip it **in the repository root**, the folder that contains `pyproject.toml`:
+Download the latest data package, currently `mgc-data-2026-12-04.zip`, from the repository's [Releases](https://github.com/zc2605-coder/mgc-research/releases/latest) page (repository members only) and unzip it **in the repository root**, the folder that contains `pyproject.toml`:
 
 ```bash
-unzip ~/Downloads/mgc-data-2026-11-28.zip
+unzip -o ~/Downloads/mgc-data-2026-12-04.zip
 ```
 
 It only creates git-ignored paths:
@@ -62,7 +62,7 @@ python -m mgc_pipeline search --database outputs/integration.json \
   --place TFM --output outputs/search-tfm-$(date +%F)
 ```
 
-Each writes `report.html` and `results.json`. Expected on the 2026-11-28 package: Boa Vista 1 candidate and 18 field drafts; TFM 5 candidates and 90 field drafts. Four TFM sources are recorded as unavailable (HTTP 403 from ResourceContracts and ScienceDirect) and four Brazil PDFs are not yet fetched; these are documented gaps, not errors.
+Each writes `report.html` and `results.json`. Expected on the 2026-12-04 package: Boa Vista 1 candidate and 18 field drafts (8 distinct statements); TFM 5 candidates and 90 field drafts. Any of the 90 mines in the data, for example `Las Bambas`, returns an overview card from the datasets. Four TFM sources are recorded as unavailable (HTTP 403 from ResourceContracts and ScienceDirect) and four Brazil PDFs are not yet fetched; these are documented gaps, not errors.
 
 Evaluate the Boa Vista result against the researcher workbook:
 
