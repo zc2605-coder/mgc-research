@@ -130,6 +130,8 @@ tables:
       owner_type: Equity_Holder_Type
       owner_parent: Equity_Holder_Parent
       object_type: Operator_Owner_Organization_Type
+      operator_owner: Operator_Owner
+    facility_profile_fields: [operator_owner]
     defaults:
       denominator: reported equity in operator/owner entity
       direct_or_indirect: unspecified
