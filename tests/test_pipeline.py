@@ -325,3 +325,51 @@ def test_transaction_links_to_facility_by_id_in_same_workbook(tmp_path):
     by_source = {x["source_transaction_id"]: x for x in db.tables["Transactions_Crosswalk"]}
     assert by_source["TX_LINKED"]["facility_id"] == facilities[0]["object_id"]
     assert not by_source["TX_UNKNOWN"]["facility_id"] and not by_source["TX_NONE"]["facility_id"]
+
+
+def test_declared_profile_fields_are_kept_as_drafts(tmp_path):
+    path = tmp_path/"profile_source.xlsx"
+    w = openpyxl.Workbook(); loans = w.active; loans.title = "Loans"
+    loans.append(["Event", "Site", "Site_ID", "Amount", "Currency", "Lender", "Borrower", "Year", "Exploitation", "Chinese_Level"])
+    loans.append(["E1", "Alpha Mine", "S1", 100, "USD", "Bank A", "Alpha Co", 2015, "Underground", "Majority"])
+    loans.append(["E2", "Alpha Mine", "S1", 50, "USD", "Bank B", "Alpha Co", 2018, "Underground", "Minority"])
+    own = w.create_sheet("Owners")
+    own.append(["Site", "Site_ID", "Operator", "Holder", "Pct", "Holder_Type", "Holder_Parent"])
+    own.append(["Alpha Mine", "S1", "Alpha Co", "Holder Ltd", 60, "Private", "Group plc"])
+    w.save(path)
+    config = tmp_path/"profile.yaml"
+    config.write_text("""
+id: profile_test
+match: {filename: 'profile_source.xlsx'}
+namespace: profile_test
+facility_level: asset_complex
+tables:
+  Loans:
+    kind: transaction
+    columns: {loan_event_id: Event, facility_name: Site, facility_id: Site_ID, amount: Amount, currency: Currency,
+              lender: Lender, borrower: Borrower, commitment_year: Year, type_of_exploitation: Exploitation,
+              level_of_chinese_ownership: Chinese_Level}
+    transaction_profile_fields: [commitment_year]
+    facility_profile_fields: [type_of_exploitation, level_of_chinese_ownership]
+    defaults: {amount_type: loan_total}
+  Owners:
+    kind: ownership
+    ownership_scale: 100
+    columns: {facility_name: Site, facility_id: Site_ID, object_name: Operator, owner: Holder, ownership_pct: Pct,
+              owner_type: Holder_Type, owner_parent: Holder_Parent}
+""", encoding="utf-8")
+    db = run([path], config_paths=[config])
+    facility = next(f for f in db.tables["Complexes_Facilities"] if f["canonical_name"] == "Alpha Mine")
+    assert facility["type_of_exploitation"] == "Underground"
+    # Different values across events are all kept and no single value is chosen.
+    assert {a["value"] for a in facility["attributes"]["level_of_chinese_ownership"]} == {"Majority", "Minority"}
+    assert facility["level_of_chinese_ownership"] is None
+    years = sorted(t["commitment_year"] for t in db.tables["Transactions_Crosswalk"] if not t.get("synthetic"))
+    assert years == [2015, 2018]
+    holder = next(e for e in db.tables["Entities"] if e["canonical_name"] == "Holder Ltd")
+    assert holder["parent_company_observations"] == ["Group plc"]
+    parents = [c for c in db.tables["Evidence_Claim_Checks"] if c["field"] == "parent_company"]
+    assert parents and all(c["review_state"] == "draft" for c in parents)
+    # A named parent never creates an ownership edge of its own.
+    group = [e["object_id"] for e in db.tables["Entities"] if e["canonical_name"] == "Group plc"]
+    assert not [r for r in db.tables["Relationships"] if r["subject_id"] in group]

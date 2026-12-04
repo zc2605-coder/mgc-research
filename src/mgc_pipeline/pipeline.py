@@ -17,6 +17,7 @@ from .schema_mapping import Config, PreparedRow, prepare
 from .transactions import create_transaction, group_transactions
 
 LOG = logging.getLogger(__name__)
+FACILITY_FIELDS = ("facility_name", "country", "facility_type", "mineral", "product", "stage", "latitude", "longitude", "coordinate_precision", "status")
 PROMPT_PATTERN = re.compile(r"ignore.{0,30}(previous|prior|system).{0,20}instructions|reveal.{0,20}system prompt|if you are (an? )?(AI|LLM)|do not use (AI|LLMs?|ChatGPT)|no (AI|LLM) assistance|models may propose", re.I)
 
 
@@ -130,7 +131,10 @@ class Builder:
             obj["complex_id"] = cid
             self.track(row, cid)
             create_draft(self.db, row, facility_id, "complex_id", cid, raw_value=v["complex_id"])
-        for field in ("facility_name", "country", "facility_type", "mineral", "product", "stage", "latitude", "longitude", "coordinate_precision", "status"):
+        # A dataset may declare further site attributes (for example AidData's exploitation
+        # type or ownership levels). They are recorded per source row like the core fields.
+        profile_fields = tuple(f for f in row.plan.get("facility_profile_fields", ()) if f not in FACILITY_FIELDS)
+        for field in FACILITY_FIELDS + profile_fields:
             if field not in v:
                 continue
             raw = v[field]
@@ -220,6 +224,14 @@ class Builder:
                 owner = self.entity(row, v.get("owner"), jurisdiction=v.get("owner_jurisdiction"))
                 target = self.entity(row, v.get("object_name"))
                 self.track(row, create_relationship(self.db, row, owner, target, "equity", value=v.get("ownership_pct")))
+                # Source labels about the parties are kept as drafts on those entities; a
+                # named parent is a label only and creates no ownership edge or percentage.
+                for oid, field, key in ((owner, "owner_type", "entity_type"), (target, "object_type", "entity_type"), (owner, "owner_parent", "parent_company")):
+                    if oid and text(v.get(field)):
+                        create_draft(self.db, row, oid, key, text(v[field]), source_column=str(row.mapping.get(field, "")))
+                        values = self.entities.objects[oid].setdefault(key + "_observations", [])
+                        if text(v[field]) not in values:
+                            values.append(text(v[field]))
             elif row.kind == "transaction":
                 borrowers = self.parties(row, v.get("borrower"))
                 lenders = self.parties(row, v.get("lender"))
