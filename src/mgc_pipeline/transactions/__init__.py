@@ -36,8 +36,13 @@ def create_transaction(db: Database, row: PreparedRow, *, facility_id: str | Non
         "source_row_id": row.source.row_id, "review_state": "draft", "synthetic": False}
     if kind == "acquisition_price":
         transaction.update(acquirer_ids=borrower_ids, seller_ids=lender_ids, borrower_ids=[], lender_ids=[])
+    # Further source columns a dataset declares (years, USD equivalents, title) are kept
+    # as reported. They never replace the original-currency amount used for grouping.
+    extra = [f for f in row.plan.get("transaction_profile_fields", ()) if f in v and f not in transaction]
+    for field in extra:
+        transaction[field] = v.get(field)
     db.add("Transactions_Crosswalk", transaction)
-    for field in ("amount", "currency", "date", "amount_type", "amount_scope", "price_basis", "loan_event_id", "tranche", "borrower_ids", "lender_ids", "acquirer_ids", "seller_ids"):
+    for field in ("amount", "currency", "date", "amount_type", "amount_scope", "price_basis", "loan_event_id", "tranche", "borrower_ids", "lender_ids", "acquirer_ids", "seller_ids", *extra):
         if field not in transaction:
             continue
         create_draft(db, row, tid, field, transaction[field], raw_value=v.get(field), source_column=str(row.mapping.get(field, "")))

@@ -33,6 +33,19 @@ tables:
       source_url: All_Source_URLs
       recommended_for_aggregates: Recommended_for_Aggregates
       transaction_type: Flow_Type
+      commitment_year: Commitment_Year
+      implementation_start_year: Implementation_Start_Year
+      completion_year: Completion_Year
+      amount_usd_nominal: Amount_Nominal_USD
+      amount_usd_constant_2023: Amount_Constant_USD_2023
+      project_title: Title
+      project_status: Status
+      maturity_years: Maturity
+      grace_period_years: Grace_Period
+      operator_owner: Operator_Owner
+      controlling_shareholder: Controlling_Shareholder
+    transaction_profile_fields: [commitment_year, implementation_start_year, completion_year, amount_usd_nominal, amount_usd_constant_2023, project_title, project_status, maturity_years, grace_period_years]
+    facility_profile_fields: [operator_owner, controlling_shareholder]
     defaults:
       amount_type: lender_share
       amount_scope: chinese_official_finance
@@ -52,6 +65,36 @@ tables:
       source_record_aliases: Associated_AidData_TUFF_Record_IDs
       recommended_for_aggregates: Recommended_for_Aggregates
       transaction_type: Flow_Type
+      commitment_year: Commitment_Year
+      implementation_start_year: Implementation_Start_Year
+      completion_year: Completion_Year
+      amount_usd_nominal: Chinese_Official_Funding_Amount_Nominal_USD
+      amount_usd_constant_2023: Chinese_Official_Funding_Amount_Constant_USD_2023
+      project_title: Title
+      project_status: Status
+      project_description: Narrative_Description
+      maturity_years: Maturity
+      grace_period_years: Grace_Period
+      primary_mining_activity: Primary_Mining_Activity
+      mining_activity_detail: Mining_Activity_Detail
+      stream_type: Stream_Type
+      type_of_exploitation: Type_of_Exploitation
+      commercial_operation_year: Commercial_Operation_Year
+      primary_minerals: Primary_Minerals
+      subsidiary_minerals: Subsidiary_Minerals
+      operator_owner: Operator_Owner
+      controlling_shareholder: Controlling_Shareholder
+      level_of_chinese_ownership: Level_of_Chinese_Ownership
+      level_of_host_government_ownership: Level_of_Host_Government_Ownership
+      chinese_control_of_mineral_products: Chinese_Control_of_Mineral_Products
+      acquisition_year: Acquisition_Year
+      previous_owners: Previous_Owners
+      subsequent_owner: Subsequent_Owner
+      subsequent_owner_acquisition_year: Subsequent_Owner_Acquisition_Year
+    # Loan-event columns describe the event; the site columns describe the site as
+    # recorded for that event, so one site can carry different values across events.
+    transaction_profile_fields: [commitment_year, implementation_start_year, completion_year, amount_usd_nominal, amount_usd_constant_2023, project_title, project_status, project_description, maturity_years, grace_period_years, primary_mining_activity, mining_activity_detail]
+    facility_profile_fields: [stream_type, type_of_exploitation, commercial_operation_year, primary_minerals, subsidiary_minerals, operator_owner, controlling_shareholder, level_of_chinese_ownership, level_of_host_government_ownership, chinese_control_of_mineral_products, acquisition_year, previous_owners, subsequent_owner, subsequent_owner_acquisition_year]
     defaults:
       amount_type: funding_scope_total
       amount_scope: chinese_official_finance
@@ -84,6 +127,9 @@ tables:
       object_name: Operator_Owner
       owner_jurisdiction: Equity_Holder_Origin
       supporting_text: Ownership_Notes
+      owner_type: Equity_Holder_Type
+      owner_parent: Equity_Holder_Parent
+      object_type: Operator_Owner_Organization_Type
     defaults:
       denominator: reported equity in operator/owner entity
       direct_or_indirect: unspecified
