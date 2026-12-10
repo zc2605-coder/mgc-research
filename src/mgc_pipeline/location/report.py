@@ -11,6 +11,7 @@ from ..models import dumps
 from ..research.store import atomic_json
 from .ownership import render_ownership
 from .financing import render_financing
+from .financial_network import render_financial_network
 
 STYLE = """
 body{font:16px/1.6 system-ui,sans-serif;background:#f3f5f4;color:#19352e;margin:0}
@@ -209,6 +210,7 @@ def render(results: list[dict] = (), *, interactive: bool = False, error: str = 
             chunks.append(f'<p class="attention"><strong>Needs a researcher:</strong> {e(items)}. See “Details for researchers” below.</p>')
         chunks.append(render_ownership(result))
         chunks.append(render_financing(result))
+        chunks.append(render_financial_network(result))
         # 2. What the reports say, one card per distinct statement.
         # 2. What the reports say, one card per distinct statement.
         chunks.append('<h2>What the reports say</h2><p class="sub">Extracted field drafts: each card quotes the sentence it comes from. '
