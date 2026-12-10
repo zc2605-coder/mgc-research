@@ -101,15 +101,20 @@ def read_index(ws: Workspace, source: dict) -> dict:
     return json.loads(indexed.read_text(encoding="utf-8"))
 
 
+
 def save_index(ws: Workspace, source_hash: str, index: dict) -> tuple[str, str]:
     """Store an immutable interpretation of the original bytes."""
-    digest = hashlib.sha256((dumps(index) + "\n").encode()).hexdigest()
+    digest = hashlib.sha256((dumps(index) + "\n").encode("utf-8")).hexdigest()
     path = f"index/{source_hash}-{digest}.json"
+
     if ws.path(path).exists() and hashlib.sha256(ws.path(path).read_bytes()).hexdigest() != digest:
-        path = f"index/{source_hash}-{digest}-{uuid4().hex}.json"
+        path = f"index/recovered-{uuid4().hex}.json"
+
     if not ws.path(path).exists():
         atomic_json(ws.path(path), index)
+
     return path, digest
+
 
 
 def fetch_source(ws: Workspace, spec: dict, *, refresh: bool = False) -> dict:
