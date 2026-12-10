@@ -210,6 +210,83 @@ def _render_structured_equity(result):
         chunks.append('</article>')
 
     return "".join(chunks)
+
+def _render_acquisition_timeline(selected):
+    """Render reported acquisition events without inferring cumulative shares."""
+
+    if not selected:
+        return ""
+
+    chunks = [
+        '<div style="margin:24px 0">',
+        '<h3>Acquisition timeline</h3>',
+        '<p class="sub">Reported acquisition events. '
+        'Percentages are not cumulative ownership shares.</p>',
+        '<div style="border-left:3px solid #94a3b8;'
+        'margin-left:12px;padding-left:24px">'
+    ]
+
+    for key, evidence in selected:
+
+        claim = evidence[0]
+
+        actor = claim.get("actor_mention") or "Unknown shareholder"
+        target = claim.get("target_mention") or "Unknown target"
+        date = key[3] or "Date unknown"
+        percentage = key[2]
+        holding_type = key[5] or "Not specified"
+
+        chunks.extend([
+            '<div style="position:relative;margin:24px 0">',
+
+            '<span style="position:absolute;left:-32px;'
+            'top:4px;width:13px;height:13px;'
+            'border-radius:50%;background:#5282ba"></span>',
+
+            f'<small>{_text(date)}</small>',
+
+            f'<h3 style="margin:6px 0">{_text(actor)}</h3>',
+
+            f'<strong style="font-size:24px;color:#285d91">'
+            f'{percentage:g}%</strong>',
+
+            '<div style="background:#e5e7eb;'
+            'height:12px;border-radius:6px;margin:8px 0">',
+
+            f'<div style="width:{percentage}%;height:12px;'
+            'background:#5282ba;border-radius:6px"></div>',
+
+            '</div>',
+
+            f'<p>Target: {_text(target)}</p>',
+
+            f'<p>Holding type: {_text(holding_type)}</p>',
+
+            '<details>',
+            '<summary>Sources and evidence</summary>'
+        ])
+
+        for source in evidence:
+            chunks.extend([
+                '<blockquote>',
+                f'<p>Source: {_text(source.get("source_title") or source.get("source_id"))}</p>',
+                f'<p>Page: {_text(source.get("page"))}</p>',
+                f'<p>{_text(source.get("supporting_text"))}</p>',
+                f'<p>Claim ID: {_text(source.get("claim_id"))}</p>',
+                f'<p>Denominator: {_text(source.get("denominator"))}</p>',
+                f'<p>Review state: {_text(source.get("review_state"))}</p>',
+                '</blockquote>'
+            ])
+
+        chunks.extend([
+            '</details>',
+            '</div>'
+        ])
+
+    chunks.append('</div></div>')
+
+    return "".join(chunks)
+
 def _render_reported_ownership(result):
     """Render reported holdings and historical acquisitions."""
 
@@ -272,6 +349,9 @@ def _render_reported_ownership(result):
             continue
 
         selected.sort(key=lambda item: item[0][3] or "9999")
+        if observation_kind == "acquired_interest":
+            chunks.append(_render_acquisition_timeline(selected))
+            continue
 
         chunks.extend([
             '<article class="card">',

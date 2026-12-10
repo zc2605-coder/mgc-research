@@ -182,6 +182,7 @@ def test_reported_equity():
     assert "report_1" in html
 
 
+
 def test_ownership_history():
     result = {
         "field_claims": [
@@ -200,11 +201,15 @@ def test_ownership_history():
 
     html = render_ownership(result)
 
-    assert "Ownership history" in html
+    assert "Acquisition timeline" in html
     assert "56%" in html
     assert "24%" in html
     assert html.index("2016-11-17") < html.index("2019-09-27")
     assert "Reported equity holdings" not in html
+    assert "Ownership history" not in html
+    assert "Percentages are not cumulative ownership shares" in html
+
+
 
 
 def test_duplicate_ownership_claims():
@@ -272,3 +277,101 @@ def test_non_equity_relationship_excluded():
 
     assert "Structured equity relationships" not in html
     assert "No ownership chain identified" in html
+
+def test_acquisition_timeline_preserves_evidence():
+    result = {
+        "field_claims": [
+            ownership_claim(
+                value="56",
+                effective_date="2016-11-17",
+                observation_kind="acquired_interest",
+                source_id="acquisition_report",
+                page=7,
+                supporting_text="Acquisition of a 56% equity stake.",
+                claim_id="claim_001"
+            )
+        ]
+    }
+
+    html = render_ownership(result)
+
+    assert "Acquisition timeline" in html
+    assert "acquisition_report" in html
+    assert "Page: 7" in html
+    assert "claim_001" in html
+    assert "Acquisition of a 56% equity stake." in html
+
+
+def test_acquisition_timeline_no_cumulative_shares():
+    result = {
+        "field_claims": [
+            ownership_claim(
+                value="56",
+                effective_date="2016-11-17",
+                observation_kind="acquired_interest"
+            ),
+            ownership_claim(
+                value="24",
+                effective_date="2017-04-20",
+                observation_kind="acquired_interest"
+            ),
+            ownership_claim(
+                value="24",
+                effective_date="2019-09-27",
+                observation_kind="acquired_interest"
+            )
+        ]
+    }
+
+    html = render_ownership(result)
+
+    assert "56%" in html
+    assert "24%" in html
+    assert "104%" not in html
+    assert "80%" not in html
+
+
+def test_duplicate_acquisition_events():
+    result = {
+        "field_claims": [
+            ownership_claim(
+                value="56",
+                effective_date="2016-11-17",
+                observation_kind="acquired_interest",
+                source_id="report_1"
+            ),
+            ownership_claim(
+                value="56",
+                effective_date="2016-11-17",
+                observation_kind="acquired_interest",
+                source_id="report_2"
+            )
+        ]
+    }
+
+    html = render_ownership(result)
+
+    assert html.count("2016-11-17") == 1
+    assert "report_1" in html
+    assert "report_2" in html
+
+
+def test_acquisition_unknown_date():
+    result = {
+        "field_claims": [
+            ownership_claim(
+                value="24",
+                observation_kind="acquired_interest"
+            ),
+            ownership_claim(
+                value="56",
+                effective_date="2016-11-17",
+                observation_kind="acquired_interest"
+            )
+        ]
+    }
+
+    html = render_ownership(result)
+
+    assert "Date unknown" in html
+    assert html.index("2016-11-17") < html.index("Date unknown")
