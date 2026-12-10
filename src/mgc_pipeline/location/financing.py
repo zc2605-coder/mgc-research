@@ -396,10 +396,15 @@ def render_financing(result: dict) -> str:
     chunks.append(
         _render_financing_graph(transactions, claims)
     )
+    chunks.append(
+        '<details><summary>Financing details: '
+        f'{len(transactions)} candidates, with amounts and sources</summary>'
+    )
     for transaction in transactions:
         chunks.append(
             _render_transaction(transaction, claims, by_id)
         )
+    chunks.append('</details>')
 
     chunks.append('</section>')
 

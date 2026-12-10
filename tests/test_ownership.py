@@ -375,3 +375,25 @@ def test_acquisition_unknown_date():
 
     assert "Date unknown" in html
     assert html.index("2016-11-17") < html.index("Date unknown")
+
+
+def test_equity_target_that_is_a_complex_is_named_by_its_sites():
+    result = {"tables": {
+        "Entities": [{"object_id": "ent_1", "canonical_name": "CMOC Group Limited"}],
+        "Complexes_Facilities": [
+            {"object_id": "cmp_1", "canonical_name": "CMP_BR_NB_001"},
+            {"object_id": "fac_1", "canonical_name": "Mina Boa Vista", "complex_id": "cmp_1"},
+        ],
+        "Relationships": [{"relationship_type": "equity", "subject_id": "ent_1", "object_id": "cmp_1", "value": 100}],
+    }}
+
+    html = render_ownership(result)
+
+    assert "Mina Boa Vista complex (CMP_BR_NB_001)" in html
+    assert "cmp_1" not in html.replace('"cmp_1"', "")
+
+
+def test_reported_holdings_and_chains_are_folded():
+    html = render_ownership(sample_result())
+
+    assert '<details class="card"><summary><strong>Candidate ownership chains</strong>' in html

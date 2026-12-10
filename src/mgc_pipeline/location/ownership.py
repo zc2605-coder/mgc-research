@@ -131,6 +131,17 @@ def _render_structured_equity(result):
         row["object_id"]: row.get("canonical_name") or row["object_id"]
         for row in tables.get("Entities", [])
     }
+    # Equity can also point at a site or complex; name complexes by their sites.
+    sites = tables.get("Complexes_Facilities", [])
+    for row in sites:
+        name = row.get("canonical_name") or row["object_id"]
+        children = [
+            r.get("canonical_name") for r in sites
+            if r.get("complex_id") == row["object_id"] and r.get("canonical_name")
+        ]
+        if children:
+            name = f'{", ".join(children)} complex ({name})'
+        names.setdefault(row["object_id"], name)
 
     groups = {}
 
@@ -333,8 +344,8 @@ def _render_reported_ownership(result):
     chunks = []
 
     sections = [
-        ("Reported equity holdings", "holding"),
-        ("Ownership history", "acquired_interest")
+        ("Ownership history", "acquired_interest"),
+        ("Reported equity holdings", "holding")
     ]
 
     for title, observation_kind in sections:
@@ -354,8 +365,8 @@ def _render_reported_ownership(result):
             continue
 
         chunks.extend([
-            '<article class="card">',
-            f'<h3>{title}</h3>',
+            '<details class="card">',
+            f'<summary><strong>{title}</strong> ({len(selected)} reported in documents)</summary>',
             '<p class="sub">Reported ownership observations. '
             'Identity, dates and percentages require human verification.</p>'
         ])
@@ -414,7 +425,7 @@ def _render_reported_ownership(result):
                 '</div>'
             ])
 
-        chunks.append('</article>')
+        chunks.append('</details>')
 
     return "".join(chunks)
 def render_ownership(result: dict) -> str:
@@ -448,6 +459,13 @@ def render_ownership(result: dict) -> str:
         c.get("object_id"): c.get("name")
         for c in result.get("candidates", [])
     }
+
+    chain_count = sum(len(c.get("upstream_holdings", [])) for c in chains)
+    if chain_count:
+        chunks.append(
+            '<details class="card"><summary><strong>Candidate ownership chains</strong> '
+            f'({chain_count} from documents)</summary>'
+        )
 
     for chain in chains:
         intermediate = chain.get("intermediate_entity")
@@ -539,5 +557,8 @@ def render_ownership(result: dict) -> str:
 
                 '</details></article>'
             ])
+
+    if chain_count:
+        chunks.append('</details>')
 
     return "".join(chunks)

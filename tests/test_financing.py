@@ -354,3 +354,10 @@ def test_financing_v3_metadata_escaping():
     assert "<script>" not in html
     assert "&lt;script&gt;" in html
 
+
+
+def test_financing_detail_cards_are_folded_below_the_graph():
+    html = render_financing({"transaction_candidates": [financing_candidate()]})
+
+    folded = html.index("<details><summary>Financing details: 1 candidates")
+    assert folded < html.index("Document financing candidate")
