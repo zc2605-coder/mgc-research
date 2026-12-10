@@ -9,6 +9,9 @@ from urllib.parse import urlparse
 from ..errors import PipelineError
 from ..models import dumps
 from ..research.store import atomic_json
+from .ownership import render_ownership
+from .financing import render_financing
+from .financial_network import render_financial_network
 
 STYLE = """
 body{font:16px/1.6 system-ui,sans-serif;background:#f3f5f4;color:#19352e;margin:0}
@@ -205,6 +208,13 @@ def render(results: list[dict] = (), *, interactive: bool = False, error: str = 
         items = ", ".join(f"{n} {label}" for n, label in attention if n)
         if items:
             chunks.append(f'<p class="attention"><strong>Needs a researcher:</strong> {e(items)}. See “Details for researchers” below.</p>')
+        # Graphs: ownership and financing structure, details folded.
+        chunks.append(render_ownership(result))
+        chunks.append(render_financing(result))
+        network = render_financial_network(result)
+        if network:
+            chunks.append('<details class="card"><summary><strong>Financial actor network</strong>: '
+                          'lenders, borrowers, signatories and mines for each loan</summary>' + network + '</details>')
         # 2. What the reports say, one card per distinct statement.
         chunks.append('<h2>What the reports say</h2><p class="sub">Extracted field drafts: each card quotes the sentence it comes from. '
                       'Missing fields mean nothing was extracted, not that the fact is absent.</p>')
