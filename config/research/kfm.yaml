@@ -1,0 +1,194 @@
+# KFM (Kisanfu, DRC) source catalogue. Built from the KFM source register; all URLs checked in a browser on 2026-12-03.
+# Do not add the bare alias 'Kisanfu Mining': a different company (KIMIN, Somika/Gecamines JV) uses that name.
+case_id: kfm
+case_name: Kisanfu
+as_of: '2026-12-03'
+aliases:
+- Kisanfu
+- KFM
+- CMOC Kisanfu Mining SARL
+- Kisanfu copper-cobalt mine
+requirements:
+- family: aiddata
+  priority: required
+  requirement: Search the dataset for KFM/Kisanfu; record Mining_Site_ID and Loan_Event_ID
+    if any; a missing record is not proof of no Chinese finance.
+- family: cgsp
+  priority: required
+  requirement: Compare the KFM project page and CMOC company page with AidData and company
+    filings.
+- family: cmoc
+  priority: required
+  requirement: Read the 2021 CATL partnership release and the 2025 annual, ESG and latest
+    interim disclosures; distinguish reporting and retrieval dates.
+- family: hkex
+  priority: required
+  requirement: Read original filings for the 2020 acquisition, the 2021 CATL stake, and the
+    KFM and CATL connected-transaction agreements; group-level caps are not KFM volumes.
+- family: itie
+  priority: required
+  requirement: Search host-country records by KFM, CMOC Kisanfu Mining SARL and PE 815; follow
+    original documents.
+- family: ctcpm
+  priority: required
+  requirement: Record the legal company and permit PE 815; resolve whether the 5% holder is
+    the DRC State or Gecamines.
+- family: resourcecontracts
+  priority: required
+  requirement: Search for KFM contracts; if none is found, record the gap rather than borrowing
+    TFM contracts.
+- family: maus
+  priority: required_where_feasible
+  requirement: Use versioned polygons and dated imagery as candidate geometry; 2019 imagery
+    predates KFM construction.
+- family: landry
+  priority: access_audit
+  requirement: Check whether KFM appears in the 2022 active-mine dataset; access is not a
+    condition for completing the pilot.
+sources:
+- source_id: cmoc_kfm_catl_release_2021
+  family: cmoc
+  title: 'CMOC press release: strategic partnership with CATL to develop KFM'
+  url: https://en.cmoc.com/html/2021/News_0411/42.html
+  published_date: '2021-04-11'
+  reuse_status: not_assessed
+  role: evidence_candidate
+- source_id: hkex_catalogue
+  family: hkex
+  title: HKEXnews – CMOC (03993) disclosures
+  url: https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&market=SEHK&stockId=15095
+  reuse_status: not_assessed
+  role: discovery
+- source_id: hkex_kfm_cct_2023
+  family: hkex
+  title: 'HKEX announcement: continuing connected transactions incl. KFM'
+  url: https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0723/2023072300025.pdf
+  published_date: '2023-07-23'
+  reuse_status: not_assessed
+  role: evidence_candidate
+- source_id: hkex_kfm_circular_2023
+  family: hkex
+  title: 'HKEX circular: KFM Sales and Procurement Framework Agreement'
+  url: https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1117/2023111701256.pdf
+  published_date: '2023-11-17'
+  reuse_status: not_assessed
+  role: evidence_candidate
+- source_id: hkex_catl_cct_2024
+  family: hkex
+  title: 'HKEX announcement: CATL Product Sales and Procurement Framework Agreement'
+  url: https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1028/2024102801140.pdf
+  published_date: '2024-10-28'
+  reuse_status: not_assessed
+  role: evidence_candidate
+- source_id: hkex_catl_caps_2026
+  family: hkex
+  title: 'HKEX announcement: revised annual caps, CATL and KFM framework agreements'
+  url: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0731/2026073101667.pdf
+  published_date: '2026-07-31'
+  reuse_status: not_assessed
+  role: evidence_candidate
+- source_id: cmoc_annual_2025
+  family: cmoc
+  title: CMOC 2025 Annual Report (HKEX)
+  url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0401/2026040101682.pdf
+  published_date: '2026-04-01'
+  reuse_status: not_assessed
+  role: evidence_candidate
+- source_id: cmoc_interim_2026
+  family: cmoc
+  title: CMOC 2026 interim results announcement (HKEX)
+  url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0819/2026081901715.pdf
+  published_date: '2026-08-19'
+  reuse_status: not_assessed
+  role: evidence_candidate
+- source_id: cmoc_esg_2025
+  family: cmoc
+  title: CMOC 2025 ESG report
+  url: https://en.cmoc.com/uploadfile/attachment/CMOCEN2025ESG2026033010011000.pdf
+  reuse_status: not_assessed
+  role: evidence_candidate
+- source_id: cmoc_annual_index
+  family: cmoc
+  title: CMOC annual report catalogue
+  url: https://en.cmoc.com/html/InvestorMedia/Performance/Annals/
+  reuse_status: not_assessed
+  role: discovery
+- source_id: cmoc_interim_index
+  family: cmoc
+  title: CMOC interim report catalogue
+  url: https://en.cmoc.com/html/InvestorMedia/Performance/HalfYear/
+  reuse_status: not_assessed
+  role: discovery
+- source_id: cgsp_kfm_project
+  family: cgsp
+  title: CGSP – Kisanfu Mining (KFM) project page
+  url: https://africamining.chinaglobalsouth.com/projects/kisanfu-mining
+  reuse_status: not_assessed
+  role: discovery
+- source_id: cgsp_cmoc_company
+  family: cgsp
+  title: CGSP – CMOC company page
+  url: https://miningafrica.chinaglobalsouth.com/company/cmoc
+  reuse_status: not_assessed
+  role: discovery
+- source_id: cgsp_projects
+  family: cgsp
+  title: CGSP project discovery (index)
+  url: https://africamining.chinaglobalsouth.com/projects
+  reuse_status: not_assessed
+  role: discovery
+- source_id: aiddata_page
+  family: aiddata
+  title: AidData CFTM 2.0 catalogue
+  url: https://www.aiddata.org/data/aiddatas-chinese-financing-for-transition-minerals-dataset-version-2-0
+  reuse_status: not_assessed
+  role: discovery
+- source_id: aiddata_tfm_profile
+  family: aiddata
+  title: AidData TFM site profile (mentions KFM)
+  url: https://docs.aiddata.org/reports/china-transition-minerals-2025/Tenke_Fungurume_Copper_Cobalt_Mine_Chinese_Financing_for_Transition_Minerals.pdf
+  reuse_status: not_assessed
+  role: discovery
+- source_id: itie_contract_index
+  family: itie
+  title: ITIE-RDC contracts and disclosures
+  url: https://www.itierdc.net/donnees/?page=28
+  reuse_status: not_assessed
+  role: discovery
+- source_id: ctcpm_portal
+  family: ctcpm
+  title: CTCPM data warehouse
+  url: https://www.datawarehouse.ctcpm.cd/
+  reuse_status: not_assessed
+  role: discovery
+- source_id: cami_cadastre
+  family: ctcpm
+  title: DRC mining cadastre (CAMI)
+  url: https://cami.cd
+  reuse_status: not_assessed
+  role: discovery
+- source_id: rc_search_kfm
+  family: resourcecontracts
+  title: ResourceContracts search – Kisanfu
+  url: https://www.resourcecontracts.org/search/group?q=Kisanfu&lang=fr
+  reuse_status: not_assessed
+  role: discovery
+- source_id: maus_catalogue
+  family: maus
+  title: Global-scale mining polygons Version 2 (PANGAEA)
+  url: https://doi.pangaea.de/10.1594/PANGAEA.942325?format=html
+  reuse_status: not_assessed
+  role: discovery
+- source_id: jasansky_mine_db
+  family: maus
+  title: Jasansky et al. mine production database (Zenodo v1.0.3)
+  url: https://zenodo.org/records/7369478
+  published_date: '2022-11-27'
+  reuse_status: not_assessed
+  role: discovery
+- source_id: landry_2025_open_access
+  family: landry
+  title: Landry (2025) Chinese mining investment globally (open-access Duke copy)
+  url: https://dukespace.lib.duke.edu/items/8e143e1f-3408-4cd9-8b49-2560a68d19db
+  reuse_status: not_assessed
+  role: evidence_candidate
