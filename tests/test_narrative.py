@@ -218,7 +218,7 @@ def test_narrative_cli_demo_preserves_mine_scope_and_produces_review_output(tmp_
     out = tmp_path / "result"
     assert main(["search", "--place", "Falcon Mine", "--place", "Birch Mine", "--input", str(examples/"extraction/facilities.csv"),
                  "--catalog", str(examples/"narrative/sources.yaml"), "--workspace", str(tmp_path/"cache"), "--output", str(out)]) == 0
-    falcon,birch = json.loads((out/"results.json").read_text())["results"]
+    falcon,birch = json.loads((out/"results.json").read_text(encoding="utf-8"))["results"]    
     assert falcon["event_match_candidates"] and falcon["conflict_groups"]
     assert field(falcon,"operator")[0]["value"] == "Example Mining Ltd"
     assert not field(birch,"financing_amount") and not field(birch,"ownership_percentage")

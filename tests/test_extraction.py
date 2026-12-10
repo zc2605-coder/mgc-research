@@ -278,4 +278,4 @@ def test_cli_demo_and_city_handoff(tmp_path):
     assert len(result["conflict_groups"]) == 1 and len(result["transaction_candidates"]) == 3
     assert all(c["target_mention"] == "Falcon Mine" for c in result["field_claims"])
     assert "Birch Mine" not in [c["canonical_name"] for c in result["tables"]["Complexes_Facilities"]]
-    assert "Conflicting field drafts" in (output / "report.html").read_text()
+    assert "Conflicting field drafts" in (output / "report.html").read_text(encoding="utf-8")
