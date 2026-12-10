@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITIE-RDC</title>
+  <meta name="description" content="Explorez les données des industries extractives en RDC : mines, pétrole, gaz, forêts, contrats et propriétaires effectifs.">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="msapplication-TileColor" content="#0f172a">
+
+  <!-- FAVICON -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+
+  <!-- Apple -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <!-- Android / PWA -->
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
+
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+
+<body class="min-h-screen bg-white">
+
+  <!-- =========================
+       Sticky Header
+  ========================== -->
+  <header class="sticky-header">
+    <!-- Top Bar -->
+    
+<div class="text-white py-2" style="background: #009de0;">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center text-sm">
+
+      <!-- Contacts (gauche) -->
+      <div class="flex items-center gap-6">
+        <a href="tel:+243824855057"
+           class="flex items-center gap-2 hover:opacity-80 transition-opacity"
+           style="color: #FCD116;">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+          <span class="hidden sm:inline text-white">+243 824 855 057</span>
+        </a>
+
+        <a href="mailto:secretariat@itierdc.org"
+           class="flex items-center gap-2 hover:opacity-80 transition-opacity"
+           style="color: #FCD116;">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          <span class="hidden sm:inline text-white">secretariat@itierdc.org</span>
+        </a>
+      </div>
+
+      <!-- Réseaux sociaux (droite) -->
+      <div class="flex items-center gap-4">
+
+        <!-- Facebook -->
+        <a href="https://web.facebook.com/ITIERDC.ST"
+           target="_blank" rel="noopener noreferrer"
+           class="hover:opacity-80 transition-opacity text-white">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M22 12a10 10 0 10-11.5 9.9v-7H8v-3h2.5V9.5A3.5 3.5 0 0114 6h2.5v3H15a1.5 1.5 0 00-1.5 1.5V12h3l-.5 3h-2.5v7A10 10 0 0022 12z"/>
+          </svg>
+        </a>
+
+        <!-- X / Twitter -->
+        <a href="https://x.com/itierdc"
+            target="_blank" rel="noopener noreferrer"
+            class="hover:opacity-80 transition-opacity text-white">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.5L5.1 22H2l8.1-9.3L1 2h6.9l4.8 5.9L18.9 2z"/>
+              </svg>
+        </a>
+
+        <!-- YouTube -->
+        <a href="https://www.youtube.com/@itierdc1013"
+            target="_blank" rel="noopener noreferrer"
+            class="hover:opacity-80 transition-opacity text-white">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2 31.4 31.4 0 000 12a31.4 31.4 0 00.5 5.8 3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1A31.4 31.4 0 0024 12a31.4 31.4 0 00-.5-5.8zM9.8 15.5v-7l6 3.5-6 3.5z"/>
+            </svg>
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <!-- Main Navigation -->
+    <nav class="bg-white border-b border-gray-200">
+      
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="flex justify-between items-center h-16">
+
+    <!-- Logo -->
+    <div class="flex items-center">
+      <a href="/" class="flex items-center gap-3">
+        <img src="/logo-itie_png.png" alt="ITIE-RDC Logo" class="h-12 w-auto">
+      </a>
+    </div>
+
+    <!-- Desktop Menu -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="/"
+         class="nav-link  text-sm font-medium text-gray-700 hover:text-sky-600"
+         >
+        Accueil
+      </a>
+
+      <a href="/a-propos/"
+         class="nav-link  text-sm font-medium text-gray-700 hover:text-sky-600"
+         >
+        À propos
+      </a>
+
+      <a href="/donnees/"
+         class="nav-link active text-sm font-medium text-gray-700 hover:text-sky-600"
+         style="color: #0089e9;">
+        Données
+      </a>
+
+      <a href="/rapports/"
+         class="nav-link  text-sm font-medium text-gray-700 hover:text-sky-600"
+         >
+        Rapports
+      </a>
+        
+      <!-- Secteurs Extractifs (Desktop dropdown) -->
+      <div class="nav-item">
+        <a href="javascript:void(0);"
+           class="nav-link  text-sm font-medium text-gray-700 hover:text-sky-600 inline-flex items-center gap-2"
+           >
+          Secteurs Extractifs
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </a>
+        
+        <div class="submenu rounded-lg overflow-hidden border border-gray-100"
+             style="min-width: 260px; z-index: 2000;">
+          <a href="/secteur-minier/"
+             class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-sky-600"
+             style="">
+            Secteur Minier
+          </a>
+        
+          <a href="/secteur-hydrocarbures/"
+             class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-sky-600"
+             style="">
+            Secteur des Hydrocarbures
+          </a>
+        
+          <a href="/secteur-forestier/"
+             class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-sky-600"
+             style="">
+            Secteur Forestier
+          </a>
+        </div>
+      </div>
+
+      <a href="/parties-prenantes/"
+         class="nav-link  text-sm font-medium text-gray-700 hover:text-sky-600"
+         >
+        Parties prenantes
+      </a>
+
+      <a href="/validation/"
+         class="nav-link  text-sm font-medium text-gray-700 hover:text-sky-600"
+         >
+        Validation
+      </a>
+
+      <a href="/actualites/"
+         class="nav-link  text-sm font-medium text-gray-700 hover:text-sky-600"
+         >
+        Actualités
+      </a>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-gray-100">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="mobile-menu md:hidden pb-4">
+    <div class="flex flex-col gap-2">
+      <a href="/"
+         class="px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg"
+         >
+        Accueil
+      </a>
+
+      <a href="/a-propos/"
+         class="px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg"
+         >
+        À propos
+      </a>
+
+      <a href="/donnees/"
+         class="px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg"
+         style="background: #E6F6FB; color: #0089e9;">
+        Données
+      </a>
+
+      <a href="/rapports/"
+         class="px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg"
+         >
+        Rapports
+      </a>
+
+      <!-- Secteurs extractifs (menu mobile tactile) -->
+      <details class="group rounded-lg" >
+        <summary
+          class="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
+          >
+          <span>Secteurs extractifs</span>
+          <svg
+            class="h-4 w-4 flex-none transition-transform group-open:rotate-180"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M19 9l-7 7-7-7">
+            </path>
+          </svg>
+        </summary>
+
+        <div class="ml-4 mt-1 flex flex-col gap-1 border-l-2 border-sky-100 pl-3">
+          <a href="/secteur-minier/"
+             class="rounded-lg px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
+             >
+            Secteur minier
+          </a>
+
+          <a href="/secteur-hydrocarbures/"
+             class="rounded-lg px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
+             >
+            Secteur des hydrocarbures
+          </a>
+
+          <a href="/secteur-forestier/"
+             class="rounded-lg px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
+             >
+            Secteur forestier
+          </a>
+        </div>
+      </details>
+
+      <a href="/parties-prenantes/"
+         class="px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg"
+         >
+        Parties prenantes
+      </a>
+
+      <a href="/validation/"
+         class="px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg"
+         >
+        Validation
+      </a>
+
+      <a href="/actualites/"
+         class="px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg"
+         >
+        Actualités
+      </a>
+    </div>
+  </div>
+</div>
+    </nav>
+  </header>
+
+  <!-- =========================
+       Hero
+  ========================== -->
+  <section class="hero-bg text-white py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-4xl">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">Données et Divulgation Systématique</h1>
+        <p class="text-xl text-blue-100">
+          Des données extractives accessibles, fiables et régulièrement mises à jour au service de la transparence en RDC.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-4 mt-6">
+        <a href="https://www.tsl-itierdc.org/"
+           class="px-8 py-3 rounded-lg font-semibold"
+           style="background:#FCD116;color:#0056B3;">
+          Passer à la déclaration
+        </a>
+        <a href="https://www.tsl-itierdc.org/donnees-itie/"
+           class="px-8 py-3 rounded-lg font-semibold"
+           style="background:#FFFFFF;color:#0056B3;">
+          Données ouvertes
+        </a>        
+        <a href="https://www.itierdc.net/documents/"
+           class="px-8 py-3 rounded-lg font-semibold"
+           style="background:#FCD116;color:#0056B3;">
+          Archives documentaires
+        </a>
+        <a href="https://itierdc.visualdevloc.net/"
+           class="px-8 py-3 rounded-lg font-semibold"
+           style="background:#FFFFFF;color:#0056B3;">
+          Projets de développement local
+        </a>       
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       Quick Stats
+  ========================== -->
+  <section class="py-16" style="background:#E6F3FF;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-6">
+
+        <div class="data-card bg-white rounded-xl p-6 text-center">
+          <div class="text-4xl font-bold mb-2" style="color:#0089e9;">
+            5,85 Md $          </div>
+          <div class="text-gray-600 text-sm">
+            Revenus totaux 2023          </div>
+        </div>
+
+        <div class="data-card bg-white rounded-xl p-6 text-center">
+          <div class="text-4xl font-bold mb-2" style="color:#0089e9;">
+            5,61 Md $          </div>
+          <div class="text-gray-600 text-sm">Secteur minier</div>
+        </div>
+
+        <div class="data-card bg-white rounded-xl p-6 text-center">
+          <div class="text-4xl font-bold mb-2" style="color:#0089e9;">
+            234,3 M $          </div>
+          <div class="text-gray-600 text-sm">Secteur pétrolier</div>
+        </div>
+
+        <div class="data-card bg-white rounded-xl p-6 text-center">
+          <div class="text-4xl font-bold mb-2" style="color:#0089e9;">
+            134          </div>
+          <div class="text-gray-600 text-sm">Entités déclarantes</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       Propriétaires effectifs
+  ========================== -->
+  <section id="proprietaires-effectifs" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+
+        <div class="p-6 md:p-8 border-b border-gray-200">
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+            <div class="max-w-3xl">
+              <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color:#0056B3;">
+                Transparence et gouvernance
+              </p>
+              <h2 class="text-3xl md:text-4xl font-bold" style="color:#0089e9;">
+                Registre des propriétaires effectifs
+              </h2>
+              <p class="text-gray-600 mt-2">
+                La mise en place du Registre des bénéficiaires effectifs (RBE) repose sur la
+                <a href="/docs/autre/2025/LOI-LBCF-FTP-N°25-048-du-1-JUILLET-2025.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-blue-700 font-semibold hover:underline">
+                  Loi n°25/048 du 1er juillet 2025
+                </a>
+                et l’
+                <a href="/docs/autre/2026/ARRETE_RBE N°278-CAB-ME-MIN-J&GS-2026.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-blue-700 font-semibold hover:underline">
+                  Arrêté ministériel n°278/CAB/ME/MIN/J&amp;GS/2026
+                </a>,
+                du 8 juillet 2026 qui établit officiellement ce registre en RDC.
+              </p>
+            </div>
+
+            <a href="/exports/proprietaires-effectifs-excel/"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold whitespace-nowrap transition-all hover:shadow-lg"
+              style="background:#16A34A;color:#ffffff;">
+
+                <!-- Icône Excel -->
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 2H8a2 2 0 00-2 2v4H5a2 2 0 00-2 2v8a2 2 0 002 2h1v4h13a2 2 0 002-2V4a2 2 0 00-2-2zm0 20H8v-2h4V8H8V4h11v18zM5 10h5v8H5v-8zm3.6 6l-1.1-1.8L6.4 16H5.2l1.6-2.5L5.3 12H6.5l1 1.6.9-1.6h1.2l-1.5 2.5 1.6 2.5H8.6z"/>
+                </svg>
+
+                Exporter en Excel
+            </a>
+          </div>
+        </div>
+
+        <!-- Statistiques -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 p-6 md:p-8" style="background:#F8FBFF;">
+          <div class="bg-white rounded-xl p-5 text-center border border-gray-100">
+            <div class="text-3xl font-bold" style="color:#0089e9;">
+              54            </div>
+            <div class="text-sm text-gray-600 mt-1">Entreprises déclarantes</div>
+          </div>
+
+          <div class="bg-white rounded-xl p-5 text-center border border-gray-100">
+            <div class="text-3xl font-bold" style="color:#0089e9;">
+              202            </div>
+            <div class="text-sm text-gray-600 mt-1">Propriétaires effectifs</div>
+          </div>
+
+          <div class="bg-white rounded-xl p-5 text-center border border-gray-100">
+            <div class="text-3xl font-bold" style="color:#0089e9;">
+              16            </div>
+            <div class="text-sm text-gray-600 mt-1">Nationalités représentées</div>
+          </div>
+
+          <div class="bg-white rounded-xl p-5 text-center border border-gray-100">
+            <div class="text-3xl font-bold" style="color:#0089e9;">
+              2            </div>
+            <div class="text-sm text-gray-600 mt-1">PPE déclarées</div>
+          </div>
+        </div>
+
+        <!-- Filtres -->
+        <div class="p-6 md:p-8 border-t border-b border-gray-200">
+          <form method="GET" action="#proprietaires-effectifs"
+                class="grid md:grid-cols-2 xl:grid-cols-5 gap-4 items-end">
+
+            <!-- Conserver les filtres des contrats -->
+                                                  <input type="hidden" name="page" value="28">
+            
+            <input type="hidden" name="pe_page" value="1">
+
+            <div class="xl:col-span-2">
+              <label for="pe_q" class="block text-sm font-semibold text-gray-700 mb-1">
+                Recherche
+              </label>
+              <input id="pe_q"
+                     name="pe_q"
+                     type="search"
+                     value=""
+                     placeholder="Entreprise, NIF, propriétaire, nationalité..."
+                     class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200">
+            </div>
+
+            <div>
+              <label for="pe_secteur" class="block text-sm font-semibold text-gray-700 mb-1">
+                Secteur
+              </label>
+              <select id="pe_secteur"
+                      name="pe_secteur"
+                      class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200">
+                <option value="">Tous les secteurs</option>
+                                  <option value="Minier"
+                    >
+                    Minier                  </option>
+                                  <option value="Pétrolier"
+                    >
+                    Pétrolier                  </option>
+                                  <option value="Gazier"
+                    >
+                    Gazier                  </option>
+                                  <option value="Forestier"
+                    >
+                    Forestier                  </option>
+                              </select>
+            </div>
+
+            <div>
+              <label for="pe_est_ppe" class="block text-sm font-semibold text-gray-700 mb-1">
+                Statut PPE
+              </label>
+              <select id="pe_est_ppe"
+                      name="pe_est_ppe"
+                      class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200">
+                <option value="">Tous</option>
+                <option value="1" >PPE uniquement</option>
+                <option value="0" >Non-PPE uniquement</option>
+              </select>
+            </div>
+
+            <div class="flex gap-2">
+              <button type="submit"
+                      class="flex-1 px-4 py-2.5 rounded-lg text-sm font-semibold border"
+                      style="border-color:#0089e9;color:#0089e9;background:#E6F3FF;">
+                Appliquer
+              </button>
+
+              <a href="/donnees.php#proprietaires-effectifs"
+                 class="px-4 py-2.5 rounded-lg text-sm font-semibold border border-gray-200 text-gray-700 hover:bg-gray-50">
+                Effacer
+              </a>
+            </div>
+          </form>
+
+          <p class="mt-4 text-sm text-gray-500">
+            <strong>10</strong> résultat(s) affiché(s) sur
+            <strong>202</strong>.
+          </p>
+        </div>
+
+        <!-- Tableau -->
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-sm">
+            <thead class="bg-gray-50 text-gray-700">
+              <tr>
+                <th scope="col" class="text-left px-4 py-3 border-b">Entreprise</th>
+                <th scope="col" class="text-left px-4 py-3 border-b">NIF</th>
+                <th scope="col" class="text-left px-4 py-3 border-b">Secteur</th>
+                <th scope="col" class="text-left px-4 py-3 border-b">Propriétaire effectif</th>
+                <th scope="col" class="text-left px-4 py-3 border-b">Nationalité</th>
+                <th scope="col" class="text-left px-4 py-3 border-b">Type de contrôle</th>
+                <th scope="col" class="text-right px-4 py-3 border-b">% Actions</th>
+                <th scope="col" class="text-right px-4 py-3 border-b">% Vote</th>
+                <th scope="col" class="text-center px-4 py-3 border-b">PPE</th>
+              </tr>
+            </thead>
+
+            <tbody>
+                                                <tr class="border-b hover:bg-gray-50">
+                    <td class="px-4 py-3 font-semibold text-gray-900">
+                      AURUM                                          </td>
+                    <td class="px-4 py-3 text-gray-700 whitespace-nowrap">
+                      A0704864W                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      MINIER                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      NACHIAPPAN SUBRAMANIAN                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      INDIENNE                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      —                    </td>
+                    <td class="px-4 py-3 text-right text-gray-700 whitespace-nowrap">
+                      99,9 %                    </td>
+                    <td class="px-4 py-3 text-right text-gray-700 whitespace-nowrap">
+                      0 %                    </td>
+                    <td class="px-4 py-3 text-center">
+                                              <span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">
+                          Non
+                        </span>
+                                          </td>
+                  </tr>
+                                  <tr class="border-b hover:bg-gray-50">
+                    <td class="px-4 py-3 font-semibold text-gray-900">
+                      AURUM                                          </td>
+                    <td class="px-4 py-3 text-gray-700 whitespace-nowrap">
+                      A0704864W                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      MINIER                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      CHAITANYA CHUG                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      CANADIENNE                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      —                    </td>
+                    <td class="px-4 py-3 text-right text-gray-700 whitespace-nowrap">
+                      0,1 %                    </td>
+                    <td class="px-4 py-3 text-right text-gray-700 whitespace-nowrap">
+                      0 %                    </td>
+                    <td class="px-4 py-3 text-center">
+                                              <span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">
+                          Non
+                        </span>
+                                          </td>
+                  </tr>
+                                  <tr class="border-b hover:bg-gray-50">
+                    <td class="px-4 py-3 font-semibold text-gray-900">
+                      BOLFAST COMPANY                                          </td>
+                    <td class="px-4 py-3 text-gray-700 whitespace-nowrap">
+                      A0704693K                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      MINIER                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      HON. FAUSTIN BOKONDA                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      CONGOLAISE                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      —                    </td>
+                    <td class="px-4 py-3 text-right text-gray-700 whitespace-nowrap">
+                      50 %                    </td>
+                    <td class="px-4 py-3 text-right text-gray-700 whitespace-nowrap">
+                      100 %                    </td>
+                    <td class="px-4 py-3 text-center">
+                                              <span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">
+                          Oui
+                        </span>
+                                          </td>
+                  </tr>
+                                  <tr class="border-b hover:bg-gray-50">
+                    <td class="px-4 py-3 font-semibold text-gray-900">
+                      CHEMICAL OF AFRICA SARL                                              <span class="block text-xs font-normal text-gray-500">
+                          CHEMAF                        </span>
+                                          </td>
+                    <td class="px-4 py-3 text-gray-700 whitespace-nowrap">
+                      A0708211J                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      MINIER                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      VIRJI SHIRAZ                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      INDIENNE                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      ASSOCIE GERANT                    </td>
+                    <td class="px-4 py-3 text-right text-gray-700 whitespace-nowrap">
+                      0 %                    </td>
+                    <td class="px-4 py-3 text-right text-gray-700 whitespace-nowrap">
+                      0 %                    </td>
+                    <td class="px-4 py-3 text-center">
+                                              <span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">
+                          Non
+                        </span>
+                                          </td>
+                  </tr>
+                                  <tr class="border-b hover:bg-gray-50">
+                    <td class="px-4 py-3 font-semibold text-gray-900">
+                      CNMC HUACHIN MABENDE MINING SPRL                                              <span class="block text-xs font-normal text-gray-500">
+                          CNMC HUACHIN                        </span>
+                                          </td>
+                    <td class="px-4 py-3 text-gray-700 whitespace-nowrap">
+                      A1217593M                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      MINIER                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      CHEBIB MOUKACHAR                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      —                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      —                    </td>
+                    <td class="px-4 py-3 text-right text-gray-700 whitespace-nowrap">
+                      0 %                    </td>
+                    <td class="px-4 py-3 text-right text-gray-700 whitespace-nowrap">
+                      0 %                    </td>
+                    <td class="px-4 py-3 text-center">
+                                              <span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">
+                          Non
+                        </span>
+                                          </td>
+                  </tr>
+                                  <tr class="border-b hover:bg-gray-50">
+                    <td class="px-4 py-3 font-semibold text-gray-900">
+                      COMPAGNIE MINIERE DE TONDO                                              <span class="block text-xs font-normal text-gray-500">
+                          CMT                        </span>
+                                          </td>
+                    <td class="px-4 py-3 text-gray-700 whitespace-nowrap">
+                      A1505983W                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      MINIER                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      JEAN LENGO DIA  NDIGA                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      CONGOLAISE (RDC)                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      PRÉSIDENT DU CONSEIL D&#039;ADMINISTRATION                    </td>
+                    <td class="px-4 py-3 text-right text-gray-700 whitespace-nowrap">
+                      70 %                    </td>
+                    <td class="px-4 py-3 text-right text-gray-700 whitespace-nowrap">
+                      0 %                    </td>
+                    <td class="px-4 py-3 text-center">
+                                              <span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">
+                          Non
+                        </span>
+                                          </td>
+                  </tr>
+                                  <tr class="border-b hover:bg-gray-50">
+                    <td class="px-4 py-3 font-semibold text-gray-900">
+                      CONGO DONGFANG INTERNATIONAL MINING                                              <span class="block text-xs font-normal text-gray-500">
+                          CDM                        </span>
+                                          </td>
+                    <td class="px-4 py-3 text-gray-700 whitespace-nowrap">
+                      A0712822W                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      MINIER                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      MR.XIE WEITONG                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      TAIWANAISE                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      —                    </td>
+                    <td class="px-4 py-3 text-right text-gray-700 whitespace-nowrap">
+                      100 %                    </td>
+                    <td class="px-4 py-3 text-right text-gray-700 whitespace-nowrap">
+                      0 %                    </td>
+                    <td class="px-4 py-3 text-center">
+                                              <span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">
+                          Non
+                        </span>
+                                          </td>
+                  </tr>
+                                  <tr class="border-b hover:bg-gray-50">
+                    <td class="px-4 py-3 font-semibold text-gray-900">
+                      CONGO DONGFANG INTERNATIONAL MINING                                              <span class="block text-xs font-normal text-gray-500">
+                          CDM                        </span>
+                                          </td>
+                    <td class="px-4 py-3 text-gray-700 whitespace-nowrap">
+                      A0712822W                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      MINIER                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      MR.CHEN XUEHUA                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      CHINOISE                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      —                    </td>
+                    <td class="px-4 py-3 text-right text-gray-700 whitespace-nowrap">
+                      90 %                    </td>
+                    <td class="px-4 py-3 text-right text-gray-700 whitespace-nowrap">
+                      0 %                    </td>
+                    <td class="px-4 py-3 text-center">
+                                              <span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">
+                          Non
+                        </span>
+                                          </td>
+                  </tr>
+                                  <tr class="border-b hover:bg-gray-50">
+                    <td class="px-4 py-3 font-semibold text-gray-900">
+                      CONGO DONGFANG INTERNATIONAL MINING                                              <span class="block text-xs font-normal text-gray-500">
+                          CDM                        </span>
+                                          </td>
+                    <td class="px-4 py-3 text-gray-700 whitespace-nowrap">
+                      A0712822W                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      MINIER                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      MR.PAN SIMING                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      CHINOISE                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      —                    </td>
+                    <td class="px-4 py-3 text-right text-gray-700 whitespace-nowrap">
+                      20,96 %                    </td>
+                    <td class="px-4 py-3 text-right text-gray-700 whitespace-nowrap">
+                      0 %                    </td>
+                    <td class="px-4 py-3 text-center">
+                                              <span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">
+                          Non
+                        </span>
+                                          </td>
+                  </tr>
+                                  <tr class="border-b hover:bg-gray-50">
+                    <td class="px-4 py-3 font-semibold text-gray-900">
+                      CONGO DONGFANG INTERNATIONAL MINING                                              <span class="block text-xs font-normal text-gray-500">
+                          CDM                        </span>
+                                          </td>
+                    <td class="px-4 py-3 text-gray-700 whitespace-nowrap">
+                      A0712822W                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      MINIER                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      MR.ZHOU JIANGJUN                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      CHINOISE                    </td>
+                    <td class="px-4 py-3 text-gray-700">
+                      —                    </td>
+                    <td class="px-4 py-3 text-right text-gray-700 whitespace-nowrap">
+                      20 %                    </td>
+                    <td class="px-4 py-3 text-right text-gray-700 whitespace-nowrap">
+                      0 %                    </td>
+                    <td class="px-4 py-3 text-center">
+                                              <span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">
+                          Non
+                        </span>
+                                          </td>
+                  </tr>
+                                          </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+                            <div class="p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-t border-gray-200">
+            <div class="text-sm text-gray-600">
+              Affichage 1–10 sur 202            </div>
+
+            <nav class="inline-flex flex-wrap items-center gap-1" aria-label="Pagination des propriétaires effectifs">
+                              <span class="px-3 py-2 text-sm rounded-lg border border-gray-200 text-gray-400 cursor-not-allowed">
+                  Précédent
+                </span>
+              
+              
+                                                <span class="px-3 py-2 text-sm rounded-lg border font-semibold"
+                        style="border-color:#0089e9;background:#E6F3FF;color:#0089e9;">
+                    1                  </span>
+                                                                <a class="px-3 py-2 text-sm rounded-lg border border-gray-200 hover:bg-gray-50"
+                     href="?page=28&amp;pe_page=2#proprietaires-effectifs">
+                    2                  </a>
+                                                                <a class="px-3 py-2 text-sm rounded-lg border border-gray-200 hover:bg-gray-50"
+                     href="?page=28&amp;pe_page=3#proprietaires-effectifs">
+                    3                  </a>
+                              
+                                                <span class="px-2 text-gray-400">…</span>
+                                <a class="px-3 py-2 text-sm rounded-lg border border-gray-200 hover:bg-gray-50"
+                   href="?page=28&amp;pe_page=21#proprietaires-effectifs">
+                  21                </a>
+              
+                              <a class="px-3 py-2 text-sm rounded-lg border border-gray-200 hover:bg-gray-50"
+                   href="?page=28&amp;pe_page=2#proprietaires-effectifs">
+                  Suivant
+                </a>
+                          </nav>
+          </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       Données Minières
+  ========================== -->
+  <section class="py-20" style="background:#E6F3FF;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Titre -->
+      <header class="mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-3" style="color:#0089e9;">Données Minières</h2>
+        <p class="text-xl text-gray-600">Production, revenus et exportations du secteur minier congolais</p>
+      </header>
+
+      <!-- 1) Cards -->
+      <div class="grid md:grid-cols-3 gap-8 mb-12">
+                            <article class="data-card bg-white rounded-xl p-8 border-2 border-gray-100">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="text-xl font-bold" style="color:#0089e9;">Cobalt</h3>
+
+              <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background:#E6F3FF;">
+                                  <svg class="w-6 h-6" style="color:#0089e9;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                  </svg>
+                              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="text-3xl font-bold mb-1" style="color:#0089e9;">
+                  140K T                </div>
+                <div class="text-sm text-gray-600">Production 2023</div>
+              </div>
+
+              <div>
+                <div class="text-2xl font-bold mb-1" style="color:#0089e9;">
+                  5,1 Mds $                </div>
+                <div class="text-sm text-gray-600">Valeur de production</div>
+              </div>
+
+              <div class="pt-4 border-t border-gray-100">
+                <div class="flex justify-between text-sm">
+                  <span class="text-gray-600">Évolution 2022-2023</span>
+                  <span class="font-bold" style="color:#0089e9;">
+                    +25.6%                  </span>
+                </div>
+              </div>
+            </div>
+          </article>
+                            <article class="data-card bg-white rounded-xl p-8 border-2 border-gray-100">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="text-xl font-bold" style="color:#0089e9;">Cuivre</h3>
+
+              <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background:#E6F3FF;">
+                                  <svg class="w-6 h-6" style="color:#0089e9;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                  </svg>
+                              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="text-3xl font-bold mb-1" style="color:#0089e9;">
+                  2,8M T                </div>
+                <div class="text-sm text-gray-600">Production 2023</div>
+              </div>
+
+              <div>
+                <div class="text-2xl font-bold mb-1" style="color:#0089e9;">
+                  24,2 Mds $                </div>
+                <div class="text-sm text-gray-600">Valeur de production</div>
+              </div>
+
+              <div class="pt-4 border-t border-gray-100">
+                <div class="flex justify-between text-sm">
+                  <span class="text-gray-600">Évolution 2022-2023</span>
+                  <span class="font-bold" style="color:#0089e9;">
+                    +20.4%                  </span>
+                </div>
+              </div>
+            </div>
+          </article>
+                            <article class="data-card bg-white rounded-xl p-8 border-2 border-gray-100">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="text-xl font-bold" style="color:#0089e9;">Diamant</h3>
+
+              <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background:#E6F3FF;">
+                                  <svg class="w-6 h-6" style="color:#0089e9;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                  </svg>
+                              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="text-3xl font-bold mb-1" style="color:#0089e9;">
+                  8K C                </div>
+                <div class="text-sm text-gray-600">Production 2023</div>
+              </div>
+
+              <div>
+                <div class="text-2xl font-bold mb-1" style="color:#0089e9;">
+                  85M $                </div>
+                <div class="text-sm text-gray-600">Valeur de production</div>
+              </div>
+
+              <div class="pt-4 border-t border-gray-100">
+                <div class="flex justify-between text-sm">
+                  <span class="text-gray-600">Évolution 2022-2023</span>
+                  <span class="font-bold" style="color:#dc2626;">
+                    -41%                  </span>
+                </div>
+              </div>
+            </div>
+          </article>
+              </div>
+
+      <!-- 2) Répartition + Chart -->
+      <section class="bg-white rounded-xl p-8 border-2 border-gray-100 mb-12">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-6">
+          <h3 class="text-2xl font-bold" style="color:#0089e9;">
+            Répartition des Revenus Miniers 2023          </h3>
+          <div class="text-sm text-gray-500">
+            Source : ITIE-RDC          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+          <div>
+            <h4 class="font-bold mb-4 text-gray-700">Par flux de revenu</h4>
+            <div class="space-y-4">
+                                              <div>
+                  <div class="flex justify-between mb-2">
+                    <span class="text-sm text-gray-600">Impôt sur les bénéfices et Profits(ou Impôt Spécial Forfetaire)</span>
+                    <span class="text-sm font-bold" style="color:#0089e9;">18.76%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div class="h-3 rounded-full" style="background:#0089e9;width:18.76%;"></div>
+                  </div>
+                </div>
+                                              <div>
+                  <div class="flex justify-between mb-2">
+                    <span class="text-sm text-gray-600">Droits et taxes à l&#039;importation (Totale Quittance)</span>
+                    <span class="text-sm font-bold" style="color:#0089e9;">13.92%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div class="h-3 rounded-full" style="background:#0089e9;width:13.92%;"></div>
+                  </div>
+                </div>
+                                              <div>
+                  <div class="flex justify-between mb-2">
+                    <span class="text-sm text-gray-600">Redevance Minière: Quote-part Trésor (50%)</span>
+                    <span class="text-sm font-bold" style="color:#0089e9;">8.76%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div class="h-3 rounded-full" style="background:#0089e9;width:8.76%;"></div>
+                  </div>
+                </div>
+                                              <div>
+                  <div class="flex justify-between mb-2">
+                    <span class="text-sm text-gray-600">Avis de Mise en Recouvrement A</span>
+                    <span class="text-sm font-bold" style="color:#0089e9;">8.21%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div class="h-3 rounded-full" style="background:#0089e9;width:8.21%;"></div>
+                  </div>
+                </div>
+                                              <div>
+                  <div class="flex justify-between mb-2">
+                    <span class="text-sm text-gray-600">Droits et Taxes A L&#039;Exportation (Totale Quittance)</span>
+                    <span class="text-sm font-bold" style="color:#0089e9;">5.87%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div class="h-3 rounded-full" style="background:#0089e9;width:5.87%;"></div>
+                  </div>
+                </div>
+                          </div>
+          </div>
+
+          <div>
+            <h4 class="font-bold mb-4 text-gray-700">Statistiques de production</h4>
+            <div class="space-y-3">
+              <canvas id="prodChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3) Contrats miniers (header + table séparés, le tout dans un module) -->
+      <section class="mb-12">
+        <div id="contrats-module" class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+
+          <!-- A) Titre + Filtre -->
+          <div id="contrats-header" class="p-6 md:p-8 border-b border-gray-200">
+            <form id="contrats-form" method="GET" class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+              <div>
+                <h3 class="text-2xl font-bold text-sky-600">Contrats miniers</h3>
+                <p class="text-gray-600 mt-1">Filtre : statut et recherche...</p>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3 sm:items-end">
+                <input type="hidden" name="page" value="28">
+                <input type="hidden" name="per_page" value="10">
+
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-1">Statut</label>
+                  <select
+                    name="statut"
+                    class="w-full sm:w-56 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200"
+                  >
+                    <option value="">Tous</option>
+                    <option value="Actif"   >Actif</option>
+                    <option value="Inactif" >Inactif</option>
+                    <option value="Expiré"  >Expiré</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-1">Recherche</label>
+                  <input
+                    name="q"
+                    type="text"
+                    value=""
+                    placeholder="Nom, opérateur, type, titre minier..."
+                    class="w-full sm:w-72 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200"
+                  >
+                </div>
+
+                <div class="flex gap-2">
+                  <button
+                    type="button"
+                    id="btn-apply-contrats"
+                    class="px-4 py-2 rounded-lg text-sm font-semibold border"
+                    style="border-color:#0089e9;color:#0089e9;background:#E6F3FF;"
+                  >
+                    Appliquer
+                  </button>
+
+                  <a
+                    href="/donnees.php"
+                    class="px-4 py-2 rounded-lg text-sm font-semibold border border-gray-200 text-gray-700 hover:bg-gray-50"
+                  >
+                    Réinitialiser
+                  </a>
+                </div>
+              </div>
+            </form>
+
+            <div class="mt-4 text-sm text-gray-500">
+              <span id="count-visible" class="font-semibold">10</span> contrat(s) affiché(s) /
+              <span id="count-total" class="font-semibold">280</span> au total
+            </div>
+          </div>
+
+          <!-- B) Table + pagination (zone AJAX à remplacer) -->
+          <div id="contrats-content">
+            <div class="overflow-x-auto" id="contrats-table-wrapper">
+
+              <table class="min-w-full text-sm">
+                <thead class="bg-gray-50 text-gray-700">
+                  <tr>
+                    <th class="text-left px-4 py-3 border-b">Nom</th>
+                    <th class="text-left px-4 py-3 border-b">Opérateur</th>
+                    <th class="text-left px-4 py-3 border-b">Types contrat</th>
+                    <th class="text-left px-4 py-3 border-b">Type document</th>
+                    <th class="text-left px-4 py-3 border-b">Titres miniers</th>
+                    <th class="text-left px-4 py-3 border-b">Date signature</th>
+                    <th class="text-left px-4 py-3 border-b">Statut</th>
+                    <th class="text-left px-4 py-3 border-b">Fichier</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                                                                                  <tr class="border-b hover:bg-gray-50">
+                        <td class="px-4 py-3 font-semibold text-gray-900">CONVENTION MINIERE ENTRE LA REPUBLIQUE DEMOCRATIQUE DU CONGO ET L&#039;ENTREPRISE MINIERE DE KISENGE-MANGANESE ET CLUFF MINING LIMITED</td>
+                        <td class="px-4 py-3 text-gray-700">CLUFF MINING CONGO SPRL</td>
+                        <td class="px-4 py-3 text-gray-700">Convention</td>
+                        <td class="px-4 py-3 text-gray-700">Convention</td>
+                        <td class="px-4 py-3 text-gray-700"></td>
+                        <td class="px-4 py-3 text-gray-700">20/10/1998</td>
+                        <td class="px-4 py-3 text-gray-700"></td>
+                        <td class="px-4 py-3"><a class="text-sky-600 hover:underline font-semibold" target="_blank" rel="noopener" href="https://www.datawarehouse.ctcpm.cd/public/upload/contrat/contrat_principal/Kisenge-Manganese-Cluff-6761f61e4f06d.pdf">PDF</a></td>
+                      </tr>
+                                                                <tr class="border-b hover:bg-gray-50">
+                        <td class="px-4 py-3 font-semibold text-gray-900">CONTRAT DE VENTE A LONG TERME D&#039;ALLIAGE COBALTIFERE ENTRE LA J.V  &quot;GROUPEMENT POUR LE TRAITEMENT DU TERRIL DE LUBUMBASHI&quot; ET OMG KOKKOLA CHEMICALS OY</td>
+                        <td class="px-4 py-3 text-gray-700">SOCIETE DE TRAITEMENT DU TERRIL DE LUBUMBASHI SA</td>
+                        <td class="px-4 py-3 text-gray-700">Contrat de vente</td>
+                        <td class="px-4 py-3 text-gray-700">Contrat principal</td>
+                        <td class="px-4 py-3 text-gray-700"></td>
+                        <td class="px-4 py-3 text-gray-700">24/06/1997</td>
+                        <td class="px-4 py-3 text-gray-700"></td>
+                        <td class="px-4 py-3"><a class="text-sky-600 hover:underline font-semibold" target="_blank" rel="noopener" href="https://www.datawarehouse.ctcpm.cd/public/upload/contrat/contrat_principal/Contrat-jv-gtl-omg-kokkola-67648dbccfa5c.pdf">PDF</a></td>
+                      </tr>
+                                                                <tr class="border-b hover:bg-gray-50">
+                        <td class="px-4 py-3 font-semibold text-gray-900">CONTRAT DE TRAITEMENT A FACON ENTRE LE GROUPEMENT DE TRAITEMENT DU TERRIL DE LUBUMBASHI (GTL) ET LA SOCIETE POUR LE TRAITEMENT DU TERRIL DE LUBUMBASHI (STL)</td>
+                        <td class="px-4 py-3 text-gray-700">STL SA</td>
+                        <td class="px-4 py-3 text-gray-700">Contrat de vente</td>
+                        <td class="px-4 py-3 text-gray-700">Contrat principal</td>
+                        <td class="px-4 py-3 text-gray-700"></td>
+                        <td class="px-4 py-3 text-gray-700">24/06/1997</td>
+                        <td class="px-4 py-3 text-gray-700"></td>
+                        <td class="px-4 py-3"><a class="text-sky-600 hover:underline font-semibold" target="_blank" rel="noopener" href="https://www.datawarehouse.ctcpm.cd/public/upload/contrat/contrat_principal/Contrat-gtl-stl-676488f907f23.pdf">PDF</a></td>
+                      </tr>
+                                                                <tr class="border-b hover:bg-gray-50">
+                        <td class="px-4 py-3 font-semibold text-gray-900">CONTRAT DE VENTE A LONG TERME DE SCORIES ENTRE LA GECAMINES ET LA JV &quot;GROUPEMENT POUR LE TRAITEMENT DU TERRIL DE LUBUMBASHI&quot;</td>
+                        <td class="px-4 py-3 text-gray-700">SOCIETE DE TRAITEMENT DU TERRIL DE LUBUMBASHI SA</td>
+                        <td class="px-4 py-3 text-gray-700">Joint-Venture</td>
+                        <td class="px-4 py-3 text-gray-700">Contrat de JV</td>
+                        <td class="px-4 py-3 text-gray-700"></td>
+                        <td class="px-4 py-3 text-gray-700">24/06/1997</td>
+                        <td class="px-4 py-3 text-gray-700">Actif</td>
+                        <td class="px-4 py-3"><a class="text-sky-600 hover:underline font-semibold" target="_blank" rel="noopener" href="https://www.datawarehouse.ctcpm.cd/public/upload/contrat/contrat_principal/Contrat-gcm-jv-gtl-67533cfe6bbf9.pdf">PDF</a></td>
+                      </tr>
+                                                                <tr class="border-b hover:bg-gray-50">
+                        <td class="px-4 py-3 font-semibold text-gray-900">ACCORD DE JOINT VENTURE ENTRE OMG B.V, LA S.A, GROUPE GEORGE FORREST ET LA GECAMINES POUR EXPLOITER LES SCORIES DU TERRIL DE LUBUMBASHI</td>
+                        <td class="px-4 py-3 text-gray-700">STL SA</td>
+                        <td class="px-4 py-3 text-gray-700">Joint-Venture</td>
+                        <td class="px-4 py-3 text-gray-700">Contrat de JV</td>
+                        <td class="px-4 py-3 text-gray-700"></td>
+                        <td class="px-4 py-3 text-gray-700">24/06/1997</td>
+                        <td class="px-4 py-3 text-gray-700">Actif</td>
+                        <td class="px-4 py-3"><a class="text-sky-600 hover:underline font-semibold" target="_blank" rel="noopener" href="https://www.datawarehouse.ctcpm.cd/public/upload/contrat/contrat_principal/Accord-gcm-omg-bv-sa-groupe-george-forrest-675333f15ee93.pdf">PDF</a></td>
+                      </tr>
+                                                                <tr class="border-b hover:bg-gray-50">
+                        <td class="px-4 py-3 font-semibold text-gray-900">CONVENTION ANVIL MINING</td>
+                        <td class="px-4 py-3 text-gray-700">ANVIL MINING CONGO</td>
+                        <td class="px-4 py-3 text-gray-700">Convention</td>
+                        <td class="px-4 py-3 text-gray-700">Convention</td>
+                        <td class="px-4 py-3 text-gray-700"></td>
+                        <td class="px-4 py-3 text-gray-700">26/02/1997</td>
+                        <td class="px-4 py-3 text-gray-700">Actif</td>
+                        <td class="px-4 py-3"><a class="text-sky-600 hover:underline font-semibold" target="_blank" rel="noopener" href="https://www.datawarehouse.ctcpm.cd/public/upload/contrat/contrat_principal/Concession-Agreement2-67264a9f370a8.pdf">PDF</a></td>
+                      </tr>
+                                                                <tr class="border-b hover:bg-gray-50">
+                        <td class="px-4 py-3 font-semibold text-gray-900">CONVENTION DRC SOMINKI BANRO</td>
+                        <td class="px-4 py-3 text-gray-700">TWANGIZA MINING</td>
+                        <td class="px-4 py-3 text-gray-700">Convention</td>
+                        <td class="px-4 py-3 text-gray-700">Convention</td>
+                        <td class="px-4 py-3 text-gray-700"></td>
+                        <td class="px-4 py-3 text-gray-700">13/02/1997</td>
+                        <td class="px-4 py-3 text-gray-700">Inactif</td>
+                        <td class="px-4 py-3"><a class="text-sky-600 hover:underline font-semibold" target="_blank" rel="noopener" href="https://www.datawarehouse.ctcpm.cd/public/upload/contrat/contrat_principal/Convention-drc-banro-sominki-sakima-twangiza-mobale-namoya-lugushwa-maniema-jva-1-672653c0520db.pdf">PDF</a></td>
+                      </tr>
+                                                                <tr class="border-b hover:bg-gray-50">
+                        <td class="px-4 py-3 font-semibold text-gray-900">CONVENTION TENKE FUNGURUME TFM</td>
+                        <td class="px-4 py-3 text-gray-700">TENKE FUNGURUME MINING SA</td>
+                        <td class="px-4 py-3 text-gray-700">Joint-Venture</td>
+                        <td class="px-4 py-3 text-gray-700">Contrat de JV</td>
+                        <td class="px-4 py-3 text-gray-700">PE 123, PE 159, PE 4728, PE 4729</td>
+                        <td class="px-4 py-3 text-gray-700">15/05/1996</td>
+                        <td class="px-4 py-3 text-gray-700">Actif</td>
+                        <td class="px-4 py-3"><a class="text-sky-600 hover:underline font-semibold" target="_blank" rel="noopener" href="https://www.datawarehouse.ctcpm.cd/public/upload/contrat/contrat_principal/CONVENTION-TENKE-FUNGURUME-TFM-1996-6723b377e50a1.pdf">PDF</a></td>
+                      </tr>
+                                                                <tr class="border-b hover:bg-gray-50">
+                        <td class="px-4 py-3 font-semibold text-gray-900">CONTRAT D&#039;AMODIATION ENTRE L&#039;OFFICE DES MINES D&#039;OR DE KILO-MOTO ET LA SOCIETE KILO-MOTO  MINING INTERNATIONAL SZARL</td>
+                        <td class="px-4 py-3 text-gray-700">KILO MOTO MINING INTERNATIONAL SZARL</td>
+                        <td class="px-4 py-3 text-gray-700">Amodiation</td>
+                        <td class="px-4 py-3 text-gray-700">Contrat d’amodiation</td>
+                        <td class="px-4 py-3 text-gray-700"></td>
+                        <td class="px-4 py-3 text-gray-700">10/10/1991</td>
+                        <td class="px-4 py-3 text-gray-700"></td>
+                        <td class="px-4 py-3"><a class="text-sky-600 hover:underline font-semibold" target="_blank" rel="noopener" href="https://www.datawarehouse.ctcpm.cd/public/upload/contrat/contrat_principal/OKIMO-KIMIN-675ff80dcdd5c.pdf">PDF</a></td>
+                      </tr>
+                                                                <tr class="border-b hover:bg-gray-50">
+                        <td class="px-4 py-3 font-semibold text-gray-900">CONVENTION MINIERE ENTRE LA REPUBLIQUE DU ZAIRE ET KILO-MOTO MINING INTERNATIONAL S.Z.A.R.L &quot;KIMIN&quot;</td>
+                        <td class="px-4 py-3 text-gray-700">KILO MOTO MINING INTERNATIONAL SZARL</td>
+                        <td class="px-4 py-3 text-gray-700">Joint-Venture</td>
+                        <td class="px-4 py-3 text-gray-700">Contrat de JV</td>
+                        <td class="px-4 py-3 text-gray-700"></td>
+                        <td class="px-4 py-3 text-gray-700">25/08/1990</td>
+                        <td class="px-4 py-3 text-gray-700"></td>
+                        <td class="px-4 py-3"><a class="text-sky-600 hover:underline font-semibold" target="_blank" rel="noopener" href="https://www.datawarehouse.ctcpm.cd/public/upload/contrat/contrat_principal/2557-drc-office-des-mines-de-kilo-moto-mindevorgaman-holding-service-contra-679934a685076.pdf">PDF</a></td>
+                      </tr>
+                                                      </tbody>
+              </table>
+
+                                              <div class="p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-t border-gray-200">
+                  <div class="text-sm text-gray-600">
+                    Affichage 271–280 sur 280                  </div>
+
+                  <nav class="inline-flex items-center gap-1" aria-label="Pagination">
+                                          <a class="js-contrats-page px-3 py-2 text-sm rounded-lg border border-gray-200 hover:bg-gray-50"
+                         href="?page=27">Précédent</a>
+                    
+                                          <a class="js-contrats-page px-3 py-2 text-sm rounded-lg border border-gray-200 hover:bg-gray-50"
+                         href="?page=1">1</a>
+                      <span class="px-2 text-gray-400">…</span>                    
+                                                                  <a class="js-contrats-page px-3 py-2 text-sm rounded-lg border border-gray-200 hover:bg-gray-50"
+                           href="?page=24">24</a>
+                                                                                        <a class="js-contrats-page px-3 py-2 text-sm rounded-lg border border-gray-200 hover:bg-gray-50"
+                           href="?page=25">25</a>
+                                                                                        <a class="js-contrats-page px-3 py-2 text-sm rounded-lg border border-gray-200 hover:bg-gray-50"
+                           href="?page=26">26</a>
+                                                                                        <a class="js-contrats-page px-3 py-2 text-sm rounded-lg border border-gray-200 hover:bg-gray-50"
+                           href="?page=27">27</a>
+                                                                                        <span class="px-3 py-2 text-sm rounded-lg border font-semibold"
+                              style="border-color:#0089e9;background:#E6F3FF;color:#0089e9;">28</span>
+                                          
+                    
+                                          <span class="px-3 py-2 text-sm rounded-lg border border-gray-200 text-gray-400 cursor-not-allowed">Suivant</span>
+                                      </nav>
+                </div>
+              
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- =========================
+       Données Pétrolières & Gazières
+  ========================== -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <header class="mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color:#0089e9;">Données Pétrolières &amp; Gazières</h2>
+        <p class="text-xl text-gray-600">Production et revenus du secteur des hydrocarbures</p>
+      </header>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Pétrole -->
+        <article class="data-card bg-white rounded-xl p-8">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-16 h-16 rounded-full flex items-center justify-center" style="background:#E6F3FF;">
+              <svg class="w-8 h-8" style="color:#0089e9;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold" style="color:#0089e9;">Pétrole</h3>
+              <p class="text-sm text-gray-600">Production offshore</p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex justify-between items-center p-4 rounded-lg" style="background:#E6F3FF;">
+              <span class="text-gray-700">Production 2023</span>
+              <span class="text-xl font-bold" style="color:#0089e9;">8,43M barils</span>
+            </div>
+            <div class="flex justify-between items-center p-4 rounded-lg" style="background:#E6F3FF;">
+              <span class="text-gray-700">Revenus pétroliers</span>
+              <span class="text-xl font-bold" style="color:#0089e9;">234,3M $</span>
+            </div>
+            <div class="flex justify-between items-center p-4 rounded-lg" style="background:#E6F3FF;">
+              <span class="text-gray-700">Variation 2022–2023</span>
+              <span class="text-xl font-bold" style="color:#dc2626;">-28,7 %</span>
+            </div>
+            <div class="flex justify-between items-center p-4 rounded-lg" style="background:#E6F3FF;">
+              <span class="text-gray-700">Blocs en exploitation</span>
+              <span class="text-xl font-bold" style="color:#0089e9;">3</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Gaz -->
+        <article class="data-card bg-white rounded-xl p-8">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-16 h-16 rounded-full flex items-center justify-center" style="background:#E6F3FF;">
+              <svg class="w-8 h-8" style="color:#0089e9;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold" style="color:#0089e9;">Gaz naturel</h3>
+              <p class="text-sm text-gray-600">Méthane du Lac Kivu</p>
+            </div>
+          </div>
+
+          <div class="space-y-4 text-gray-700">
+            <div>
+              <p>
+                Au mois de Juillet 2022, le Ministère des Hydrocarbures a lancé des appels d’offres pour
+                <strong>30 blocs hydrocarbures</strong>, incluant :
+              </p>
+              <ul class="list-disc pl-6 mt-2 space-y-1">
+                <li>27 blocs pétroliers</li>
+                <li>3 blocs gaziers</li>
+              </ul>
+            </div>
+
+            <div>
+              <p>En 2023, le Ministère avait désigné trois sociétés pour l’exploitation des blocs gaziers du lac Kivu :</p>
+              <ul class="list-disc pl-6 mt-2 space-y-1">
+                <li><strong>Bloc Makelele</strong> (Symbion Power &amp; Red)</li>
+                <li><strong>Bloc Lwandjofu</strong> (Alfajiri Energy Corporation)</li>
+                <li><strong>Bloc Idjwi</strong> (Winds Exploration and Production, LLC)</li>
+              </ul>
+            </div>
+
+            <div>
+              <p>
+                En Octobre 2024, le Ministre des Hydrocarbures a annoncé l’annulation du processus d’appel d’offres des
+                <strong>27 blocs pétroliers</strong> en cours…
+              </p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <a href="/secteur-hydrocarbures/" class="inline-flex items-center gap-2 px-8 py-3 rounded-lg font-semibold w-fit transition-all" style="background: #FCD116; color: #0056B3;">
+        Voir les informations détaillées
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+      </a>
+    </div>
+  </section>
+
+
+
+  <!-- Données Forestières -->
+  <section class="py-20" style="background:#E6F3FF;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-xl overflow-hidden border-2 border-gray-100">
+        <div class="grid md:grid-cols-2 gap-0">
+          <div class="p-12 flex flex-col justify-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: #0089e9;">Données Forestières</h2>
+            <!--p class="text-xl text-gray-600 mb-6">Concessions, production et revenus du secteur forestier congolais</p-->
+            <p class="text-xl text-gray-600 mb-6">Le secteur forestier est un secteur relativement récent dans le périmètre de l’ITIE-RDC. Le Comité exécutif a adopté son intégration et, à ce jour, le dernier rapport publié pour ce secteur est un rapport contextuel, qui a permis d’éclairer le cadre et les réalités dans lesquels il évolue.
+Par ailleurs, la RDC, avec le financement de la CAFI à travers le FONAREDD, hébergé par le PNUD, a lancé l’élaboration d’un rapport destiné à dresser la cartographie complète du secteur forestier.</p>
+
+            <!--div class="space-y-4 mb-8">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background: #E6F3FF;">
+                  <span class="text-xl font-bold" style="color: #0089e9;">24</span>
+                </div>
+                <span class="text-gray-700">Concessions forestières actives</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background: #E6F3FF;">
+                  <span class="text-xl font-bold" style="color: #0089e9;">9M</span>
+                </div>
+                <span class="text-gray-700">Hectares sous concession</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background: #E6F3FF;">
+                  <span class="text-xl font-bold" style="color: #0089e9;">58M$</span>
+                </div>
+                <span class="text-gray-700">Revenus forestiers 2023</span>
+              </div>
+            </div-->
+            <a href="/secteur-forestier/" class="inline-flex items-center gap-2 px-8 py-3 rounded-lg font-semibold w-fit transition-all" style="background: #FCD116; color: #0056B3;">
+              Voir les informations détaillées
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+          </div>
+          <div class="relative min-h-[400px]" style="background: linear-gradient(135deg, #0089e9 0%, #0056B3 100%);">
+            <div class="absolute inset-0 flex items-center justify-center text-white">
+              <svg class="w-32 h-32 opacity-20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visualisations -->
+  <section class="py-20" style="background: #E6F3FF;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: #0089e9;">Visualisations de Données</h2>
+        <p class="text-xl text-gray-600">Explorez les tendances du secteur extractif congolais</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-white rounded-xl p-8">
+          <h3 class="text-xl font-bold mb-6" style="color: #0089e9;">Évolution des Revenus Extractifs (2020-2023)</h3>
+          <div class="relative" style="height: 360px;">
+            <canvas id="evolutionRevenusExtractiveChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-8">
+          <h3 class="text-xl font-bold mb-6" style="color: #0089e9;">Production Minière par Substance (2023)</h3>
+          <div class="relative" style="height: 360px;">
+            <canvas id="prodSubstanceChart"></canvas>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- API Section -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-12 text-white">
+        <div class="max-w-3xl mx-auto text-center">
+          <div class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6" style="background: #FCD116;">
+            <svg class="w-10 h-10" style="color: #0056B3;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+            </svg>
+          </div>
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">API ITIE-RDC pour Développeurs</h2>
+          <p class="text-xl text-gray-300 mb-8">Intégrez les données de l'ITIE-RDC dans vos applications et analyses grâce à notre API publique</p>
+          <div class="flex flex-wrap justify-center gap-4">
+            <a href="/api/v1/docs/" class="px-8 py-3 rounded-lg font-semibold transition-all" style="background: #FCD116; color: #0056B3;">Documentation API</a>
+            <a href="/open-data/" class="px-8 py-3 rounded-lg font-semibold bg-white/10 backdrop-blur-sm border-2 border-white hover:bg-white hover:text-gray-900 transition-all">Open data</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+      <footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <img src="/logo-itie-claire.png" alt="ITIE-RDC" class="h-10 w-auto">
+            <!--span class="font-bold text-lg"></span-->
+          </div>
+          <p class="text-gray-400 text-sm">Promouvoir la transparence et la bonne gouvernance des revenus extractifs en RDC</p>
+        </div>
+        <div>
+          <h3 class="font-bold mb-4">Navigation</h3>
+            <ul class="space-y-2 text-sm">
+                <li>
+                    <a href="/" class="text-gray-400 hover:text-white transition-colors">
+                        Accueil
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/a-propos/" class="text-gray-400 hover:text-white transition-colors">
+                        À propos
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/donnees/" class="text-gray-400 hover:text-white transition-colors">
+                        Données
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/rapports/" class="text-gray-400 hover:text-white transition-colors">
+                        Rapports
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/parties-prenantes/" class="text-gray-400 hover:text-white transition-colors">
+                        Parties prenantes
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/validation/" class="text-gray-400 hover:text-white transition-colors">
+                        Validation
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/actualites/" class="text-gray-400 hover:text-white transition-colors">
+                        Actualités
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div>
+          <h3 class="font-bold mb-4">Liens Utiles</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://plan.gouv.cd/ministre/" class="text-gray-400 hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">Ministère du Plan</a></li>
+            <li><a href="https://mines.gouv.cd/fr/" class="text-gray-400 hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">Ministère des mines</a></li>
+            <li><a href="https://datawarehouse.ctcpm.cd/" class="text-gray-400 hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">DRC mining data warehouse</a></li>
+            <li><a href="https://medd.gouv.cd/" class="text-gray-400 hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">Ministère de l'environnement</a></li>
+            <li><a href="https://cadastreforestier.org/" class="text-gray-400 hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">Cadastre forestier</a></li>            
+            <li><a href="https://finances.gouv.cd/" class="text-gray-400 hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">Ministère des finances</a></li>
+            <li><a href="https://hydrocarbures.gouv.cd/" class="text-gray-400 hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">Ministère des hydrocarbures</a></li>
+            <li><a href="https://eiti.org/fr" class="text-gray-400 hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">ITIE Internationale</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold mb-4">Contact</h3>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li>Avenue Roi Baudouin, Immeuble William's Residence, 1e Niveau App E1A et E1B, Kinshasa - Gombe</li>
+            <li>02 Rue de la Révolution - Immeuble Ex-Forest, Commune de Lubumbashi. Lubumbashi, Haut - Katanga</li>
+            <li>+243 824 855 057</li>
+            <li>secretariat@itierdc.org</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-8 text-center text-sm text-gray-400">
+        <p>&copy; 2026 ITIE-RDC. Tous droits réservés.</p>
+        <p><a href="https://phoenix-gda.com/" class="text-blue-600 hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">Conçu par Phoenix GDA</a></p>
+      </div>
+    </div>
+  </footer>
+    
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    /* ==========================================================
+      Helpers
+    ========================================================== */
+    function createChart(id, config) {
+      const el = document.getElementById(id);
+      if (!el) return null;
+      return new Chart(el, config);
+    }
+
+    /* ==========================================================
+      CHART 1 : Evolution production (multi-séries) par année
+    ========================================================== */
+    const labelsYears   = [2021,2022,2023];
+    const datasetsYears = [{"label":"Cuivre (T)","data":[1802898,2359825,2842022],"spanGaps":true},{"label":"Cobalt (T)","data":[93145,111309,139838],"spanGaps":true}];
+
+    createChart('prodChart', {
+      type: 'bar',
+      data: { labels: labelsYears, datasets: datasetsYears },
+      options: {
+        responsive: true,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { display: true }, tooltip: { enabled: true } },
+        scales: {
+          x: { title: { display: true, text: 'Année' } },
+          y: {
+            title: {
+              display: true,
+              text: "Quantité"            }
+          }
+        }
+      }
+    });
+
+    /* ==========================================================
+      CHART 2 : Production par substance (année)
+    ========================================================== */
+    const labelsSub   = ["Cobalt","Cuivre","Diamant","Or"];
+    const datasetsSub = [{"label":"Production minière (Quantité)","data":[139838,2842022,8306,34526]}];
+
+    createChart('prodSubstanceChart', {
+      type: 'bar',
+      data: { labels: labelsSub, datasets: datasetsSub },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: true }, tooltip: { enabled: true } },
+        scales: {
+          x: { title: { display: true, text: 'Substance' } },
+          y: {
+            beginAtZero: true,
+            title: {
+              display: true,
+              text: "Quantité"            }
+          }
+        }
+      }
+    });
+
+    /* ==========================================================
+      CHART 3 : Evolution des revenus extractifs
+    ========================================================== */
+    const labelsEvo   = [2020,2021,2022,2023];
+    const datasetsEvo = [{"label":"Revenus totaux","data":[2453.85,3458.46,7366.54,5846.2],"spanGaps":true},{"label":"Secteur minier","data":[2330.14,3222.68,7037.78,5611.9],"spanGaps":true},{"label":"Secteur pétrolier","data":[123.71,235.78,328.76,234.3],"spanGaps":true}];
+
+    createChart('evolutionRevenusExtractiveChart', {
+      type: 'line',
+      data: { labels: labelsEvo, datasets: datasetsEvo },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { display: true }, tooltip: { enabled: true } },
+        scales: {
+          x: { title: { display: true, text: 'Année' } },
+          y: {
+            beginAtZero: true,
+            title: { display: true, text: "Montant (millions USD)" }
+          }
+        }
+      }
+    });
+
+    /* ==========================================================
+      AJAX Pagination : Contrats miniers
+    ========================================================== */
+    (function () {
+      const tableHost = document.getElementById('contrats-table-wrapper')?.parentElement; 
+      // parentElement = le div qui contient le wrapper, pour remplacer proprement le bloc
+
+      const form = document.getElementById('contrats-form');
+      const btnApply = document.getElementById('btn-apply-contrats');
+      const countVisible = document.getElementById('count-visible');
+
+      if (!tableHost || !form) return;
+
+      // Endpoint AJAX (le script qu’on vient de créer)
+      const ENDPOINT = new URL('/ajax/contrats-miniers.php', window.location.origin);
+
+      function setLoading(on) {
+        if (on) tableHost.classList.add('opacity-60', 'pointer-events-none');
+        else tableHost.classList.remove('opacity-60', 'pointer-events-none');
+      }
+
+      async function loadContrats(queryString, pushStateUrl = null) {
+        const url = new URL(ENDPOINT.toString());
+        url.search = queryString;
+
+        setLoading(true);
+
+        try {
+          const res = await fetch(url.toString(), {
+            headers: { 'X-Requested-With': 'fetch' }
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+
+          const html = await res.text();
+
+          // Remplace le bloc table+pagination
+          tableHost.innerHTML = html;
+
+          // Recalcule le compteur visible (nombre de lignes)
+          if (countVisible) {
+            const rows = tableHost.querySelectorAll('tbody tr');
+            // Si empty state => 1 tr mais sans données ; on ajuste
+            const hasDataRows = rows.length > 0 && rows[0].querySelectorAll('td').length === 8;
+            countVisible.textContent = hasDataRows ? String(rows.length) : '0';
+          }
+
+          // Met à jour l’URL (page principale) sans reload
+          if (pushStateUrl) {
+            window.history.pushState({}, '', pushStateUrl);
+          }
+
+          // Scroll optionnel sur la table
+          tableHost.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        } catch (e) {
+          console.error(e);
+          // fallback = reload normal si problème
+          if (pushStateUrl) window.location.href = pushStateUrl;
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      function buildQueryFromForm() {
+        const fd = new FormData(form);
+        // Forcer page=1 à chaque filtre
+        fd.set('page', '1');
+        fd.set('per_page', '10');
+
+        const qs = new URLSearchParams(fd);
+        // Nettoyage champs vides
+        [...qs.keys()].forEach(k => {
+          if (!qs.get(k)) qs.delete(k);
+        });
+        return qs.toString();
+      }
+
+      // Clic sur "Appliquer"
+      btnApply?.addEventListener('click', (e) => {
+        e.preventDefault();
+        const qs = buildQueryFromForm();
+        const newUrl = window.location.pathname + (qs ? '?' + qs : '');
+        loadContrats(qs ? '?' + qs : '', newUrl);
+      });
+
+      // Intercepter pagination (event delegation) dans le bloc tableHost
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a.js-contrats-page');
+        if (!a) return;
+
+        e.preventDefault();
+        const href = a.getAttribute('href') || '';
+        const u = new URL(href, window.location.href);
+        const qs = u.search; // "?page=2&statut=..."
+        const newUrl = window.location.pathname + u.search;
+
+        loadContrats(qs, newUrl);
+      });
+
+      // Back/Forward navigateur
+      window.addEventListener('popstate', () => {
+        const qs = window.location.search;
+        loadContrats(qs, window.location.pathname + qs);
+      });
+
+      // Optionnel : empêcher Enter dans le champ recherche de recharger la page
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        btnApply?.click();
+      });
+    })();
+
+
+  </script>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('active');
+        });
+      }
+    /* Fin menu mobile */
+  </script>
+</body>
+</html>

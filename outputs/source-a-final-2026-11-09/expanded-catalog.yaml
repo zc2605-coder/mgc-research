@@ -1,0 +1,457 @@
+case_id: tfm
+case_name: Tenke Fungurume
+as_of: '2026-10-29'
+aliases:
+- Tenke Fungurume
+- TFM
+- Tenke-Fungurume
+acquisition:
+  cited_domains:
+  - hkexnews.hk
+  - cmoc.com
+requirements:
+- family: aiddata
+  priority: required
+  requirement: Use dataset and methodology; select Mining_Site_ID, group Loan_Event_ID;
+    audit original source URLs.
+- family: cgsp
+  priority: required
+  requirement: Compare tracker and company map with AidData; document a candidate
+    outside the financing frame if found.
+- family: cmoc
+  priority: required
+  requirement: Read 2025 ESG, annual and latest interim disclosures by cutoff; distinguish
+    reporting and retrieval dates.
+- family: hkex
+  priority: required
+  requirement: Read original exchange filings for ownership and acquisition/transaction
+    completion.
+- family: itie
+  priority: required
+  requirement: Search host-country records by TFM and legal company name; follow original
+    documents.
+- family: ctcpm
+  priority: required
+  requirement: Record legal company and permit identifiers; historical record is not
+    current ownership proof.
+- family: resourcecontracts
+  priority: required
+  requirement: Extract one located contract clause; track amendments and unresolved
+    bindingness.
+- family: maus
+  priority: required_where_feasible
+  requirement: Use versioned mining polygons and dated imagery as candidate geometry,
+    not ownership or pit counts.
+- family: landry
+  priority: access_audit
+  requirement: Audit both studies and data availability; access is not a condition
+    for completing pilot.
+sources:
+- source_id: aiddata_page
+  family: aiddata
+  title: AidData CFTM 2.0 catalogue
+  url: https://www.aiddata.org/data/aiddatas-chinese-financing-for-transition-minerals-dataset-version-2-0
+  reuse_status: not_assessed
+  role: discovery
+- source_id: cgsp_resources
+  family: cgsp
+  title: CGSP resource library
+  url: https://africamining.chinaglobalsouth.com/resources
+  reuse_status: not_assessed
+  role: discovery
+- source_id: cgsp_projects
+  family: cgsp
+  title: CGSP project discovery
+  url: https://africamining.chinaglobalsouth.com/projects
+  reuse_status: not_assessed
+  role: discovery
+- source_id: cgsp_companies
+  family: cgsp
+  title: CGSP company map
+  url: https://miningafrica.chinaglobalsouth.com/
+  reuse_status: not_assessed
+  role: discovery
+- source_id: cmoc_esg_2025
+  family: cmoc
+  title: CMOC 2025 ESG report
+  url: https://en.cmoc.com/uploadfile/attachment/CMOCEN2025ESG2026033010011000.pdf
+  reuse_status: not_assessed
+  role: evidence_candidate
+- source_id: cmoc_annual_index
+  family: cmoc
+  title: CMOC annual report catalogue
+  url: https://en.cmoc.com/html/InvestorMedia/Performance/Annals/
+  reuse_status: not_assessed
+  role: discovery
+- source_id: cmoc_interim_index
+  family: cmoc
+  title: CMOC interim report catalogue
+  url: https://en.cmoc.com/html/InvestorMedia/Performance/HalfYear/
+  reuse_status: not_assessed
+  role: discovery
+- source_id: cmoc_quarter_index
+  family: cmoc
+  title: CMOC quarterly report catalogue
+  url: https://en.cmoc.com/html/InvestorMedia/Performance/Quarterly/
+  reuse_status: not_assessed
+  role: discovery
+- source_id: hkex_catalogue
+  family: hkex
+  title: HKEX CMOC disclosures
+  url: https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&market=SEHK&stockId=15095
+  reuse_status: not_assessed
+  role: discovery
+- source_id: itie_contract_index
+  family: itie
+  title: ITIE-RDC contracts and disclosures
+  url: https://www.itierdc.net/donnees/?page=28
+  reuse_status: not_assessed
+  role: discovery
+- source_id: ctcpm_tfm
+  family: ctcpm
+  title: CTCPM TFM contract record
+  url: https://www.datawarehouse.ctcpm.cd/cadre/juridique/contrat/principal/details/6/tc
+  reuse_status: not_assessed
+  role: discovery
+- source_id: ctcpm_1996
+  family: ctcpm
+  title: TFM convention 1996
+  url: https://www.datawarehouse.ctcpm.cd/public/upload/contrat/contrat_principal/CONVENTION-TENKE-FUNGURUME-TFM-1996-6723b377e50a1.pdf
+  reuse_status: not_assessed
+  role: evidence_candidate
+  review_notes:
+  - The filename/catalogue label says convention, but the saved PDF first-page heading
+    reads CONTRAT DE CONSULTANT. Verify document identity, scope, and relationship
+    to the mining convention before interpreting clauses. This is an unresolved metadata
+    discrepancy; OCR and visual inspection do not verify legal status.
+- source_id: rc_search
+  family: resourcecontracts
+  title: TFM contract search
+  url: https://www.resourcecontracts.org/search/group?company_name=Tenke+Fungurume+Mining+SARL&lang=fr
+  reuse_status: not_assessed
+  role: discovery
+- source_id: rc_2023_mou
+  family: resourcecontracts
+  title: Gecamines CMOC TFM memorandum 2023
+  url: https://www.resourcecontracts.org/contract/ocds-591adf-8100191404/download/pdf
+  reuse_status: not_assessed
+  role: evidence_candidate
+- source_id: maus_catalogue
+  family: maus
+  title: Global-scale mining polygons Version 2
+  url: https://doi.pangaea.de/10.1594/PANGAEA.942325?format=html
+  reuse_status: not_assessed
+  role: discovery
+- source_id: landry_2025
+  family: landry
+  title: 'Chinese mining investment globally: Who, where, and how?'
+  url: https://www.sciencedirect.com/science/article/abs/pii/S0301420725003228
+  reuse_status: not_assessed
+  role: evidence_candidate
+- source_id: landry_2026
+  family: landry
+  title: Government-control study identified in blueprint
+  url: https://www.sciencedirect.com/science/article/abs/pii/S030142072600111X
+  reuse_status: not_assessed
+  role: evidence_candidate
+- source_id: aiddata_tfm_profile
+  family: aiddata
+  title: AidData TFM profile
+  url: https://docs.aiddata.org/reports/china-transition-minerals-2025/Tenke_Fungurume_Copper_Cobalt_Mine_Chinese_Financing_for_Transition_Minerals.pdf
+  reuse_status: not_assessed
+  role: evidence_candidate
+- source_id: archive_b486b8928e75e769c9b923b2
+  family: aiddata
+  title: AidData_CFTM_2_0_Methodology.pdf
+  role: discovery
+  local_path: ../../research/source-a-validated-2026-11-08/archive_documents/8831e1f00fa329695ef31c6f28460364cbbe26c08f9e3192806d420ac5720711.pdf
+  archive_member: AidData_CFTM_v2/AidData_CFTM_2_0_Methodology.pdf
+  archive_source_id: dataset_867bb43a76e0c95819a8130c
+  archive_sha256: 4eb3772227b877901d51859d6b154db5574bf73d6bb1fa70840d2c6a2d8d65fb
+  scope_note: Dataset documentation, not asset evidence; attribution and reuse require
+    review.
+- source_id: source_fecd26c31f0ea1c8cd38a3f1
+  url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1023/2026102301163.pdf
+  title: 2026 THIRD QUARTERLY FINANCIAL REPORT 10/23/2026 View
+  family: hkex
+  families:
+  - cmoc
+  - hkex
+  role: evidence_candidate
+  review_state: draft
+  source_verified: false
+  published_date: null
+  published_date_candidate: '2026-10-23'
+  publication_date_basis: unverified catalogue link label
+  discovered_from:
+  - source_id: cmoc_quarter_index
+    sha256: 1ef787f99d367924e9a5620aa7470b85c858bf82f60377baff3b403f8e69d58a
+    url: https://en.cmoc.com/html/InvestorMedia/Performance/Quarterly/
+    locator: HTML link 70
+    label: 2026 THIRD QUARTERLY FINANCIAL REPORT 10/23/2026 View
+    context: 2026 THIRD QUARTERLY FINANCIAL REPORT 10/23/2026 View 2026 FIRST QUARTERLY
+      FINANCIAL REPORT 04/24/2026 View 2025 THIRD QUARTERLY FINANCIAL REPORT 10/24/2025
+      View 2025 FIRST QUARTERLY FINANCIAL REPORT 04/25/2025 View 2024 THIRD QUARTERLY
+      FINANCIAL REPORT 10/28/2024 View 2024 FIRST QUARTERLY FINANCIAL REPORT 04/29/2024
+      View 2023 THIRD QUARTERLY FINANCIAL REPORT 10/27/2023 View 2023 FIRST QUARTERLY
+      FINANCIAL REPORT 04/28/2023 View 2022 THIRD QUARTERLY FINANCIAL REPORT 10/23/2022
+      View 2022 FIRST QUARTERLY FINANCIAL REPORT 04/29/2022 View
+  - source_id: hkex_catalogue
+    sha256: 2b2d74ff206b3b839bfc1f3fa141a841cf59e472ab7c46fe10ecc49c3ad1f10b
+    url: https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&market=SEHK&stockId=15095
+    locator: HTML link 8
+    label: 2026 THIRD QUARTERLY FINANCIAL REPORT
+    context: 'Release Time: 23/10/2026 19:01 Stock Code: 03993 Stock Short Name: CMOC
+      Document: Announcements and Notices - [Quarterly Results / Inside Information]
+      2026 THIRD QUARTERLY FINANCIAL REPORT ( 515KB )'
+  scope_note: Source lead only; identity, relevance, publication date and content
+    require human review.
+  discovery:
+    enabled: false
+- source_id: source_3b4d8640ed11b224b64ddad5
+  url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082600592.pdf
+  title: Interim Report 2026 08/26/2026 View
+  family: hkex
+  families:
+  - cmoc
+  - hkex
+  role: evidence_candidate
+  review_state: draft
+  source_verified: false
+  published_date: null
+  published_date_candidate: '2026-08-26'
+  publication_date_basis: unverified catalogue link label
+  discovered_from:
+  - source_id: cmoc_interim_index
+    sha256: 5fb72bd9f414aba973b75f348dbc0cc04e2988d9d2faca64dd51fed5d90634a8
+    url: https://en.cmoc.com/html/InvestorMedia/Performance/HalfYear/
+    locator: HTML link 70
+    label: Interim Report 2026 08/26/2026 View
+    context: Interim Report 2026 08/26/2026 View Investor Presentation - 2026 Interim
+      Results 08/20/2026 View Interim Report 2026 08/19/2026 View Investor Presentation
+      - 2025 Interim Results 01/31/2026 View Interim Report 2025 08/26/2025 View Interim
+      Report 2024 08/23/2024 View Interim Report 2023 08/25/2023 View Interim Report
+      2022 09/02/2022 View Interim Report 2021 09/29/2021 View Interim Report 2020
+      09/17/2020 View
+  - source_id: hkex_catalogue
+    sha256: 2b2d74ff206b3b839bfc1f3fa141a841cf59e472ab7c46fe10ecc49c3ad1f10b
+    url: https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&market=SEHK&stockId=15095
+    locator: HTML link 23
+    label: Interim Report 2026
+    context: 'Release Time: 26/08/2026 17:22 Stock Code: 03993 Stock Short Name: CMOC
+      Document: Financial Statements/ESG Information - [Interim/Half-Year Report]
+      Interim Report 2026 ( 26MB )'
+  scope_note: Source lead only; identity, relevance, publication date and content
+    require human review.
+  discovery:
+    enabled: false
+- source_id: source_9fb207ef183ec1490acb700b
+  url: https://en.cmoc.com/uploadfile/2026/0825/20260825041243286.pdf
+  title: Investor Presentation - 2026 Interim Results 08/20/2026 View
+  family: cmoc
+  families:
+  - cmoc
+  role: evidence_candidate
+  review_state: draft
+  source_verified: false
+  published_date: null
+  published_date_candidate: '2026-08-20'
+  publication_date_basis: unverified catalogue link label
+  discovered_from:
+  - source_id: cmoc_interim_index
+    sha256: 5fb72bd9f414aba973b75f348dbc0cc04e2988d9d2faca64dd51fed5d90634a8
+    url: https://en.cmoc.com/html/InvestorMedia/Performance/HalfYear/
+    locator: HTML link 71
+    label: Investor Presentation - 2026 Interim Results 08/20/2026 View
+    context: Interim Report 2026 08/26/2026 View Investor Presentation - 2026 Interim
+      Results 08/20/2026 View Interim Report 2026 08/19/2026 View Investor Presentation
+      - 2025 Interim Results 01/31/2026 View Interim Report 2025 08/26/2025 View Interim
+      Report 2024 08/23/2024 View Interim Report 2023 08/25/2023 View Interim Report
+      2022 09/02/2022 View Interim Report 2021 09/29/2021 View Interim Report 2020
+      09/17/2020 View
+  scope_note: Source lead only; identity, relevance, publication date and content
+    require human review.
+  discovery:
+    enabled: false
+- source_id: source_9e53120f9ad05530ef1027bf
+  url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0819/2026081901715.pdf
+  title: Interim Report 2026 08/19/2026 View
+  family: hkex
+  families:
+  - cmoc
+  - hkex
+  role: evidence_candidate
+  review_state: draft
+  source_verified: false
+  published_date: null
+  published_date_candidate: '2026-08-19'
+  publication_date_basis: unverified catalogue link label
+  discovered_from:
+  - source_id: cmoc_interim_index
+    sha256: 5fb72bd9f414aba973b75f348dbc0cc04e2988d9d2faca64dd51fed5d90634a8
+    url: https://en.cmoc.com/html/InvestorMedia/Performance/HalfYear/
+    locator: HTML link 72
+    label: Interim Report 2026 08/19/2026 View
+    context: Interim Report 2026 08/26/2026 View Investor Presentation - 2026 Interim
+      Results 08/20/2026 View Interim Report 2026 08/19/2026 View Investor Presentation
+      - 2025 Interim Results 01/31/2026 View Interim Report 2025 08/26/2025 View Interim
+      Report 2024 08/23/2024 View Interim Report 2023 08/25/2023 View Interim Report
+      2022 09/02/2022 View Interim Report 2021 09/29/2021 View Interim Report 2020
+      09/17/2020 View
+  - source_id: hkex_catalogue
+    sha256: 2b2d74ff206b3b839bfc1f3fa141a841cf59e472ab7c46fe10ecc49c3ad1f10b
+    url: https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&market=SEHK&stockId=15095
+    locator: HTML link 29
+    label: 'INTERIM RESULTS ANNOUNCEMENT
+
+      FOR THE SIX MONTHS ENDED 30 JUNE 2026'
+    context: 'Release Time: 19/08/2026 22:41 Stock Code: 03993 Stock Short Name: CMOC
+      Document: Announcements and Notices - [Interim Results / Dividend or Distribution
+      / Closure of Books or Change of Book Closure Period] INTERIM RESULTS ANNOUNCEMENT
+
+      FOR THE SIX MONTHS ENDED 30 JUNE 2026 ( 8MB )'
+  scope_note: Source lead only; identity, relevance, publication date and content
+    require human review.
+  discovery:
+    enabled: false
+- source_id: source_5a9942dd4c1c60c23d728b13
+  url: https://en.cmoc.com/uploadfile/attachment/CMOC2025EN2026040610001.pdf
+  title: Annual Report 2025 04/01/2026 View
+  family: cmoc
+  families:
+  - cmoc
+  role: evidence_candidate
+  review_state: draft
+  source_verified: false
+  published_date: null
+  published_date_candidate: '2026-04-01'
+  publication_date_basis: unverified catalogue link label
+  discovered_from:
+  - source_id: cmoc_annual_index
+    sha256: 9dd324a6b7a4f462feaf2d91751affc86f4f480161510dba9b3d2d292862f86f
+    url: https://en.cmoc.com/html/InvestorMedia/Performance/Annals/
+    locator: HTML link 70
+    label: Annual Report 2025 04/01/2026 View
+    context: Annual Report 2025 04/01/2026 View 2025 Annual Results Presentation 03/31/2026
+      View Annual Report 2024 04/24/2025 View Annual Report 2023 04/25/2024 View Annual
+      Report 2022 04/28/2023 View Annual Report 2021 04/29/2022 View Annual Report
+      2020 04/20/2021 View Annual Report 2019 04/23/2020 View Annual Report 2018 04/24/2019
+      View Annual Report 2017 04/20/2018 View
+  scope_note: Source lead only; identity, relevance, publication date and content
+    require human review.
+  discovery:
+    enabled: false
+- source_id: source_cc907c04f31562e42609a617
+  url: https://en.cmoc.com/uploadfile/attachment/2025Annual20260331209019313.pdf
+  title: 2025 Annual Results Presentation 03/31/2026 View
+  family: cmoc
+  families:
+  - cmoc
+  role: evidence_candidate
+  review_state: draft
+  source_verified: false
+  published_date: null
+  published_date_candidate: '2026-03-31'
+  publication_date_basis: unverified catalogue link label
+  discovered_from:
+  - source_id: cmoc_annual_index
+    sha256: 9dd324a6b7a4f462feaf2d91751affc86f4f480161510dba9b3d2d292862f86f
+    url: https://en.cmoc.com/html/InvestorMedia/Performance/Annals/
+    locator: HTML link 71
+    label: 2025 Annual Results Presentation 03/31/2026 View
+    context: Annual Report 2025 04/01/2026 View 2025 Annual Results Presentation 03/31/2026
+      View Annual Report 2024 04/24/2025 View Annual Report 2023 04/25/2024 View Annual
+      Report 2022 04/28/2023 View Annual Report 2021 04/29/2022 View Annual Report
+      2020 04/20/2021 View Annual Report 2019 04/23/2020 View Annual Report 2018 04/24/2019
+      View Annual Report 2017 04/20/2018 View
+  scope_note: Source lead only; identity, relevance, publication date and content
+    require human review.
+  discovery:
+    enabled: false
+- source_id: source_f723244c10fbdda14bf4ee1d
+  url: https://docs.aiddata.org/ad4/datasets/AidData_Chinese_Financing_for_Transition_Minerals_Version_2.0.zip
+  title: Download
+  family: aiddata
+  families:
+  - aiddata
+  role: evidence_candidate
+  review_state: draft
+  source_verified: false
+  published_date: null
+  published_date_candidate: null
+  publication_date_basis: unknown
+  discovered_from:
+  - source_id: aiddata_page
+    sha256: 06c27e71f2c5135eb854d3cb16a0e6ebab18168db7b970dc6cd4a210d987fbfe
+    url: https://www.aiddata.org/data/aiddatas-chinese-financing-for-transition-minerals-dataset-version-2-0
+    locator: HTML link 34
+    label: Download
+    context: 'China''s Investments in Critical Minerals AidData''s Chinese Financing
+      for Transition Minerals Dataset, Version 2.0 Download Summary This dataset tracks
+      $98 billion in Chinese official sector financial commitments for transition
+      mineral extraction and processing operations in 47 countries from 2000 to 2023.
+      Official Citation Walsh, K., Escobar, B., Zhang, S., Zimmerman, J., Vlasto,
+      L., Miao, S., Joshi, A., Bury, E., and Malik, A. A. 2026. Tracking China’s Transition
+      Mineral Financing: Methodology and Approach, Version 2.0 . Williamsburg, VA:
+      AidData at William & Mary. Date Published January 30, 2026'
+  scope_note: Source lead only; identity, relevance, publication date and content
+    require human review.
+  format_kind: dataset
+  discovery:
+    enabled: false
+- source_id: archive_32d28adcfe5fa665c6b44514
+  family: aiddata
+  title: AidData_CFTM_2_0_Methodology.pdf
+  role: discovery
+  local_path: ../../research/source-a-validated-2026-11-08/archive_documents/8831e1f00fa329695ef31c6f28460364cbbe26c08f9e3192806d420ac5720711.pdf
+  archive_member: AidData_CFTM_v2/AidData_CFTM_2_0_Methodology.pdf
+  archive_source_id: source_f723244c10fbdda14bf4ee1d
+  archive_sha256: 4eb3772227b877901d51859d6b154db5574bf73d6bb1fa70840d2c6a2d8d65fb
+  scope_note: Dataset documentation, not asset evidence; attribution and reuse require
+    review.
+- source_id: source_8adb91d0ea8a4650e73a927e
+  url: https://africamining.chinaglobalsouth.com/projects/tenke-fungurume-mining
+  title: Tenke Fungurume Mining In 1997 the mine was held by Lundin Holdings Ltd.
+    In 2004, Lundin Holdings Ltd partnered with Broken Hill Proprietary Company Limited
+    (BHP) and the American mining giant Phelps Dodge Corporation. In 2007, Freeport-McMoRan
+    replaced Phelps Dodge Corporation in the Tenke Fungurume Mining (TFM) partnership.
+    From 2007 onwards, the company's shareholding structure comprised Freeport-McMoRan
+    (56%), Lundin Holdings (24%) and Gécamines (20%). In 2018, China Molybdenum Company
+    Ltd a
+  family: cgsp
+  families:
+  - cgsp
+  role: discovery
+  review_state: draft
+  source_verified: false
+  published_date: null
+  published_date_candidate: null
+  publication_date_basis: unknown
+  discovered_from:
+  - source_id: cgsp_projects
+    sha256: 5660b992f7f11fca8e455d94a70205039f58eb95ad8d5a7b469a5b98e518d73d
+    url: https://africamining.chinaglobalsouth.com/projects
+    locator: HTML link 24
+    label: 'Tenke Fungurume Mining In 1997 the mine was held by Lundin Holdings Ltd.
+      In 2004, Lundin Holdings Ltd partnered with Broken Hill Proprietary Company
+      Limited (BHP) and the American mining giant Phelps Dodge Corporation. In 2007,
+      Freeport-McMoRan replaced Phelps Dodge Corporation in the Tenke Fungurume Mining
+      (TFM) partnership. From 2007 onwards, the company''s shareholding structure
+      comprised Freeport-McMoRan (56%), Lundin Holdings (24%) and Gécamines (20%).
+      In 2018, China Molybdenum Company Ltd acquired Lundin Holdings'' shares, becoming
+      the majority shareholder with 80%, while Gécamines retained a 20% stake. Cobalt,
+      Copper DRC Started: 2007 Status: Active'
+    context: 'Tenke Fungurume Mining In 1997 the mine was held by Lundin Holdings
+      Ltd. In 2004, Lundin Holdings Ltd partnered with Broken Hill Proprietary Company
+      Limited (BHP) and the American mining giant Phelps Dodge Corporation. In 2007,
+      Freeport-McMoRan replaced Phelps Dodge Corporation in the Tenke Fungurume Mining
+      (TFM) partnership. From 2007 onwards, the company''s shareholding structure
+      comprised Freeport-McMoRan (56%), Lundin Holdings (24%) and Gécamines (20%).
+      In 2018, China Molybdenum Company Ltd acquired Lundin Holdings'' shares, becoming
+      the majority shareholder with 80%, while Gécamines retained a 20% stake. Cobalt,
+      Copper DRC Started: 2007 Status: Active'
+  scope_note: Source lead only; identity, relevance, publication date and content
+    require human review.
+  discovery:
+    enabled: false
+places: []

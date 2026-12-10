@@ -1,0 +1,12 @@
+Manual research record (not an automated capture)
+
+The Goiás SEMAD licensing portal states that it is for human use and does not permit
+automated query tools. This record copies the values that Zhe Chen recorded by hand in
+Zhe_NB_Cmoc_brasil.xlsx (claim CLM_BR_02, checked 2026-10-18). Re-verify in a browser by hand.
+
+Portal: Portal de Licenciamento Ambiental — Fazenda Morro Agudo / Mina Boa Vista
+Holder: CMOC Brasil Mineração, Indústria e Participações Ltda.
+CNPJ: 26.108.898/0006-14
+Issued: 2025-06-18
+Valid to: 2030-03-21
+Activity: niobium/titanium extraction at Mina Boa Vista

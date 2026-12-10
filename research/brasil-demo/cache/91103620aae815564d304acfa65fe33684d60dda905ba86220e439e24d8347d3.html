@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Entrepôt des données du secteur minier de la République Démocratique du Congo. Une innovation apportée par le Gouvernement de la RDC à travers le Ministère des Mines dans le regroupement de toute information du secteur des mines">
+        <meta name="author" content="CTCPM">
+        
+        <title>		Mining-Data warehouse
+-Contrats miniers-CONVENTION TENKE FUNGURUME  MINING SA &quot;TFM&quot;
+</title>
+        <link rel="icon" href="/images/logo.jpeg">
+
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-MTVGS1QEKS"></script>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-MTVGS1QEKS');
+        </script>
+
+        	 
+        
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+	<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css" integrity="sha512-MQXduO8IQnJVq1qmySpN87QQkiR1bZHtorbJBD0tzy7/0U9+YIC93QWHeGTEoojMVHWWNkoCp8V6OzVSYrX0oQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+	<link href="/css/choices/choices.min.css" rel="stylesheet" />
+	<link href="/css/index.css" rel="stylesheet" />
+    </head>
+
+    <body>
+        <div id='root'>
+            <div id="loader"></div>
+            	
+				
+	
+
+<header class="fixed-top">
+	<nav class="navbar navbar-mine py-2">
+		<div class="container d-flex align-items-center justify-content-between">
+			<a class="navbar-brand d-flex align-items-center gap-2 mb-0" href="/">
+				<img src="/images/ctcpm.png" alt="CTCPM - Ministère des Mines" style='height: 50px;'/>
+			</a>
+
+			<div class="d-flex align-items-center gap-2">
+				<form method="POST" action="/home/operateur/search/all">
+					<div class="search-wrapper d-none d-md-flex">
+						<svg class="search-icon" width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" strokewidth="2" strokelinecap="round" strokelinejoin="round">
+							<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+						</svg>
+						<input class="search-input" type="search" placeholder="Rechercher..." name="data" aria-label="Rechercher"/>
+						<kbd class="search-kbd">⌘K</kbd>
+					</div>
+				</form>
+
+									<a href="/login" class="btn btn-sm btn-user">Connexion</a>
+				
+
+				<button class="navbar-toggler border-0 d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#menuBar" aria-controls="menuBar" aria-expanded="false" aria-label="Menu">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+			</div>
+		</div>
+		<div class="d-flex justify-content-center w-100 py-2" style='background: var(--dark-card); borderTop: 1px solid rgba(255,255,255,0.05);'>
+			<span class="text-center w-100 d-block" style="font-size: 0.95rem; letterSpacing: 0.08em; color: #000; font-weight: 600; text-transform: uppercase;">
+									Bienvenue dans l'entrepôt des données du secteur minier de la République Démocratique du Congo
+							</span>
+		</div>
+	</nav>
+
+	<nav class="navbar navbar-expand-lg navbar-mine-menu py-0">
+		<div class="container-fluid px-2">
+			<div class="collapse navbar-collapse" id="menuBar">
+				<ul class="navbar-nav mx-auto flex-wrap justify-content-center w-100 gap-1" style='font-size: 0.9rem;'>
+
+					<li class="nav-item">
+						<a class="nav-link " href="/">
+							Accueil
+						</a>
+					</li>
+
+					<li class="nav-item dropdown">
+						<a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown">Registre des opérateurs</a>
+						<ul class="dropdown-menu dropdown-menu-dark-mine">
+							<li>
+								<a class="dropdown-item" href="/operateur/all">Tous les opérateurs</a>
+							</li>
+															<li><hr class="dropdown-divider"/></li>
+								<li>
+									<a class="dropdown-item" href="/operateur/categorie/1">
+										Titulaires des droits miniers
+									</a>
+								</li>
+															<li><hr class="dropdown-divider"/></li>
+								<li>
+									<a class="dropdown-item" href="/operateur/categorie/2">
+										Titulaires des produits des carrières
+									</a>
+								</li>
+															<li><hr class="dropdown-divider"/></li>
+								<li>
+									<a class="dropdown-item" href="/operateur/categorie/3">
+										Entités de traitement
+									</a>
+								</li>
+															<li><hr class="dropdown-divider"/></li>
+								<li>
+									<a class="dropdown-item" href="/operateur/categorie/4">
+										Coopératives minières
+									</a>
+								</li>
+															<li><hr class="dropdown-divider"/></li>
+								<li>
+									<a class="dropdown-item" href="/operateur/categorie/5">
+										Coopératives des produits des carrières
+									</a>
+								</li>
+															<li><hr class="dropdown-divider"/></li>
+								<li>
+									<a class="dropdown-item" href="/operateur/categorie/6">
+										Comptoirs
+									</a>
+								</li>
+															<li><hr class="dropdown-divider"/></li>
+								<li>
+									<a class="dropdown-item" href="/operateur/categorie/7">
+										Bureaux d&#039;Etudes Environnementales
+									</a>
+								</li>
+															<li><hr class="dropdown-divider"/></li>
+								<li>
+									<a class="dropdown-item" href="/operateur/categorie/8">
+										Laboratoires
+									</a>
+								</li>
+															<li><hr class="dropdown-divider"/></li>
+								<li>
+									<a class="dropdown-item" href="/operateur/categorie/9">
+										Détenteurs des produits explosifs
+									</a>
+								</li>
+															<li><hr class="dropdown-divider"/></li>
+								<li>
+									<a class="dropdown-item" href="/operateur/categorie/10">
+										Sous-traitants
+									</a>
+								</li>
+															<li><hr class="dropdown-divider"/></li>
+								<li>
+									<a class="dropdown-item" href="/operateur/categorie/12">
+										Bureaux d&#039;Etudes Géologiques
+									</a>
+								</li>
+															<li><hr class="dropdown-divider"/></li>
+								<li>
+									<a class="dropdown-item" href="/operateur/categorie/16">
+										Prestataires des services
+									</a>
+								</li>
+														<li><hr class="dropdown-divider"/></li>
+							<li>
+								<a class="dropdown-item" href="/operateur/mandataire">Mandataires en mines</a>
+							</li>
+						</ul>
+					</li>
+
+					<li class="nav-item dropdown">
+						<a class="nav-link dropdown-toggle active-link" href="#" role="button" data-bs-toggle="dropdown">Contrats miniers</a>
+						<ul class="dropdown-menu dropdown-menu-dark-mine">
+							<li>
+								<a class="dropdown-item" href="/cadre/juridique/contrat/principaltous/contrant/tc">Liste de tous les contrats miniers</a>
+							</li>
+							<li><hr class="dropdown-divider"/></li>
+							<li>
+								<a class="dropdown-item" href="/cadre/juridique/contrat/principal/contrat/base/fc">Les contrats de base</a>
+							</li>
+							<li><hr class="dropdown-divider"/></li>
+							<li>
+								<a class="dropdown-item" href="/cadre/juridique/contrat/relatif/contrat/avenant/annexe/aa">Les avenants et annexes</a>
+							</li>
+							<li><hr class="dropdown-divider"/></li>
+							<li>
+								<a class="dropdown-item" href="/cadre/juridique/contrat/principal/statistique/statc">Les statistiques des contrats</a>
+							</li>
+							<li><hr class="dropdown-divider"/></li>
+							<li class="dropend">
+								<a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown">Partenariat</a>
+								<ul class="dropdown-menu dropdown-menu-dark-mine">
+									<li>
+										<a class="dropdown-item" href="/actionnariat/actionnaire/part">Actionnaires</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/actionnariat/investisseur/part">Investisseurs</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/operateur/part/etat/entreprise/publique">Parts de l'Etat dans les entreprises</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/cadre/juridique/contrat/principal/partenariat/45">Partenariats RDC-CHINE</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/cadre/juridique/contrat/principal/partenariat/0">Partenariats RDC-UE</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/cadre/juridique/contrat/principal/partenariat/231">Partenariats RDC-USA</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/cadre/juridique/contrat/principal/partenariat/39">Partenariats RDC-CANADA</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/cadre/juridique/contrat/principal/partenariat/201">Partenariats RDC-RSA</a>
+									</li>
+								</ul>
+							</li>
+							<li><hr class="dropdown-divider"/></li>
+							<li>
+								<a class="dropdown-item" href="/proprietaire/effectif">Propriétaires effectifs</a>
+							</li>
+						</ul>
+					</li>
+
+					<li class="nav-item dropdown">
+						<a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown">Actifs miniers</a>
+						<ul class="dropdown-menu dropdown-menu-dark-mine">
+							<li>
+								<a class="dropdown-item" href="/activite/titre/minier">Liste des titres miniers et des carrières</a>
+							</li>
+							<li><hr class="dropdown-divider"/></li>
+							<li class="dropend">
+								<a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown">Opérations sur les titres</a>
+								<ul class="dropdown-menu dropdown-menu-dark-mine">
+									<li>
+										<a class="dropdown-item" href="/actif/minier/amodiation">Amodiations</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/activite/cession">Cessions</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/activite/option">Options</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/emine/activite/transformation">Transformations</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/emine/activite/transfert">Transferts</a>
+									</li>
+								</ul>
+							</li>
+							<li><hr class="dropdown-divider"/></li>
+							<li>
+								<a class="dropdown-item" href="/emine/activite/projet/tproj">Liste des projets miniers</a>
+							</li>
+							<li><hr class="dropdown-divider"/></li>
+							<li>
+								<a class="dropdown-item" href="/activite/zea/zea">Liste des ZEA</a>
+							</li>
+							<li><hr class="dropdown-divider"/></li>
+							<li>
+								<a class="dropdown-item" href="/activite/mine/mine">Liste des mines</a>
+							</li>
+							<li><hr class="dropdown-divider"/></li>
+							<li class="dropend">
+								<a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown">Liste des réserves</a>
+								<ul class="dropdown-menu dropdown-menu-dark-mine">
+									<li>
+										<a class="dropdown-item" href="/activite/reserve/prouvee">Prouvées</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/activite/reserve/probable">Probables</a>
+									</li>
+								</ul>
+							</li>
+
+							<li><hr class="dropdown-divider"/></li>
+							<li class="dropend">
+								<a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown">Liste des ressources</a>
+								<ul class="dropdown-menu dropdown-menu-dark-mine">
+									<li>
+										<a class="dropdown-item" href="/activite/ressource/indiquee">Indiquées</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/activite/ressource/inferee">Inférées</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/activite/ressource/mesuree">Mesurées</a>
+									</li>
+								</ul>
+							</li>
+						</ul>
+					</li>
+
+					<li class="nav-item">
+						<a class="nav-link " href="/cadre/juridique/arrete">Arrêtés</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link " href="/exportation/statistique">Statistiques</a>
+					</li>
+
+					<li class="nav-item dropdown">
+						<a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown">Obligations des entreprises</a>
+						<ul class="dropdown-menu dropdown-menu-dark-mine">
+							<li class="dropend">
+								<a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown">Environnementales</a>
+								<ul class="dropdown-menu dropdown-menu-dark-mine">
+									<li>
+										<a class="dropdown-item" href="/etude/impact/environemental">Synthèses EIES</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/plan/environnemental">Rapports environnementaux</a>
+									</li>
+								</ul>
+							</li>
+							<li><hr class="dropdown-divider"/></li>
+							<li class="dropend">
+								<a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown">La dotation de 0,3% du CA</a>
+								<ul class="dropdown-menu dropdown-menu-dark-mine">
+									<li>
+										<a class="dropdown-item" href="/operateur/dot?annee=2026">Liste des DOTS</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/obligation/projet/dotation">Les projets des DOTS</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/obligation/information/financiere/statistique">Volume total de la DOT</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/emine/operateur/employe/projet/dot/statistique">Emplois créés par les DOTS</a>
+									</li>
+								</ul>
+							</li>
+
+							<li><hr class="dropdown-divider"/></li>
+							<li class="dropend">
+								<a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown">Les cahiers des charges</a>
+								<ul class="dropdown-menu dropdown-menu-dark-mine">
+									<li>
+										<a class="dropdown-item" href="/obligation/cahier/de/charge">Liste des cahiers des charges</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/obligation/projet/cahier/de/charge">Les projets des cahiers des charges</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/obligation/cahier/de/charge/volume/total">Le volume total</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/emine/operateur/employe/projet/cahier/de/charge/statistique">Emplois créés par les cahiers des charges</a>
+									</li>
+								</ul>
+							</li>
+							<li><hr class="dropdown-divider"/></li>
+							<li class="dropend">
+								<a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown">La redevance minière</a>
+								<ul class="dropdown-menu dropdown-menu-dark-mine">
+									<li>
+										<a class="dropdown-item" href="/obligation/redevance">La redevance minière</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/oblicgation/autres/etd">ETD principales</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/emine/autres/etd-secondaire">ETD secondaires</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/obligation/projet/etd">Les projets des ETDs</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/emine/operateur/projet/fomin">Les projets de Fomin</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/obligation/redevance/statistique">La redevance versée aux ETDs</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/emine/autres/employe/projet/etd/statistique">Emplois créés par les ETDs</a>
+									</li>
+								</ul>
+							</li>
+						</ul>
+					</li>
+
+					<li class="nav-item">
+						<a class="nav-link " href="/quota/exportation">Exportations du cobalt</a>
+					</li>
+
+					<li class="nav-item dropdown">
+						<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Plus</a>
+						<ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark-mine">
+							<li>
+								<a class="dropdown-item " href="#">Traçabilité</a>
+							</li>
+							<li><hr class="dropdown-divider"/></li>
+							<li>
+								<a class="dropdown-item " href="/emine/operateur/information/emploi/stat/page">Emplois créés</a>
+							</li>
+							<li><hr class="dropdown-divider"/></li>
+							<li>
+								<a class="dropdown-item " href="/cours/moyens/des/metaux/">Prix des métaux</a>
+							</li>
+							<li><hr class="dropdown-divider"/></li>
+							<li class="dropstart-mine">
+								<a class="dropdown-item dropdown-toggle " href="#" data-bs-toggle="dropdown">
+									Législation minière
+								</a>
+
+								<ul class="dropdown-menu dropdown-menu-dark-mine">
+									<li>
+										<a class="dropdown-item" href="/cadre/juridique/legislation/Codes%20miniers">Codes miniers</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/cadre/juridique/legislation/R%C3%A9glements%20miniers">Règlements miniers</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/cadre/juridique/legislation/Ordonnances">Ordonnances</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/cadre/juridique/legislation/D%C3%A9crets">Décrets</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/cadre/juridique/legislation/Notes%20Circulaires">Notes circulaires</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li> 
+									<li>
+										<a class="dropdown-item" href="/cadre/juridique/legislation/Protocols%20d%27accord">Protocoles d'accord</a>
+									</li> 
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/cadre/juridique/legislation/D%C3%A9cisions">Décisions</a>
+									</li> 
+									<li><hr class="dropdown-divider"/></li> 
+									<li>
+										<a class="dropdown-item" href="/cadre/juridique/legislation/Rapports">Rapports</a>
+									</li> 
+								</ul>
+							</li>
+							
+							
+							<li><hr class="dropdown-divider"/></li>
+							<li class="dropstart-mine">
+								<a class="dropdown-item dropdown-toggle " href="#">Partenariat</a>
+								<ul class="dropdown-menu dropdown-menu-dark-mine">
+									<li><a class="dropdown-item" href="/partenariat/ptf">Partenaires Techniques et Financiers</a></li>
+									<li><hr class="dropdown-divider"/></li>
+									<li><a class="dropdown-item" href="/partenariat/accord">Accords Internationaux</a></li>
+									<li><hr class="dropdown-divider"/></li>
+									<li><a class="dropdown-item" href="/partenariat/projet/p/t/f">Projets financés par les PTF</a></li>
+								</ul>
+							</li>
+							<li><hr class="dropdown-divider"/></li>
+							<li class="dropstart-mine">
+								<a class="dropdown-item dropdown-toggle " href="#">Gisements</a>
+								<ul class="dropdown-menu dropdown-menu-dark-mine">
+									<li><a class="dropdown-item" href="/gisement">Liste de gisements</a></li>
+									<li><hr class="dropdown-divider"/></li>
+									<li><a class="dropdown-item" href="/gisement/statistiques">Les statistiques des gisements</a></li>
+								</ul>
+							</li>
+							<li><hr class="dropdown-divider"/></li>
+							<li class="dropstart-mine">
+								<a class="dropdown-item dropdown-toggle " href="#" data-bs-toggle="dropdown">Analyses</a>
+								<ul class="dropdown-menu dropdown-menu-dark-mine">
+									<li class="dropstart-mine">
+										<a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown">Revenu du secteur des mines</a>
+										<ul class="dropdown-menu dropdown-menu-dark-mine">
+											<li>
+												<a class="dropdown-item" href="/obligation/taxe/analyse">Taxes minières</a>
+											</li>
+											<li><hr class="dropdown-divider"/></li>
+											<li>
+												<a class="dropdown-item" href="/obligation/paiement/impot">Impôts</a>
+											</li>
+											<li><hr class="dropdown-divider"/></li>
+											<li>
+												<a class="dropdown-item" href="/obligation/paiement/droit">Droits</a>
+											</li>
+											<li><hr class="dropdown-divider"/></li>
+											<li>
+												<a class="dropdown-item" href="/obligation/redevance/analyse">Redevances minières</a>
+											</li>
+										</ul>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li>
+										<a class="dropdown-item" href="/emine/autres/contribution/analyse">La contribution du secteur minier</a>
+									</li>
+									<li><hr class="dropdown-divider"/></li>
+									<li class="dropstart-mine">
+										<a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown">Les besoins des opérateurs</a>
+										<ul class="dropdown-menu dropdown-menu-dark-mine">
+											<li>
+												<a class="dropdown-item" href="/emine/autres/besoin/energetique/analyse">Besoins énergétiques</a>
+											</li>
+											<li><hr class="dropdown-divider"/></li>
+											<li>
+												<a class="dropdown-item" href="/emine/autres/besoin/intrant/analyse">Besoins en intrant</a>
+											</li>
+										</ul>
+									</li>
+																	</ul>
+							</li>
+						</ul>
+					</li>
+
+				</ul>
+			</div>
+		</div>
+	</nav>
+	 <div class="mineral-ticker-wrap d-flex align-items-stretch">
+      <div
+        class="d-flex align-items-center flex-shrink-0"
+        style="
+          padding-left: 2;
+          padding-right: 16px;
+          z-index: 3;
+          position: relative;
+          background: linear-gradient(90deg, #0d1b3e 0%, #17418a 100%);
+        "
+      >
+        <h6
+          class="mb-0"
+          style="
+            font-family: var(--font-display);
+            font-weight: 700px;
+            font-size: 0.72rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            white-space: nowrap;
+          "
+        >
+          COURS MOYENS MENSUELS DES MÉTAUX
+        </h6>
+      </div>
+		<div class="mineral-ticker-track-wrapper flex-fill">
+			<div class="mineral-ticker-track">
+															<div class="mineral-ticker-item">
+							<span class="mineral-ticker-icon">
+															🟫
+														</span>
+							<span class="mineral-ticker-name">Cathode de cuivre</span>
+							<span class="mineral-ticker-price">12498.35
+								<small>USD/t</small>
+							</span>
+
+							
+															
+																																
+							<span class='mineral-ticker-change down'>
+								▼
+																5.67%
+							</span>
+							<span class="mineral-ticker-meta">LME</span>
+							<span class="mineral-ticker-meta">%</span>
+							<span class="mineral-ticker-sale">LME Daly Official</span>
+						</div>
+																				<div class="mineral-ticker-item">
+							<span class="mineral-ticker-icon">
+															🔵
+														</span>
+							<span class="mineral-ticker-name">Cobalt métal</span>
+							<span class="mineral-ticker-price">55603.75
+								<small>USD/t</small>
+							</span>
+
+							
+															
+																																
+							<span class='mineral-ticker-change down'>
+								▼
+																7.82%
+							</span>
+							<span class="mineral-ticker-meta">LME</span>
+							<span class="mineral-ticker-meta">%</span>
+							<span class="mineral-ticker-sale">LME</span>
+						</div>
+																				<div class="mineral-ticker-item">
+							<span class="mineral-ticker-icon">
+															📱
+														</span>
+							<span class="mineral-ticker-name">Tantal métal</span>
+							<span class="mineral-ticker-price">849.62
+								<small>USD/t</small>
+							</span>
+
+							
+															
+																																
+							<span class='mineral-ticker-change down'>
+								▼
+																171.06%
+							</span>
+							<span class="mineral-ticker-meta">Asian Métal</span>
+							<span class="mineral-ticker-meta">99.95%</span>
+							<span class="mineral-ticker-sale">FOB USA USD/Kg</span>
+						</div>
+																				<div class="mineral-ticker-item">
+							<span class="mineral-ticker-icon">
+															⚪
+														</span>
+							<span class="mineral-ticker-name">Nickel LME USD</span>
+							<span class="mineral-ticker-price">16760.38
+								<small>USD/Kg</small>
+							</span>
+
+							
+															
+																																
+							<span class='mineral-ticker-change down'>
+								▼
+																12.61%
+							</span>
+							<span class="mineral-ticker-meta">LME</span>
+							<span class="mineral-ticker-meta">%</span>
+							<span class="mineral-ticker-sale">USD/Tonne</span>
+						</div>
+																				<div class="mineral-ticker-item">
+							<span class="mineral-ticker-icon">
+															🥣
+														</span>
+							<span class="mineral-ticker-name">Aluminium</span>
+							<span class="mineral-ticker-price">3249.25
+								<small>USD/t</small>
+							</span>
+
+							
+															
+																																
+							<span class='mineral-ticker-change down'>
+								▼
+																12.99%
+							</span>
+							<span class="mineral-ticker-meta">LME</span>
+							<span class="mineral-ticker-meta">%</span>
+							<span class="mineral-ticker-sale">Cash LME</span>
+						</div>
+																				<div class="mineral-ticker-item">
+							<span class="mineral-ticker-icon">
+															⚓
+														</span>
+							<span class="mineral-ticker-name">Plomb</span>
+							<span class="mineral-ticker-price">1854.41
+								<small>USD/t</small>
+							</span>
+
+							
+															
+																																
+							<span class='mineral-ticker-change up'>
+								▲								4.49%
+							</span>
+							<span class="mineral-ticker-meta">LME</span>
+							<span class="mineral-ticker-meta">%</span>
+							<span class="mineral-ticker-sale">LME</span>
+						</div>
+																				<div class="mineral-ticker-item">
+							<span class="mineral-ticker-icon">
+															🥄
+														</span>
+							<span class="mineral-ticker-name">Etain métal</span>
+							<span class="mineral-ticker-price">55633.13
+								<small>USD/t</small>
+							</span>
+
+							
+															
+																																
+							<span class='mineral-ticker-change down'>
+								▼
+																17.14%
+							</span>
+							<span class="mineral-ticker-meta">LME</span>
+							<span class="mineral-ticker-meta">%</span>
+							<span class="mineral-ticker-sale">LME</span>
+						</div>
+																				<div class="mineral-ticker-item">
+							<span class="mineral-ticker-icon">
+															🔩
+														</span>
+							<span class="mineral-ticker-name">Zinc</span>
+							<span class="mineral-ticker-price">3874.48
+								<small>USD/t</small>
+							</span>
+
+							
+															
+																																
+							<span class='mineral-ticker-change down'>
+								▼
+																21.56%
+							</span>
+							<span class="mineral-ticker-meta">LME</span>
+							<span class="mineral-ticker-meta">%</span>
+							<span class="mineral-ticker-sale">LME</span>
+						</div>
+																				<div class="mineral-ticker-item">
+							<span class="mineral-ticker-icon">
+															🧪
+														</span>
+							<span class="mineral-ticker-name">Cadmium</span>
+							<span class="mineral-ticker-price">170
+								<small>USD/Kg</small>
+							</span>
+
+							
+															
+																																
+							<span class='mineral-ticker-change down'>
+								▼
+																7.94%
+							</span>
+							<span class="mineral-ticker-meta">European Free Market</span>
+							<span class="mineral-ticker-meta">99.95%</span>
+							<span class="mineral-ticker-sale">MB Free Market</span>
+						</div>
+																				<div class="mineral-ticker-item">
+							<span class="mineral-ticker-icon">
+															⚡
+														</span>
+							<span class="mineral-ticker-name">Germanium Metal</span>
+							<span class="mineral-ticker-price">11375
+								<small>USD/Kg</small>
+							</span>
+
+							
+															
+																																
+							<span class='mineral-ticker-change down'>
+								▼
+																83.84%
+							</span>
+							<span class="mineral-ticker-meta">Rotterdam $/kg (USD)</span>
+							<span class="mineral-ticker-meta">%</span>
+							<span class="mineral-ticker-sale">Métal Rotterdam</span>
+						</div>
+																				<div class="mineral-ticker-item">
+							<span class="mineral-ticker-icon">
+															⚙️
+														</span>
+							<span class="mineral-ticker-name">Manganèse electrolytique</span>
+							<span class="mineral-ticker-price">2772.5
+								<small>USD/t</small>
+							</span>
+
+							
+															
+																																
+							<span class='mineral-ticker-change down'>
+								▼
+																13.72%
+							</span>
+							<span class="mineral-ticker-meta">European Free Market</span>
+							<span class="mineral-ticker-meta">99.7%</span>
+							<span class="mineral-ticker-sale">MB Free Market</span>
+						</div>
+																				<div class="mineral-ticker-item">
+							<span class="mineral-ticker-icon">
+															🛠️
+														</span>
+							<span class="mineral-ticker-name">Tantale Métal</span>
+							<span class="mineral-ticker-price">753.33
+								<small>USD/Kg</small>
+							</span>
+
+							
+							
+							<span class='mineral-ticker-change up'>
+								▲								0%
+							</span>
+							<span class="mineral-ticker-meta">Asian Métal</span>
+							<span class="mineral-ticker-meta">99.95%</span>
+							<span class="mineral-ticker-sale">FOB China USD/Kg</span>
+						</div>
+																				<div class="mineral-ticker-item">
+							<span class="mineral-ticker-icon">
+															⚗️
+														</span>
+							<span class="mineral-ticker-name">Niobium Pentoxide</span>
+							<span class="mineral-ticker-price">55.13
+								<small>USD/Kg</small>
+							</span>
+
+							
+															
+																																
+							<span class='mineral-ticker-change down'>
+								▼
+																3.34%
+							</span>
+							<span class="mineral-ticker-meta">Asian Métal</span>
+							<span class="mineral-ticker-meta">99.5%</span>
+							<span class="mineral-ticker-sale">FOB China USD/Kg</span>
+						</div>
+																				<div class="mineral-ticker-item">
+							<span class="mineral-ticker-icon">
+															⏸️
+														</span>
+							<span class="mineral-ticker-name">Tungsten Bar W-4</span>
+							<span class="mineral-ticker-price">199.05
+								<small>USD/Kg</small>
+							</span>
+
+							
+															
+																																
+							<span class='mineral-ticker-change down'>
+								▼
+																385.85%
+							</span>
+							<span class="mineral-ticker-meta">Asian Métal</span>
+							<span class="mineral-ticker-meta">99.99%</span>
+							<span class="mineral-ticker-sale">FOB China USD/Kg</span>
+						</div>
+																				<div class="mineral-ticker-item">
+							<span class="mineral-ticker-icon">
+															⛰️
+														</span>
+							<span class="mineral-ticker-name">Wolframite WO3</span>
+							<span class="mineral-ticker-price">2019.17
+								<small>USD/Kg</small>
+							</span>
+
+							
+							
+							<span class='mineral-ticker-change up'>
+								▲								0%
+							</span>
+							<span class="mineral-ticker-meta">Asian Métal</span>
+							<span class="mineral-ticker-meta">50%</span>
+							<span class="mineral-ticker-sale">FOB Afrca USD/MTU</span>
+						</div>
+																				<div class="mineral-ticker-item">
+							<span class="mineral-ticker-icon">
+															🥇
+														</span>
+							<span class="mineral-ticker-name">Or</span>
+							<span class="mineral-ticker-price">4390.55
+								<small>USD/Kg</small>
+							</span>
+
+							
+							
+							<span class='mineral-ticker-change up'>
+								▲								0%
+							</span>
+							<span class="mineral-ticker-meta">LME</span>
+							<span class="mineral-ticker-meta">%</span>
+							<span class="mineral-ticker-sale">London afternoon USD/Troy Oz</span>
+						</div>
+																				<div class="mineral-ticker-item">
+							<span class="mineral-ticker-icon">
+															🟫
+														</span>
+							<span class="mineral-ticker-name">Cuivre LME Daily Official USD</span>
+							<span class="mineral-ticker-price">14352.45
+								<small>USD/t</small>
+							</span>
+
+							
+															
+																																
+							<span class='mineral-ticker-change down'>
+								▼
+																60.62%
+							</span>
+							<span class="mineral-ticker-meta">LME</span>
+							<span class="mineral-ticker-meta">%</span>
+							<span class="mineral-ticker-sale">Cash Official</span>
+						</div>
+																				<div class="mineral-ticker-item">
+							<span class="mineral-ticker-icon">
+															🪵
+														</span>
+							<span class="mineral-ticker-name">Concentré de Manganèse</span>
+							<span class="mineral-ticker-price">50
+								<small>USD/Autre</small>
+							</span>
+
+							
+															
+																																
+							<span class='mineral-ticker-change up'>
+								▲								0%
+							</span>
+							<span class="mineral-ticker-meta">LME</span>
+							<span class="mineral-ticker-meta">45%</span>
+							<span class="mineral-ticker-sale">Cash Official</span>
+						</div>
+																				<div class="mineral-ticker-item">
+							<span class="mineral-ticker-icon">
+															🧱
+														</span>
+							<span class="mineral-ticker-name">Indium Ingots</span>
+							<span class="mineral-ticker-price">878.13
+								<small>USD/Kg</small>
+							</span>
+
+							
+															
+																																
+							<span class='mineral-ticker-change down'>
+								▼
+																124.99%
+							</span>
+							<span class="mineral-ticker-meta">European Free Market</span>
+							<span class="mineral-ticker-meta">%</span>
+							<span class="mineral-ticker-sale">MB Free Market</span>
+						</div>
+																				<div class="mineral-ticker-item">
+							<span class="mineral-ticker-icon">
+															🥈
+														</span>
+							<span class="mineral-ticker-name">Argent</span>
+							<span class="mineral-ticker-price">7286.87
+								<small>USD/Kg</small>
+							</span>
+
+							
+							
+							<span class='mineral-ticker-change up'>
+								▲								0%
+							</span>
+							<span class="mineral-ticker-meta">LME</span>
+							<span class="mineral-ticker-meta">%</span>
+							<span class="mineral-ticker-sale">LBMA Cent</span>
+						</div>
+																				<div class="mineral-ticker-item">
+							<span class="mineral-ticker-icon">
+															🪙
+														</span>
+							<span class="mineral-ticker-name">Platinum</span>
+							<span class="mineral-ticker-price">2003.13
+								<small>USD/Kg</small>
+							</span>
+
+							
+							
+							<span class='mineral-ticker-change up'>
+								▲								0%
+							</span>
+							<span class="mineral-ticker-meta">LME</span>
+							<span class="mineral-ticker-meta">%</span>
+							<span class="mineral-ticker-sale">London afternoon USD/Troy Oz</span>
+						</div>
+																				<div class="mineral-ticker-item">
+							<span class="mineral-ticker-icon">
+															💎
+														</span>
+							<span class="mineral-ticker-name">Rhodium</span>
+							<span class="mineral-ticker-price">9841.52
+								<small>USD/Autre</small>
+							</span>
+
+							
+							
+							<span class='mineral-ticker-change up'>
+								▲								0%
+							</span>
+							<span class="mineral-ticker-meta">LME</span>
+							<span class="mineral-ticker-meta">99.9%</span>
+							<span class="mineral-ticker-sale">London afternoon USD/Troy Oz</span>
+						</div>
+												</div>
+		</div>
+
+	<div
+        class="d-flex align-items-center gap-2 flex-shrink-0"
+        style="
+          padding-left: 16px;
+          padding-right: 2%;
+          z-index: 3;
+          position: relative;
+          background: linear-gradient(90deg, #17418a 0%, #0d1b3e 100%);
+        "
+      >
+        <span
+          style='
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 8px #22c55e;
+            display: inline-block;
+          '
+        ></span>
+        <span
+          style="
+            font-family: var(--font-display);
+            font-weight: 600px;
+            font-size: 0.72rem;
+            color: rgba(255,255,255,0.85);
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+          "
+        >
+          Temps réel
+        </span>
+      </div>
+    </div>
+</header>
+
+
+		<main style="padding-top: 180px; min-height: 100vh;" class="bg-charcoal-light">
+		<div class="container py-4">
+			<nav class="operators-breadcrumb mb-4">
+				<ol>
+					<li>
+						<a href="/">
+							<svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" strokewidth="2" strokelinecap="round" strokelinejoin="round">
+								<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+							</svg>
+							Accueil
+						</a>
+					</li>
+					<li class="separator">
+						<svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" strokewidth="2" strokelinecap="round" strokelinejoin="round">
+							<polyline points="9 18 15 12 9 6"/>
+						</svg>
+					</li>
+					<li>
+						<a href="#">Contrats</a>
+					</li>
+					<li class="separator">
+						<svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" strokewidth="2" strokelinecap="round" strokelinejoin="round">
+							<polyline points="9 18 15 12 9 6"/>
+						</svg>
+					</li>
+					<li>
+						<a href="#">CONVENTION TFM</a>
+					</li>
+					<li class="separator">
+						<svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" strokewidth="2" strokelinecap="round" strokelinejoin="round">
+							<polyline points="9 18 15 12 9 6"/>
+						</svg>
+					</li>
+					<li class="active">Détails</li>
+				</ol>
+			</nav>
+
+			<div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-4">
+				<div>
+					<h1 class="fw-bold mb-1" style="font-family: var(--font-display); font-size: 1.6rem;">
+						📄
+						CONVENTION TFM
+					</h1>
+					<p class="text-muted-mine mb-0" style="font-size: 0.9rem">
+						Contrat de base
+					</p>
+				</div>
+				<div class="d-flex gap-2 flex-wrap">
+					<a class="operators-btn operators-btn-outline btn" href="/cadre/juridique/contrat/principalshow/6/tc/contrat" target="_blank">
+						<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-book" viewbox="0 0 16 16">
+							<path d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783"/>
+						</svg>
+
+						Lire
+					</a>
+
+					<a class="operators-btn operators-btn-outline btn" href="/cadre/juridique/contrat/principal/download/6/contrat">
+						<svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" strokewidth="2" strokelinecap="round" strokelinejoin="round">
+							<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+						</svg>
+						Exporter en PDF
+					</a>
+				</div>
+			</div>
+
+			<div class="row g-3 mb-4">
+				<div class="col-6 col-md-3">
+					<div class="dashboard-card p-3 text-center">
+						<div style='font-size:1.5rem;'>💰</div>
+						<div class="fw-bold" style='font-family: var(--font-display); color:#22c55e; font-size:1.2rem;'>-</div>
+						<div class="text-muted-mine" style='font-size:0.78rem;'>Part de l'Etat</div>
+					</div>
+				</div>
+				<div class="col-6 col-md-3">
+					<div class="dashboard-card p-3 text-center">
+						<div style='font-size: 1.5rem;'>📅</div>
+						<div class="fw-bold" style='font-family:var(--font-display); font-size:1.2rem;'>30 ans</div>
+						<div class="text-muted-mine" style='font-size:0.78rem;'>Durée du contrat</div>
+					</div>
+				</div>
+				<div class="col-6 col-md-3">
+					<div class="dashboard-card p-3 text-center">
+						<div style='font-size:1.5rem;'>👥</div>
+						<div class="fw-bold" style='font-family:var(--font-display); font-size:1.2rem;'>1</div>
+						<div class="text-muted-mine" style='font-size:0.78rem;'>Parties prenantes</div>
+					</div>
+				</div>
+				<div class="col-6 col-md-3">
+					<div class="dashboard-card p-3 text-center">
+						<div style='font-size:1.5rem;'>💰</div>
+						<div class="fw-bold" style='font-family:var(--font-display); font-size:1.2rem; color:#16a34a;'>
+							1222222.00 USD
+						</div>
+						<div class="text-muted-mine" style='font-size:0.78rem'>Royalties</div>
+					</div>
+				</div>
+			</div>
+
+            <div class="row g-4">
+                <div class="col-12 col-lg-8">
+                    <div class="dashboard-card p-4 mb-4">
+                        <h5 class="fw-bold mb-3" style='font-family:var(--font-display); display:flex; align-items:center; gap: 8px;'>
+                        <span style='width: 32px; height: 32px; border-radius: 8px; background:linear-gradient(135deg, #17418a22, #17418a11); display:inline-flex; align-items:center; justify-content:center; font-size: 1rem'>📋</span>
+                        Informations générales
+                        </h5>
+                        <div class="table-responsive" style='border-radius: 12px, overflow:hidden; border: 1px solid var(--border-color);'>
+                            <table class="table mb-0" style='font-fize:0.88rem;'>
+                                <tbody>
+                                    <tr style='transition:background 0.15s;'>
+                                        <td style='
+                                            font-weight: 600; color:var(--muted-color); width: 35%; padding: 12px 16px;
+                                            border-bottom: 1px solid var(--border-color);
+                                            background:rgba(23, 65, 138, 0.03); vertical-align: middle;
+                                        '>
+                                            Nom
+                                        </td>
+                                        <td style='
+                                            padding:12px 16px;
+                                            border-bottom: 1px solid var(--border-color);
+                                            vertical-align:middle;
+                                        '>
+                                            CONVENTION TENKE FUNGURUME  MINING SA &quot;TFM&quot;
+                                        </td>
+                                    </tr>
+
+                                    <tr style='transition:background 0.15s;'>
+                                        <td style='
+                                            font-weight: 600; color:var(--muted-color); width: 35%; padding: 12px 16px;
+                                            border-bottom: 1px solid var(--border-color);
+                                            background:rgba(23, 65, 138, 0.03); vertical-align: middle;
+                                        '>
+                                           Type de contrat
+                                        </td>
+                                        <td style='
+                                            padding:12px 16px;
+                                            border-bottom: 1px solid var(--border-color);
+                                            vertical-align:middle;
+                                        '>
+                                                                                            <span class="dashboard-badge" style="background: #3b82f618; color: #2563eb, borderColor:#3b82f644;font-size: 0.75rem;">
+													Joint-Venture
+												</span> 
+                                                                                    </td>
+                                    </tr>
+
+                                    <tr style='transition:background 0.15s;'>
+                                        <td style='
+                                            font-weight: 600; color:var(--muted-color); width: 35%; padding: 12px 16px;
+                                            border-bottom: 1px solid var(--border-color);
+                                            background:rgba(23, 65, 138, 0.03); vertical-align: middle;
+                                        '>
+                                           Type de document
+                                        </td>
+                                        <td style='
+                                            padding:12px 16px;
+                                            border-bottom: 1px solid var(--border-color);
+                                            vertical-align:middle;
+                                        '>
+                                            <span class="dashboard-badge" style="background: #3b82f618; color: #2563eb, borderColor:#3b82f644;font-size: 0.75rem;">
+                                                Contrat de base
+                                            </span> 
+                                        </td>
+                                    </tr>
+
+                                    <tr style='transition:background 0.15s;'>
+                                        <td style='
+                                            font-weight: 600; color:var(--muted-color); width: 35%; padding: 12px 16px;
+                                            border-bottom: 1px solid var(--border-color);
+                                            background:rgba(23, 65, 138, 0.03); vertical-align: middle;
+                                        '>
+                                           Statut
+                                        </td>
+                                        <td style='
+                                            padding:12px 16px;
+                                            border-bottom: 1px solid var(--border-color);
+                                            vertical-align:middle;
+                                        '>
+                                                                                            <span class="dashboard-badge" style="background: #22c55e18; color: #16a34a, borderColor:#22c55e44;">
+                                                    Actif
+                                                </span>
+                                             
+                                        </td>
+                                    </tr>
+
+                                    <tr style='transition:background 0.15s;'>
+                                        <td style='
+                                            font-weight: 600; color:var(--muted-color); width: 35%; padding: 12px 16px;
+                                            border-bottom: 1px solid var(--border-color);
+                                            background:rgba(23, 65, 138, 0.03); vertical-align: middle;
+                                        '>
+                                           Commodités
+                                        </td>
+                                        <td style='
+                                            padding:12px 16px;
+                                            border-bottom: 1px solid var(--border-color);
+                                            vertical-align:middle;
+                                        '>
+                                            												<span class="dashboard-badge" style="background: #FF646718; color: #FF6467; borderColor:#FF646744;font-size: 0.75rem;">
+													Cuivre
+												</span>
+																							<span class="dashboard-badge" style="background: #2B7FFF18; color: #2B7FFF; borderColor:#2B7FFF44;font-size: 0.75rem;">
+													Cobalt
+												</span>
+											 
+                                        </td>
+                                    </tr>
+
+                                    <tr style='transition:background 0.15s;'>
+                                        <td style='
+                                            font-weight: 600; color:var(--muted-color); width: 35%; padding: 12px 16px;
+                                            border-bottom: 1px solid var(--border-color);
+                                            background:rgba(23, 65, 138, 0.03); vertical-align: middle;
+                                        '>
+                                           Permis
+                                        </td>
+                                        <td style='
+                                            padding:12px 16px;
+                                            border-bottom: 1px solid var(--border-color);
+                                            vertical-align:middle;
+                                        '>
+                                            												<span class="dashboard-badge" style="background: #f59e0b18; color: #d97706, borderColor:#f59e0b44;font-size: 0.75rem;">
+													PE 123
+												</span>
+																							<span class="dashboard-badge" style="background: #f59e0b18; color: #d97706, borderColor:#f59e0b44;font-size: 0.75rem;">
+													PE 159
+												</span>
+																							<span class="dashboard-badge" style="background: #f59e0b18; color: #d97706, borderColor:#f59e0b44;font-size: 0.75rem;">
+													PE 4728
+												</span>
+																							<span class="dashboard-badge" style="background: #f59e0b18; color: #d97706, borderColor:#f59e0b44;font-size: 0.75rem;">
+													PE 4729
+												</span>
+											 
+                                        </td>
+                                    </tr>
+
+                                    <tr style='transition:background 0.15s;'>
+                                        <td style='
+                                            font-weight: 600; color:var(--muted-color); width: 35%; padding: 12px 16px;
+                                            border-bottom: 1px solid var(--border-color);
+                                            background:rgba(23, 65, 138, 0.03); vertical-align: middle;
+                                        '>
+                                            Pas de porte
+                                        </td>
+                                        <td style='
+                                            padding:12px 16px;
+                                            border-bottom: 1px solid var(--border-color);
+                                            vertical-align:middle;
+                                        '>
+                                            20.00 USD
+                                        </td>
+                                    </tr>
+
+                                    <tr style='transition:background 0.15s;'>
+                                        <td style='
+                                            font-weight: 600; color:var(--muted-color); width: 35%; padding: 12px 16px;
+                                            border-bottom: 1px solid var(--border-color);
+                                            background:rgba(23, 65, 138, 0.03); vertical-align: middle;
+                                        '>
+                                            Loyer annuel
+                                        </td>
+                                        <td style='
+                                            padding:12px 16px;
+                                            border-bottom: 1px solid var(--border-color);
+                                            vertical-align:middle;
+                                        '>
+                                            1000.00 USD
+                                        </td>
+                                    </tr>
+
+                                    <tr style='transition:background 0.15s;'>
+                                        <td style='
+                                            font-weight: 600; color:var(--muted-color); width: 35%; padding: 12px 16px;
+                                            border-bottom: 1px solid var(--border-color);
+                                            background:rgba(23, 65, 138, 0.03); vertical-align: middle;
+                                        '>
+                                            Annotations
+                                        </td>
+                                        <td style='
+                                            padding:12px 16px;
+                                            border-bottom: 1px solid var(--border-color);
+                                            vertical-align:middle;
+                                        '>
+                                            Convention TFM
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card p-4 mb-5">
+                        <h5 class="fw-bold mb-3" style='fontFamily: var(--font-display);'>📅 Historique du contrat</h5>
+                        <div class="d-flex flex-column gap-3">
+                            
+                                                            <div class="d-flex align-items-start gap-3">
+                                    <div style='
+                                        width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+                                        background:#3b82f618; font-size:1rem; flex-shrink: 0;
+                                    '>
+                                        ✍️
+                                    </div>
+                                    <div>
+                                        <div class="fw-medium" style='font-size: 0.88rem;'>Signature du contrat</div>
+                                        <div class="text-muted-mine" style='font-size: 0.8rem;'>15/05/1996</div>
+                                    </div>
+                                </div>
+                                                            <div class="d-flex align-items-start gap-3">
+                                    <div style='
+                                        width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+                                        background:#8b5cf618; font-size:1rem; flex-shrink: 0;
+                                    '>
+                                        🏛️
+                                    </div>
+                                    <div>
+                                        <div class="fw-medium" style='font-size: 0.88rem;'>Approbation ministérielle</div>
+                                        <div class="text-muted-mine" style='font-size: 0.8rem;'>—</div>
+                                    </div>
+                                </div>
+                                                            <div class="d-flex align-items-start gap-3">
+                                    <div style='
+                                        width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+                                        background:#22c55e18; font-size:1rem; flex-shrink: 0;
+                                    '>
+                                        ⚡
+                                    </div>
+                                    <div>
+                                        <div class="fw-medium" style='font-size: 0.88rem;'>Début d&#039;exécution</div>
+                                        <div class="text-muted-mine" style='font-size: 0.8rem;'>—</div>
+                                    </div>
+                                </div>
+                                                            <div class="d-flex align-items-start gap-3">
+                                    <div style='
+                                        width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+                                        background:#f59e0b18; font-size:1rem; flex-shrink: 0;
+                                    '>
+                                        📆
+                                    </div>
+                                    <div>
+                                        <div class="fw-medium" style='font-size: 0.88rem;'>Expiration prévue</div>
+                                        <div class="text-muted-mine" style='font-size: 0.8rem;'>-</div>
+                                    </div>
+                                </div>
+                                                    </div>
+                    </div>
+                </div>
+
+            <div class="col-12 col-lg-4">
+              <div class="dashboard-card p-4 mb-4">
+                <h5 class="fw-bold mb-3" style='font-family:var(--font-display);'>👥 Parties prenantes</h5>
+                <div class="d-flex flex-column gap-3">
+                    <div class="d-flex align-items-center gap-2" style='padding: 10px 12px; background: var(--charcoal-light); border-radius: 8px;'>
+                      <div style='
+                        width: 36px; height: 36px; border-adius: 50%; display: flex; align-items: center; justify-content:center;
+                        background:#3b82f618; font-weight: 700; font-size: 0.8rem;
+                        color:#2563eb";
+                      '>
+                        T
+                      </div>
+                      <div>
+                        <div class="fw-medium" style='font-size:0.85rem;'><a href="/operateur/7892/all">TENKE FUNGURUME MINING SA</a></div>
+                        <div class="text-muted-mine" style='font-size:0.75rem;'>Partie principale</div>
+                      </div>
+                    </div>
+
+                                    </div>
+              </div>
+
+              <div class="dashboard-card p-4 mb-5">
+                <h5 class="fw-bold mb-3" style='font-family:var(--font-display);'>📎 Documents relatifs</h5>
+                <div class="d-flex flex-column gap-2">
+                    
+                                            <div class="d-flex align-items-center justify-content-between" style='padding:8px 12px; background:var(--charcoal-light); border-radius: 8px;'>
+                            <div class="d-flex align-items-center gap-2">
+                                <span>📄</span>
+                                <a href="/cadre/juridique/contrat/relatif/23/tc" target="_blank">
+                                    <span style='fontSize:0.83rem;'>CONVENTION MINIERE AMENDEE ET REFORMULEE ENTRE LA REPUBLIQUE DEMOCRATIQUE DU CONGO ET LA GENERALE DES CARRIERES ET DES MINES ET LUNDIN HOLDING LTD ET TENKE FUNGURUME MINING SARL</span>
+                                </a>
+                            </div>
+                            <span class="text-muted-mine" style='font-size: 0.75rem;'>28/09/2005</span>
+                        </div>
+                                            <div class="d-flex align-items-center justify-content-between" style='padding:8px 12px; background:var(--charcoal-light); border-radius: 8px;'>
+                            <div class="d-flex align-items-center gap-2">
+                                <span>📄</span>
+                                <a href="/cadre/juridique/contrat/relatif/24/tc" target="_blank">
+                                    <span style='fontSize:0.83rem;'>AVENANT N° 1 A LA CONVENTION MINIERE AMENDEE ET REFORMULEE DU 28 SEPTEMBRE 2005 ENTRE REPUBLIQUE DEMOCRATIQUE DU CONGO ET LA GENERALE DES CARRIERES ET DES MINES ET LUNDIN HOLDINGS (TF HOLDINGS LTD) ET TENKE FUNGURUME MINING SARL</span>
+                                </a>
+                            </div>
+                            <span class="text-muted-mine" style='font-size: 0.75rem;'>11/12/2010</span>
+                        </div>
+                                            <div class="d-flex align-items-center justify-content-between" style='padding:8px 12px; background:var(--charcoal-light); border-radius: 8px;'>
+                            <div class="d-flex align-items-center gap-2">
+                                <span>📄</span>
+                                <a href="/cadre/juridique/contrat/relatif/25/tc" target="_blank">
+                                    <span style='fontSize:0.83rem;'>ADDEDUM N° 1 TO THE AMENDED ET RESTATED MINING CONVENTION OF 28 SPTEMBER 2005 AMONG LA REPUBLIQUE DEMOCRATIQUE DU CONGO AND LA GENERALE DES CARRIERES ET DES MINES AND LUNDIN HOLDINGS LTD (TF HOLDINGS LTD) AND TFM SARL</span>
+                                </a>
+                            </div>
+                            <span class="text-muted-mine" style='font-size: 0.75rem;'>11/12/2010</span>
+                        </div>
+                                            <div class="d-flex align-items-center justify-content-between" style='padding:8px 12px; background:var(--charcoal-light); border-radius: 8px;'>
+                            <div class="d-flex align-items-center gap-2">
+                                <span>📄</span>
+                                <a href="/cadre/juridique/contrat/relatif/43/tc" target="_blank">
+                                    <span style='fontSize:0.83rem;'>CONTRAT DE CONSULTANCE ENTRE TENKE FUNGURUME MINING SARL ET LA GENERALE DES CARRIERES ET DES MINES SARL</span>
+                                </a>
+                            </div>
+                            <span class="text-muted-mine" style='font-size: 0.75rem;'>26/03/2013</span>
+                        </div>
+                                            <div class="d-flex align-items-center justify-content-between" style='padding:8px 12px; background:var(--charcoal-light); border-radius: 8px;'>
+                            <div class="d-flex align-items-center gap-2">
+                                <span>📄</span>
+                                <a href="/cadre/juridique/contrat/relatif/44/tc" target="_blank">
+                                    <span style='fontSize:0.83rem;'>PROTOCOLE D&#039;ACCORD TRANSACTIONNEL ENTRE CMOC GROUP LIMITED, LA GENERALE DES CARRIERES ET DES MINES SA ET TENKE FUNGURUME MINING SA</span>
+                                </a>
+                            </div>
+                            <span class="text-muted-mine" style='font-size: 0.75rem;'>29/06/2023</span>
+                        </div>
+                                            <div class="d-flex align-items-center justify-content-between" style='padding:8px 12px; background:var(--charcoal-light); border-radius: 8px;'>
+                            <div class="d-flex align-items-center gap-2">
+                                <span>📄</span>
+                                <a href="/cadre/juridique/contrat/relatif/120/tc" target="_blank">
+                                    <span style='fontSize:0.83rem;'>PROCURATION SPECIALE TENKE FUNGURUME MINING</span>
+                                </a>
+                            </div>
+                            <span class="text-muted-mine" style='font-size: 0.75rem;'>29/06/2023</span>
+                        </div>
+                                            <div class="d-flex align-items-center justify-content-between" style='padding:8px 12px; background:var(--charcoal-light); border-radius: 8px;'>
+                            <div class="d-flex align-items-center gap-2">
+                                <span>📄</span>
+                                <a href="/cadre/juridique/contrat/relatif/182/tc" target="_blank">
+                                    <span style='fontSize:0.83rem;'>AMENDED AND RESTATED MINING CONVENTION AMONG THE DEMOCRATIC REPUBLIC OF CONGO AND LA GENERALE DES CARRIERES ET DES MINES AND LUNDIN HOLDINGS LTD. AND TENKE FUNGURUME MINING S.A.R.L.</span>
+                                </a>
+                            </div>
+                            <span class="text-muted-mine" style='font-size: 0.75rem;'>28/09/2005</span>
+                        </div>
+                                    </div>
+              </div>
+            </div>
+		</div>
+	</main>
+
+			<footer class="footer-mine">
+			<img src="/images/lign.jpeg" width="100%" height="7px" style="margin-top:-27px;">
+			<div class="footer-newsletter-band">
+				<div class="container">
+				<div class="row align-items-center g-3 py-4">
+					<div class="col-lg-5">
+					<div class="d-flex align-items-center gap-3">
+						<div class="footer-icon-circle">
+						<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+							<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+							<polyline points="22,6 12,13 2,6" />
+						</svg>
+						</div>
+						<div>
+						<h5 class="mb-0 fw-bold" style='font-family: var(--font-display);'>
+							Restez informé
+						</h5>
+						<p class="text-muted-mine small mb-0">
+							Recevez les dernières données du secteur minier congolais
+						</p>
+						</div>
+					</div>
+					</div>
+					<div class="col-lg-7">
+					<form name="abonnement" method="post" action="/emine/footer/abonnement/new" class="d-flex gap-2 align-items-center">
+    <div class="position-relative flex-grow-1">
+        <div><input type="email" id="abonnement_email" name="abonnement[email]" required="required" placeholder="Entrez votre adresse email..." class="form-control form-control-dark footer-newsletter-input" /></div>
+    </div>
+    <button type="submit" class="btn footer-btn-primary px-4">
+        S'abonner
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="ms-2">
+            <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+        </svg>
+    </button>
+<input type="hidden" id="abonnement__token" name="abonnement[_token]" value="35d3.43kfpxP8AFvDTZZ7yW8ZdmDzB6cTI5vpeVWEZ1bMDb8.iU5rw2OVdCOlNPcWnhlTMQyKcsMkV_2zNAq9ChSFQtOyOHXNeJVmPbA6xw" /></form>
+
+					
+										</div>
+				</div>
+				</div>
+			</div>
+
+		<div class="container py-5">
+			<div class="row g-5">
+				<div class="col-lg-3 col-md-6">
+					<div class="d-flex align-items-center gap-2 mb-3">
+						<div class="footer-brand-icon">
+							<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+							<path d="m8 3 4 8 5-5 5 15H2L8 3z" />
+							</svg>
+						</div>
+						<div style="padding-bottom:1%;">
+							<img src="/images/footer.png" width="80px" height="80px">
+						</div>
+					</div>
+					<p class="text-muted-mine small lh-lg mb-4">
+					Le portail de référence sur le secteur minier de la République Démocratique du Congo. Données, analyses et actualités.
+					</p>
+					<div class="d-flex gap-2">
+						<a  href="#" class="footer-social-icon" aria-label="Social">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+								<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+							</svg>
+						</a>
+
+						<a  href="#" class="footer-social-icon" aria-label="Social">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+								<path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+							</svg>
+						</a>
+
+						<a  href="#" class="footer-social-icon" aria-label="Social">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+								<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" />
+							</svg>
+						</a>
+					</div>
+				</div>
+				
+				<div class="col-lg-2 col-md-6">
+					<h6 class="footer-heading">Navigation</h6>
+					<ul class="list-unstyled d-flex flex-column gap-2">
+						<li>
+							<a href='/' class="footer-nav-link" style='color: rgba(255,255,255,0.7);'>
+								<svg width="12" height="12" viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)" stroke="#17418a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" class="me-2 opacity-50">
+								<polyline points="9 18 15 12 9 6" />
+								</svg>
+								Accueil
+							</a>
+						</li>
+
+						<li>
+							<a href='/exportation/statistique' class="footer-nav-link" style='color: rgba(255,255,255,0.7);'>
+								<svg width="12" height="12" viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)" stroke="#17418a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" class="me-2 opacity-50">
+								<polyline points="9 18 15 12 9 6" />
+								</svg>
+								Statistiques
+							</a>
+						</li>
+
+						<li>
+							<a href='/cadre/juridique/arrete' class="footer-nav-link" style='color: rgba(255,255,255,0.7);'>
+								<svg width="12" height="12" viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)" stroke="#17418a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" class="me-2 opacity-50">
+								<polyline points="9 18 15 12 9 6" />
+								</svg>
+								Arrêtés
+							</a>
+						</li>
+
+						<li>
+							<a href='/cadre/juridique/contrat/principaltous/contrant/tc' class="footer-nav-link" style='color: rgba(255,255,255,0.7);'>
+								<svg width="12" height="12" viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)" stroke="#17418a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" class="me-2 opacity-50">
+								<polyline points="9 18 15 12 9 6" />
+								</svg>
+								Contrats
+							</a>
+						</li>
+
+						<li>
+							<a href='/operateur/all' class="footer-nav-link" style='color: rgba(255,255,255,0.7);'>
+								<svg width="12" height="12" viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)" stroke="#17418a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" class="me-2 opacity-50">
+								<polyline points="9 18 15 12 9 6" />
+								</svg>
+								Opérateurs
+							</a>
+						</li>
+					</ul>
+				</div>
+				
+				<div class="col-lg-3 col-md-6">
+					<h6 class="footer-heading">Contact</h6>
+					<div class="d-flex flex-column gap-3">
+						<div  class="footer-contact-item">
+							<div class="footer-contact-icon">
+								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+									<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" />
+								</svg>
+							</div>
+							<div>
+								<span class="d-block small fw-semibold">Adresse</span>
+								<span class="text-muted-mine" style='font-size: 0.8rem;'>N°08/B, avenue Luca Attanasio (ex Mongala) dans la commune de la Gombe à Kinshasa. Référence:  Ambassade de l’Italie</span>
+							</div>
+						</div>
+
+						<div  class="footer-contact-item">
+							<div class="footer-contact-icon">
+								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+									<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" />
+								</svg>
+							</div>
+							<div>
+								<span class="d-block small fw-semibold">Email</span>
+								<span class="text-muted-mine" style='font-size: 0.8rem'>info@ctcpm.cd</span>
+							</div>
+						</div>
+
+						<div  class="footer-contact-item">
+							<div class="footer-contact-icon">
+								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+									<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+								</svg>
+							</div>
+							<div>
+								<span class="d-block small fw-semibold">Téléphone</span>
+								<span class="text-muted-mine" style='font-size: 0.8rem;'>+ (243) 999 274 305 </span>
+							</div>
+						</div>
+
+						<div  class="footer-contact-item">
+							<div class="footer-contact-icon">
+								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-calendar4" viewBox="0 0 16 16">
+									<path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z"/>
+								</svg>
+							</div>
+							<div>
+								<span class="d-block small fw-semibold">Horaire</span>
+								<span class="text-muted-mine" style='font-size: 0.8rem;'>Lundi – Vendredi (8h30 – 17h30) </span>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<div class="col-lg-4 col-md-6">
+					<h6 class="footer-heading">Écrivez-nous</h6>
+					
+					
+					<form name="contact" method="post" action="/emine/footer/contact/new" class="footer-contact-form">
+    <div class="mb-2">
+		<div><input type="text" id="contact_nom" name="contact[nom]" required="required" placeholder="Nom" class="form-control form-control-dark form-control-sm" /></div>	
+	</div>
+
+    <div class="mb-2">
+		<div><input type="email" id="contact_email" name="contact[email]" required="required" placeholder="Email" class="form-control form-control-dark form-control-sm" /></div>	
+	</div>
+
+    <div class="mb-2">
+		<div><input type="tel" id="contact_telephone" name="contact[telephone]" required="required" placeholder="Téléphone" class="form-control form-control-dark form-control-sm" /></div>	
+	</div>
+
+    <div class="mb-2">
+		<div><input type="text" id="contact_objet" name="contact[objet]" required="required" placeholder="Objet du message" class="form-control form-control-dark form-control-sm" /></div>	
+	</div>
+
+    <div><textarea id="contact_message" name="contact[message]" maxlength="400" rows="6" placeholder="Votre message..." class="form-control form-control-dark form-control-sm mb-2"></textarea></div>
+
+    <div class="d-grid gap-2">
+        <button type="submit" class="btn footer-btn-primary btn-block text-white">
+            Envoyer le message
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="ms-2">
+            <line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+        </button>
+    </div>
+<input type="hidden" id="contact__token" name="contact[_token]" value="64db095dbc13ca4d998f4a50811.mk0ByK_zHHa0XIviyWI1Nj9OdQjRac2FCNIrZUjYF0s.2H5l8Z-WcinOLvKIgwUMZAkvBH-cIqHSeqRDBC2-ZCKiF2Oi6rRMQcdsxg" /></form>
+
+
+				</div>
+			</div>
+		</div>
+
+		<div class="footer-bottom">
+			<div class="container">
+				<div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-2 py-3">
+					<p class="text-muted-mine mb-0" style='font-size: 0.75rem;'>
+					© 2026 The DRC MINING DATA WAREHOUSE est placé sous l’autorité de la CTCPM.
+					</p>
+					<div class="d-flex gap-3">
+						<span class="text-muted-mine" style='font-size: 0.7rem'>•</span>
+						<a href="/apropos/data/warehouse" class="footer-bottom-link" target="_blank">À propos</a>
+						<span class="text-muted-mine" style='font-size: 0.7rem'>•</span>
+						<a href="/condition/utilisation" class="footer-bottom-link" target="_blank">Conditions</a>
+						<span class="text-muted-mine" style='font-size: 0.7rem'>•</span>
+						<a href="/guide/utilisation" class="footer-bottom-link" target="_blank">Guide d'utilisation</a>
+						<span class="text-muted-mine" style='font-size: 0.7rem'>•</span>
+						<a href="/manuel/de/procedure" class="footer-bottom-link" target="_blank">Manuel de procédures</a>
+						<span class="text-muted-mine" style='font-size: 0.7rem'>•</span>
+						<a href="/api" class="footer-bottom-link" target="_blank">API</a>
+						<div class="float-left" style="margin-top:-5px;">
+							<div id="google_translate_element"></div> 
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+	        </div>
+    </body>
+
+    	        
+<link rel="stylesheet" href="/assets/styles/app-7858ef011ea0bad1384868fba0c21fdc.css">
+<script type="importmap">
+{
+    "imports": {
+        "app": "/assets/app-529877e39e00e8abf52d5bd0fc4a177e.js",
+        "/assets/styles/app.css": "data:application/javascript,",
+        "/assets/bootstrap.js": "/assets/bootstrap-2c4bff9577513da58b827205af0e27b2.js",
+        "htmx.org": "/assets/vendor/htmx.org/htmx.org.index-023ae86a082913526422a6063298f898.js",
+        "@symfony/stimulus-bundle": "/assets/@symfony/stimulus-bundle/loader-20ecc10cbbb74d097d458e14577bcd99.js",
+        "@hotwired/stimulus": "/assets/vendor/@hotwired/stimulus/stimulus.index-b5b1d00e42695b8959b4a1e94e3bc92a.js",
+        "/assets/@symfony/stimulus-bundle/controllers.js": "/assets/@symfony/stimulus-bundle/controllers-51e87ee358f118d0286f6d22133050f5.js",
+        "/assets/@symfony/ux-swup/controller.js": "/assets/@symfony/ux-swup/controller-e7e3669163dbd42c96fc03432fe1001b.js",
+        "/assets/controllers/hello_controller.js": "/assets/controllers/hello_controller-55882fcad241d2bea50276ea485583bc.js",
+        "@swup/debug-plugin": "/assets/vendor/@swup/debug-plugin/debug-plugin.index-00a046ea95151da112093c5d12cc894c.js",
+        "@swup/fade-theme": "/assets/vendor/@swup/fade-theme/fade-theme.index-0f5b2eeb2c78ea087d0a805926c0d42b.js",
+        "@swup/forms-plugin": "/assets/vendor/@swup/forms-plugin/forms-plugin.index-caa8edfbe6265fb9d1dab6a86404e1c3.js",
+        "@swup/slide-theme": "/assets/vendor/@swup/slide-theme/slide-theme.index-58e72537f3c3f32ecada2fd8b7795a90.js",
+        "swup": "/assets/vendor/swup/swup.index-afc671e453eba57ac50e90640b3c377b.js",
+        "@swup/plugin": "/assets/vendor/@swup/plugin/plugin.index-d81c7a11e510fb9dc2b63694ef879f00.js",
+        "delegate-it": "/assets/vendor/delegate-it/delegate-it.index-f218d5480b6c7374dfc412c0e50327b0.js"
+    }
+}
+</script>
+<!-- ES Module Shims: Import maps polyfill for modules browsers without import maps support -->
+<script async src="https://ga.jspm.io/npm:es-module-shims@1.10.0/dist/es-module-shims.js"></script>
+<link rel="modulepreload" href="/assets/app-529877e39e00e8abf52d5bd0fc4a177e.js">
+<link rel="modulepreload" href="/assets/bootstrap-2c4bff9577513da58b827205af0e27b2.js">
+<link rel="modulepreload" href="/assets/vendor/htmx.org/htmx.org.index-023ae86a082913526422a6063298f898.js">
+<link rel="modulepreload" href="/assets/@symfony/stimulus-bundle/loader-20ecc10cbbb74d097d458e14577bcd99.js">
+<link rel="modulepreload" href="/assets/vendor/@hotwired/stimulus/stimulus.index-b5b1d00e42695b8959b4a1e94e3bc92a.js">
+<link rel="modulepreload" href="/assets/@symfony/stimulus-bundle/controllers-51e87ee358f118d0286f6d22133050f5.js">
+<link rel="modulepreload" href="/assets/@symfony/ux-swup/controller-e7e3669163dbd42c96fc03432fe1001b.js">
+<link rel="modulepreload" href="/assets/controllers/hello_controller-55882fcad241d2bea50276ea485583bc.js">
+<link rel="modulepreload" href="/assets/vendor/@swup/debug-plugin/debug-plugin.index-00a046ea95151da112093c5d12cc894c.js">
+<link rel="modulepreload" href="/assets/vendor/@swup/fade-theme/fade-theme.index-0f5b2eeb2c78ea087d0a805926c0d42b.js">
+<link rel="modulepreload" href="/assets/vendor/@swup/forms-plugin/forms-plugin.index-caa8edfbe6265fb9d1dab6a86404e1c3.js">
+<link rel="modulepreload" href="/assets/vendor/@swup/slide-theme/slide-theme.index-58e72537f3c3f32ecada2fd8b7795a90.js">
+<link rel="modulepreload" href="/assets/vendor/swup/swup.index-afc671e453eba57ac50e90640b3c377b.js">
+<link rel="modulepreload" href="/assets/vendor/@swup/plugin/plugin.index-d81c7a11e510fb9dc2b63694ef879f00.js">
+<link rel="modulepreload" href="/assets/vendor/delegate-it/delegate-it.index-f218d5480b6c7374dfc412c0e50327b0.js">
+<script type="module">import 'app';</script>    
+	
+		<script src="/vendor_components/apexcharts-bundle/dist/apexcharts.min.js"></script>
+	<script src="/js/choices.min.js"></script>
+	<script src="/js/code/highcharts.js"></script>
+	<script src="/js/code/modules/exporting.js"></script>
+	<script src="/js/code/modules/export-data.js"></script>
+	<script src="/js/code/modules/accessibility.js"></script>
+
+	
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js" integrity="sha512-K/oyQtMXpxI4+K0W7H25UopjM8pzq0yrVdFdG21Fh5dBe91I40pDd9A4lzNlHPHBIP2cwZuoxaUSX0GJSObvGA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+	<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.10/dist/htmx.min.js" integrity="sha384-H5SrcfygHmAuTDZphMHqBJLc3FhssKjG7w/CeCpFReSfwBWDTKpkzPP8c+cLsK+V" crossorigin="anonymous"></script>
+	
+
+	<script type="text/javascript">
+		function googleTranslateElementInit() {
+			new google.translate.TranslateElement({pageLanguage: 'fr', includedLanguages: 'ar,en,es,fr,hi,id,it,iw,ja,ml,no,pt,ru,sv,sw,tr,zh-CN,zh-TW', layout: google.translate.TranslateElement.InlineLayout.SIMPLE, multilanguagePage: true}, 'google_translate_element');
+		}
+	</script>
+	<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script> 
+</html>
